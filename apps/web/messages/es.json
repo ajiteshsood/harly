@@ -13553,7 +13553,9 @@
         "bulkEmailNoRecipients": "Nadie en esta selección puede recibir el correo: son datos de muestra, cancelaron la suscripción o una variable no tiene valor para ellos.",
         "candidateInTrash": "Hay un candidato con este correo en la papelera.",
         "jobNotOpen": "Ese puesto no está abierto a postulaciones. Publícalo primero o añade al candidato sin puesto.",
-        "alreadyApplied": "Este candidato ya tiene una postulación activa a ese puesto."
+        "alreadyApplied": "Este candidato ya tiene una postulación activa a ese puesto.",
+        "invalidFile": "Este archivo no es válido o no se pudo leer.",
+        "unableToParseResume": "No se pudo procesar el currículum."
       },
       "validation": {
         "noteBodyRequired": "El texto de la nota es obligatorio.",
