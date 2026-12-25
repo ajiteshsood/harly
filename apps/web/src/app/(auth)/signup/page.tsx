@@ -62,7 +62,7 @@ export default async function SignupPage({
               ) })}
             </p>
             {/* Invite-only: candidates who land here want the jobs, not an account. */}
-            {closed && boardPublished ? <OpenPositionsLink /> : null}
+            {inviteOnly && boardPublished ? <OpenPositionsLink /> : null}
           </div>
         }
       >
