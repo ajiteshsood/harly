@@ -26,6 +26,7 @@ import {
 import { DirectoryTabs, PageTitleRow } from "@/features/candidates/directory-chrome";
 import { TrashCandidateActions } from "@/features/candidates/TrashCandidateActions";
 import { AddCandidateDrawer } from "@/features/candidates/AddCandidateDrawer";
+import { BulkResumeImportDrawer } from "@/features/candidates/BulkResumeImportDrawer";
 import { listEmailTemplates } from "@/features/email-templates/data";
 import { listJobOptions } from "@/features/jobs/data";
 import { listWorkspaceMembers } from "@/features/jobs/hiring-team-data";
@@ -216,12 +217,18 @@ const initialImportSource: ImportSource | undefined =
           <ImportCandidatesDrawer jobs={importJobsProp} initialSource={initialImportSource} />
         )}
         {canCreateCandidates && !isQueue ? (
-          <AddCandidateDrawer
-            workspaceId={workspaceContext.organization.id}
-            jobs={importJobsProp}
-            members={members}
-            currentUserId={workspaceContext.user.id}
-          />
+          <>
+            <BulkResumeImportDrawer
+              workspaceId={workspaceContext.organization.id}
+              jobs={importJobsProp}
+            />
+            <AddCandidateDrawer
+              workspaceId={workspaceContext.organization.id}
+              jobs={importJobsProp}
+              members={members}
+              currentUserId={workspaceContext.user.id}
+            />
+          </>
         ) : null}
       </PageTitleRow>
 

@@ -2326,6 +2326,36 @@
       "restoredAndAdded": "Candidato restaurado e adicionado.",
       "resumeNotSaved": "O candidato foi adicionado, mas não foi possível salvar o currículo. Envie-o pelo perfil dele."
     },
+    "bulkResumeImport": {
+      "button": "Enviar currículos",
+      "title": "Revisar currículos",
+      "description": "Envie vários currículos de uma vez. O Harly extrai os dados de contato para que você revise e corrija cada perfil antes de criar os candidatos.",
+      "close": "Fechar",
+      "chooseFiles": "Selecionar arquivos de currículo",
+      "fileHint": "Selecione vários arquivos PDF, DOCX, TXT ou JSON. Cada arquivo pode ter até 10 MB.",
+      "addToJob": "Adicionar candidatos a uma vaga (opcional)",
+      "noJob": "Não adicionar a uma vaga",
+      "parsing": "Enviando e extraindo dados dos currículos…",
+      "parseFailed": "Não foi possível ler este currículo.",
+      "legacyDocUnsupported": "Arquivos .doc antigos não são compatíveis. Salve o currículo como .docx ou PDF e envie-o novamente.",
+      "parsedCount": "{count} currículo(s) pronto(s) para revisão.",
+      "empty": "Selecione um ou mais currículos para começar.",
+      "reviewExtracted": "Revisar dados extraídos",
+      "created": "Candidato criado",
+      "remove": "Remover currículo",
+      "firstName": "Nome",
+      "lastName": "Sobrenome",
+      "email": "E-mail",
+      "phone": "Telefone",
+      "location": "Localização",
+      "website": "Site",
+      "requiredFields": "Adicione nome, sobrenome e e-mail para {file} antes de criar candidatos.",
+      "createFailed": "Não foi possível criar este candidato. Verifique se o e-mail já existe.",
+      "resumeAttachFailed": "O candidato foi criado, mas não foi possível anexar o currículo. Envie-o pelo perfil do candidato.",
+      "createdCount": "{count} candidato(s) criado(s).",
+      "creating": "Criando…",
+      "createCount": "Criar {count} candidato(s)"
+    },
     "editCandidate": {
       "title": "Editar candidato",
       "description": "Nome, e-mail, telefone e links sociais.",
@@ -13523,7 +13553,9 @@
         "bulkEmailNoRecipients": "Ninguém nesta seleção pode receber o e-mail: são dados de exemplo, cancelaram o recebimento ou uma variável não tem valor para eles.",
         "candidateInTrash": "Há um candidato com este e-mail na lixeira.",
         "jobNotOpen": "Essa vaga não está aberta para candidaturas. Publique-a primeiro ou adicione o candidato sem uma vaga.",
-        "alreadyApplied": "Este candidato já tem uma candidatura ativa para essa vaga."
+        "alreadyApplied": "Este candidato já tem uma candidatura ativa para essa vaga.",
+        "invalidFile": "Este arquivo é inválido ou não pôde ser lido.",
+        "unableToParseResume": "Não foi possível processar o currículo."
       },
       "validation": {
         "noteBodyRequired": "O texto da nota é obrigatório.",

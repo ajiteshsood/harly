@@ -2326,6 +2326,36 @@
       "restoredAndAdded": "Kandidaat hersteld en toegevoegd.",
       "resumeNotSaved": "De kandidaat is toegevoegd, maar het cv kon niet worden opgeslagen. Upload het via het profiel van de kandidaat."
     },
+    "bulkResumeImport": {
+      "button": "Cv's uploaden",
+      "title": "Cv's controleren",
+      "description": "Upload meerdere cv's tegelijk. Harly haalt contactgegevens eruit, zodat je elk profiel kunt controleren en aanpassen voordat je kandidaten aanmaakt.",
+      "close": "Sluiten",
+      "chooseFiles": "Cv-bestanden kiezen",
+      "fileHint": "Selecteer meerdere PDF-, DOCX-, TXT- of JSON-bestanden. Elk bestand mag maximaal 10 MB zijn.",
+      "addToJob": "Kandidaten aan een vacature toevoegen (optioneel)",
+      "noJob": "Niet aan een vacature toevoegen",
+      "parsing": "Cv's uploaden en gegevens uitlezen…",
+      "parseFailed": "Dit cv kon niet worden gelezen.",
+      "legacyDocUnsupported": "Oudere .doc-bestanden worden niet ondersteund. Sla het cv op als .docx of PDF en upload het opnieuw.",
+      "parsedCount": "{count} cv('s) klaar om te controleren.",
+      "empty": "Kies een of meer cv-bestanden om te beginnen.",
+      "reviewExtracted": "Geëxtraheerde gegevens controleren",
+      "created": "Kandidaat aangemaakt",
+      "remove": "Cv verwijderen",
+      "firstName": "Voornaam",
+      "lastName": "Achternaam",
+      "email": "E-mail",
+      "phone": "Telefoon",
+      "location": "Locatie",
+      "website": "Website",
+      "requiredFields": "Vul een voornaam, achternaam en e-mailadres in voor {file} voordat je kandidaten aanmaakt.",
+      "createFailed": "Deze kandidaat kon niet worden aangemaakt. Controleer of het e-mailadres al bestaat.",
+      "resumeAttachFailed": "De kandidaat is aangemaakt, maar het cv kon niet worden toegevoegd. Upload het via het kandidaatprofiel.",
+      "createdCount": "{count} kandidaat/kandidaten aangemaakt.",
+      "creating": "Aanmaken…",
+      "createCount": "{count} kandidaat/kandidaten aanmaken"
+    },
     "editCandidate": {
       "title": "Kandidaat bewerken",
       "description": "Naam, e-mail, telefoon en sociale links.",
@@ -13523,7 +13553,9 @@
         "bulkEmailNoRecipients": "Niemand in deze selectie kan de e-mail ontvangen: het zijn voorbeeldgegevens, ze hebben zich afgemeld of een variabele heeft voor hen geen waarde.",
         "candidateInTrash": "Een kandidaat met dit e-mailadres zit in de prullenbak.",
         "jobNotOpen": "Die vacature staat niet open voor sollicitaties. Publiceer haar eerst, of voeg de kandidaat toe zonder vacature.",
-        "alreadyApplied": "Deze kandidaat heeft al een actieve sollicitatie voor die vacature."
+        "alreadyApplied": "Deze kandidaat heeft al een actieve sollicitatie voor die vacature.",
+        "invalidFile": "Dit bestand is ongeldig of kon niet worden gelezen.",
+        "unableToParseResume": "Het cv kon niet worden verwerkt."
       },
       "validation": {
         "noteBodyRequired": "Notitietekst is verplicht.",
