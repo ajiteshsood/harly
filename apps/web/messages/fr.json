@@ -2337,6 +2337,7 @@
         "noJob": "Ne pas associer à un poste",
         "parsing": "Téléversement et extraction des informations des CV…",
         "parseFailed": "Impossible de lire ce CV.",
+        "legacyDocUnsupported": "Les anciens fichiers .doc ne sont pas pris en charge. Enregistrez le CV au format .docx ou PDF, puis importez-le à nouveau.",
         "parsedCount": "{count} CV prêt(s) à être vérifié(s).",
         "empty": "Sélectionnez un ou plusieurs CV pour commencer.",
         "reviewExtracted": "Vérifier les informations extraites",
