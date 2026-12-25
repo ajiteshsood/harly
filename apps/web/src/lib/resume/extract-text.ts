@@ -248,8 +248,6 @@ export async function extractResumeText(input: ExtractTextInput): Promise<Extrac
         raw = normalizeWhitespace(capRaw(await withTimeout(extractPdf(input.buffer), EXTRACTION_TIMEOUT_MS, "pdf")));
         break;
       case "docx":
-      case "doc":
-        // mammoth targets .docx; legacy .doc (OLE) is rejected by it and reported.
         raw = normalizeWhitespace(capRaw(await withTimeout(extractDocx(input.buffer), EXTRACTION_TIMEOUT_MS, kind)));
         break;
       case "rtf":
