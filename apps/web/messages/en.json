@@ -13553,7 +13553,9 @@
         "bulkEmailNoRecipients": "Nobody in this selection can receive the email: they are sample data, opted out, or a variable has no value for them.",
         "candidateInTrash": "A candidate with this email is in the trash.",
         "jobNotOpen": "That job is not open for applications. Publish it first, or add the candidate without a job.",
-        "alreadyApplied": "This candidate already has an active application to that job."
+        "alreadyApplied": "This candidate already has an active application to that job.",
+        "invalidFile": "This file is invalid or could not be read.",
+        "unableToParseResume": "Unable to parse the resume."
       },
       "validation": {
         "noteBodyRequired": "Note body is required.",
