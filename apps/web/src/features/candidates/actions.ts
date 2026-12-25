@@ -2633,25 +2633,37 @@ export async function previewCandidateResume(input: {
       };
     }
 
-    let fields: ResumeAutofillFields | undefined;
+    const fallbackFields = extractResumeAutofillFields({
+      fileName: verified.fileName,
+      text: extracted.text,
+    });
+    let fields: ResumeAutofillFields = fallbackFields;
     let warning: string | undefined;
     const aiConfig = await getWorkspaceAiConfig(workspace.id);
     if (aiConfig) {
       try {
-        fields = await parseResumeWithAI(aiConfig, extracted.text, undefined, {
+        const aiFields = await parseResumeWithAI(aiConfig, extracted.text, undefined, {
           workspaceId: workspace.id,
           userId: user.id,
         });
-      } catch (error) {
+        fields = {
+          firstName: aiFields.firstName ?? fallbackFields.firstName,
+          lastName: aiFields.lastName ?? fallbackFields.lastName,
+          email: aiFields.email ?? fallbackFields.email,
+          phone: aiFields.phone ?? fallbackFields.phone,
+          location: aiFields.location ?? fallbackFields.location,
+          linkedinUrl: aiFields.linkedinUrl ?? fallbackFields.linkedinUrl,
+          githubUrl: aiFields.githubUrl ?? fallbackFields.githubUrl,
+          websiteUrl: aiFields.websiteUrl ?? fallbackFields.websiteUrl,
+          skills: aiFields.skills ?? fallbackFields.skills,
+          experienceYears: aiFields.experienceYears ?? fallbackFields.experienceYears,
+          education: aiFields.education ?? fallbackFields.education,
+        };
+      } catch {
         warning = "AI parsing was unavailable; basic extraction was used.";
       }
-    }
-    if (!fields) {
-      fields = extractResumeAutofillFields({
-        fileName: verified.fileName,
-        text: extracted.text,
-      });
-      warning ??= "Basic resume extraction was used.";
+    } else {
+      warning = "Basic resume extraction was used.";
     }
     return {
       success: true,
