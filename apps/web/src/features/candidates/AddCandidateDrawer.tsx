@@ -166,6 +166,7 @@ export function AddCandidateDrawer({
       >
         <form
           id="add-candidate-form"
+          noValidate
           className="space-y-4"
           action={(formData) => submit(formData)}
           onChange={() => setTrashedMatch(null)}
