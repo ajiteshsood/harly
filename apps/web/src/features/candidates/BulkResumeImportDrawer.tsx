@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { FileUp, Loader2, Trash2, UserPlus } from "lucide-react";
 import { toast } from "@/lib/notification-island/toast";
 
-import { attachCandidateFile, createCandidate, previewCandidateResume } from "@/features/candidates/actions";
+import { attachCandidateFile, createCandidate, discardCandidateResumeUpload, previewCandidateResume } from "@/features/candidates/actions";
 import { uploadCandidateResume } from "@/features/candidates/resume-upload-client";
 import { getResumeFileValidationError } from "@/lib/storage-validation";
 import type { ImportJobOption } from "@/features/candidates/import/ImportCandidatesDrawer";
@@ -58,6 +58,10 @@ export function BulkResumeImportDrawer({
   const [parseError, setParseError] = useState<string | null>(null);
 
   function reset() {
+    const pendingUploads = rows.filter((row) => row.status === "ready");
+    for (const row of pendingUploads) {
+      void discardCandidateResumeUpload({ workspaceId, fileUrl: row.fileUrl });
+    }
     setRows([]);
     setJobId(NO_JOB);
     setParseError(null);
@@ -84,6 +88,7 @@ export function BulkResumeImportDrawer({
           fileSize: uploaded.fileSize,
         });
         if (!parsed.success || !parsed.fields || !parsed.file) {
+          await discardCandidateResumeUpload({ workspaceId, fileUrl: uploaded.fileUrl });
           setParseError((current) => [current, `${file.name}: ${parsed.error ?? t("parseFailed")}`].filter(Boolean).join("\n"));
           continue;
         }
@@ -233,7 +238,10 @@ export function BulkResumeImportDrawer({
                   <p className="text-xs text-muted-foreground">{row.status === "created" ? t("created") : t("reviewExtracted")}</p>
                 </div>
                 {row.status === "ready" ? (
-                  <Button type="button" variant="ghost" size="icon" aria-label={t("remove")} onClick={() => setRows((current) => current.filter((item) => item.id !== row.id))}>
+                  <Button type="button" variant="ghost" size="icon" aria-label={t("remove")} onClick={() => {
+                    void discardCandidateResumeUpload({ workspaceId, fileUrl: row.fileUrl });
+                    setRows((current) => current.filter((item) => item.id !== row.id));
+                  }}>
                     <Trash2 className="size-4" />
                   </Button>
                 ) : null}
