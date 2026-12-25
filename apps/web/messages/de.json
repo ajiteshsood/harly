@@ -13553,7 +13553,9 @@
         "bulkEmailNoRecipients": "Niemand in dieser Auswahl kann die E-Mail erhalten: Es sind Beispieldaten, die Person hat sich abgemeldet, oder eine Variable hat für sie keinen Wert.",
         "candidateInTrash": "Ein Kandidat mit dieser E-Mail-Adresse liegt im Papierkorb.",
         "jobNotOpen": "Diese Stelle nimmt keine Bewerbungen an. Veröffentliche sie zuerst oder füge den Kandidaten ohne Stelle hinzu.",
-        "alreadyApplied": "Dieser Kandidat hat bereits eine aktive Bewerbung auf diese Stelle."
+        "alreadyApplied": "Dieser Kandidat hat bereits eine aktive Bewerbung auf diese Stelle.",
+        "invalidFile": "Diese Datei ist ungültig oder konnte nicht gelesen werden.",
+        "unableToParseResume": "Der Lebenslauf konnte nicht verarbeitet werden."
       },
       "validation": {
         "noteBodyRequired": "Notiztext ist erforderlich.",
