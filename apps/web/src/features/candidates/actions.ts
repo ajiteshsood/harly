@@ -2588,6 +2588,30 @@ async function getLatestAuthorizedJobForCandidate(
  * verified against workspace storage before any text is extracted. AI parsing
  * is best-effort; the deterministic parser is always available as a fallback.
  */
+/**
+ * Delete an uploaded resume that has not been attached to a candidate.
+ * The workspace and storage key are revalidated server-side before deletion.
+ */
+export async function discardCandidateResumeUpload(input: {
+  workspaceId: string;
+  fileUrl: string;
+}): Promise<{ success: boolean }> {
+  try {
+    const { organization: workspace } = await getWorkspaceContext();
+    if (workspace.id !== input.workspaceId) return { success: false };
+    await requirePermission(operationPermission("candidate.create"));
+    const key = resumeKeyFromUrl(input.fileUrl);
+    if (!key || !isWorkspaceStorageKey(workspace.id, key, "resumes")) {
+      return { success: false };
+    }
+    await storage.delete(key);
+    return { success: true };
+  } catch (error) {
+    console.error("Failed to discard candidate resume upload", error);
+    return { success: false };
+  }
+}
+
 export async function previewCandidateResume(input: {
   workspaceId: string;
   fileName: string;
