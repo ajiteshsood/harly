@@ -2337,6 +2337,7 @@
         "noJob": "Niet aan een vacature toevoegen",
         "parsing": "Cv's uploaden en gegevens uitlezen…",
         "parseFailed": "Dit cv kon niet worden gelezen.",
+        "legacyDocUnsupported": "Oudere .doc-bestanden worden niet ondersteund. Sla het cv op als .docx of PDF en upload het opnieuw.",
         "parsedCount": "{count} cv('s) klaar om te controleren.",
         "empty": "Kies een of meer cv-bestanden om te beginnen.",
         "reviewExtracted": "Geëxtraheerde gegevens controleren",
