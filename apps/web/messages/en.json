@@ -2337,6 +2337,7 @@
         "noJob": "Don't add to a job",
         "parsing": "Uploading and extracting resume details…",
         "parseFailed": "Could not read this resume.",
+        "legacyDocUnsupported": "Legacy .doc files aren't supported. Save the resume as .docx or PDF and upload it again.",
         "parsedCount": "{count} resume(s) ready to review.",
         "empty": "Choose one or more resume files to begin.",
         "reviewExtracted": "Review extracted details",
