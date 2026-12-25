@@ -2337,6 +2337,7 @@
         "noJob": "No añadir a una vacante",
         "parsing": "Subiendo y extrayendo datos de los currículums…",
         "parseFailed": "No se pudo leer este currículum.",
+        "legacyDocUnsupported": "No se admiten archivos .doc antiguos. Guarda el currículum como .docx o PDF y vuelve a subirlo.",
         "parsedCount": "{count} currículum(s) listo(s) para revisar.",
         "empty": "Selecciona uno o más currículums para comenzar.",
         "reviewExtracted": "Revisar datos extraídos",
