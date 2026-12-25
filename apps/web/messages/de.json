@@ -2337,6 +2337,7 @@
         "noJob": "Keiner Stelle zuordnen",
         "parsing": "Lebensläufe werden hochgeladen und ausgelesen…",
         "parseFailed": "Dieser Lebenslauf konnte nicht gelesen werden.",
+        "legacyDocUnsupported": "Ältere .doc-Dateien werden nicht unterstützt. Speichere den Lebenslauf als .docx oder PDF und lade ihn erneut hoch.",
         "parsedCount": "{count} Lebenslauf/Lebensläufe zur Prüfung bereit.",
         "empty": "Wähle zunächst eine oder mehrere Lebenslaufdateien aus.",
         "reviewExtracted": "Extrahierte Angaben prüfen",
