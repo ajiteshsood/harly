@@ -13553,7 +13553,9 @@
         "bulkEmailNoRecipients": "Personne dans cette sélection ne peut recevoir l’e-mail : ce sont des données d’exemple, des désabonnés, ou une variable n’a pas de valeur pour eux.",
         "candidateInTrash": "Un candidat avec cet e-mail se trouve dans la corbeille.",
         "jobNotOpen": "Ce poste n’est pas ouvert aux candidatures. Publiez-le d’abord, ou ajoutez le candidat sans poste.",
-        "alreadyApplied": "Ce candidat a déjà une candidature active pour ce poste."
+        "alreadyApplied": "Ce candidat a déjà une candidature active pour ce poste.",
+        "invalidFile": "Ce fichier est invalide ou n’a pas pu être lu.",
+        "unableToParseResume": "Impossible d’analyser le CV."
       },
       "validation": {
         "noteBodyRequired": "Le contenu de la note est obligatoire.",
