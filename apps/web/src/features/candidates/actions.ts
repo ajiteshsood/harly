@@ -2604,6 +2604,18 @@ export async function discardCandidateResumeUpload(input: {
     if (!key || !isWorkspaceStorageKey(workspace.id, key, "resumes")) {
       return { success: false };
     }
+    // Never delete a resume that has already been attached to a candidate.
+    const [attached] = await db
+      .select({ id: candidateFiles.id })
+      .from(candidateFiles)
+      .where(
+        and(
+          eq(candidateFiles.workspaceId, workspace.id),
+          eq(candidateFiles.fileUrl, input.fileUrl),
+        ),
+      )
+      .limit(1);
+    if (attached) return { success: false };
     await storage.delete(key);
     return { success: true };
   } catch (error) {
