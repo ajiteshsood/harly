@@ -6,7 +6,12 @@ import { useRouter } from "next/navigation";
 import { FileUp, Loader2, Trash2, UserPlus } from "lucide-react";
 import { toast } from "@/lib/notification-island/toast";
 
-import { attachCandidateFile, createCandidate, discardCandidateResumeUpload, previewCandidateResume } from "@/features/candidates/actions";
+import {
+  attachCandidateFile,
+  createCandidate,
+  discardCandidateResumeUpload,
+  previewCandidateResume,
+} from "@/features/candidates/actions";
 import { uploadCandidateResume } from "@/features/candidates/resume-upload-client";
 import { getResumeFileValidationError } from "@/lib/storage-validation";
 import type { ImportJobOption } from "@/features/candidates/import/ImportCandidatesDrawer";
@@ -180,7 +185,16 @@ export function BulkResumeImportDrawer({
   const pendingCount = rows.filter((row) => row.status === "ready").length;
 
   return (
-    <Sheet open={open} onOpenChange={(next) => { setOpen(next); if (!next) reset(); }}>
+    <Sheet
+      open={open}
+      onOpenChange={(next) => {
+        // Prevent Escape, backdrop clicks, or other close requests from cleaning
+        // up files while parsing or candidate creation is still in progress.
+        if (!next && (isPending || isParsing)) return;
+        setOpen(next);
+        if (!next) reset();
+      }}
+    >
       <SheetTrigger asChild>
         <Button variant="outline">
           <FileUp className="size-4" />
@@ -222,7 +236,7 @@ export function BulkResumeImportDrawer({
           {jobs.length > 0 ? (
             <div className="space-y-1.5">
               <Label htmlFor="bulk-resume-job">{t("addToJob")}</Label>
-              <Select value={jobId} onValueChange={setJobId}>
+              <Select value={jobId} onValueChange={setJobId} disabled={isPending || isParsing}>
                 <SelectTrigger id="bulk-resume-job" className="w-full"><SelectValue /></SelectTrigger>
                 <SelectContent>
                   <SelectItem value={NO_JOB}>{t("noJob")}</SelectItem>
@@ -243,7 +257,7 @@ export function BulkResumeImportDrawer({
                   <p className="text-xs text-muted-foreground">{row.status === "created" ? t("created") : t("reviewExtracted")}</p>
                 </div>
                 {row.status === "ready" ? (
-                  <Button type="button" variant="ghost" size="icon" aria-label={t("remove")} onClick={() => {
+                  <Button type="button" variant="ghost" size="icon" aria-label={t("remove")} disabled={isPending || isParsing} onClick={() => {
                     void discardCandidateResumeUpload({ workspaceId, fileUrl: row.fileUrl });
                     setRows((current) => current.filter((item) => item.id !== row.id));
                   }}>
@@ -254,17 +268,17 @@ export function BulkResumeImportDrawer({
               {row.warning ? <p className="text-xs text-muted-foreground">{row.warning}</p> : null}
               {row.error ? <Callout tone="warning">{row.error}</Callout> : null}
               <div className="grid grid-cols-2 gap-2">
-                <Field label={t("firstName")} value={row.firstName} disabled={row.status === "created"} onChange={(v) => updateRow(row.id, "firstName", v)} />
-                <Field label={t("lastName")} value={row.lastName} disabled={row.status === "created"} onChange={(v) => updateRow(row.id, "lastName", v)} />
+                <Field label={t("firstName")} value={row.firstName} disabled={row.status === "created" || isPending} onChange={(v) => updateRow(row.id, "firstName", v)} />
+                <Field label={t("lastName")} value={row.lastName} disabled={row.status === "created" || isPending} onChange={(v) => updateRow(row.id, "lastName", v)} />
               </div>
-              <Field label={t("email")} value={row.email} disabled={row.status === "created"} onChange={(v) => updateRow(row.id, "email", v)} />
+              <Field label={t("email")} value={row.email} disabled={row.status === "created" || isPending} onChange={(v) => updateRow(row.id, "email", v)} />
               <div className="grid grid-cols-2 gap-2">
-                <Field label={t("phone")} value={row.phone} disabled={row.status === "created"} onChange={(v) => updateRow(row.id, "phone", v)} />
-                <Field label={t("location")} value={row.address} disabled={row.status === "created"} onChange={(v) => updateRow(row.id, "address", v)} />
+                <Field label={t("phone")} value={row.phone} disabled={row.status === "created" || isPending} onChange={(v) => updateRow(row.id, "phone", v)} />
+                <Field label={t("location")} value={row.address} disabled={row.status === "created" || isPending} onChange={(v) => updateRow(row.id, "address", v)} />
               </div>
-              <Field label="LinkedIn" value={row.linkedinUrl} disabled={row.status === "created"} onChange={(v) => updateRow(row.id, "linkedinUrl", v)} />
-              <Field label="GitHub" value={row.githubUrl} disabled={row.status === "created"} onChange={(v) => updateRow(row.id, "githubUrl", v)} />
-              <Field label={t("website")} value={row.websiteUrl} disabled={row.status === "created"} onChange={(v) => updateRow(row.id, "websiteUrl", v)} />
+              <Field label="LinkedIn" value={row.linkedinUrl} disabled={row.status === "created" || isPending} onChange={(v) => updateRow(row.id, "linkedinUrl", v)} />
+              <Field label="GitHub" value={row.githubUrl} disabled={row.status === "created" || isPending} onChange={(v) => updateRow(row.id, "githubUrl", v)} />
+              <Field label={t("website")} value={row.websiteUrl} disabled={row.status === "created" || isPending} onChange={(v) => updateRow(row.id, "websiteUrl", v)} />
             </div>
           ))}
           {rows.length === 0 && !isParsing ? <p className="rounded-lg border border-dashed p-6 text-center text-sm text-muted-foreground">{t("empty")}</p> : null}
