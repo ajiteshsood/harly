@@ -26,6 +26,10 @@ import {
 } from "@harly/db";
 import { getWorkspaceAiConfig } from "@/lib/ai/config";
 import { verifyResumeUpload } from "@/features/applications/resume-upload";
+import { extractResumeAutofillFields, type ResumeAutofillFields } from "@/features/applications/resume-autofill";
+import { parseResumeWithAI } from "@/lib/ai/surfaces/parse-resume";
+import { extractResumeText } from "@/lib/resume/extract-text";
+import { storage } from "@/lib/storage";
 import { isAiAnonymizationBlockedError } from "@/lib/ai/candidate-context";
 import {
   composerAttachmentsSchema,
@@ -2576,4 +2580,94 @@ async function getLatestAuthorizedJobForCandidate(
     }
   }
   return null;
+}
+
+
+/**
+ * Parse a freshly uploaded resume for the bulk-review intake. The file is
+ * verified against workspace storage before any text is extracted. AI parsing
+ * is best-effort; the deterministic parser is always available as a fallback.
+ */
+export async function previewCandidateResume(input: {
+  workspaceId: string;
+  fileName: string;
+  fileUrl: string;
+  fileType: string;
+  fileSize: number;
+}): Promise<{
+  success: boolean;
+  error?: string;
+  fields?: ResumeAutofillFields;
+  file?: { fileName: string; fileUrl: string; fileType: string; fileSize: number };
+  warning?: string;
+}> {
+  const t = await getTranslations("server.candidates.actions");
+  try {
+    const { organization: workspace, user } = await getWorkspaceContext();
+    if (workspace.id !== input.workspaceId) {
+      return { success: false, error: t("workspaceAccessDenied") };
+    }
+    await requirePermission(operationPermission("candidate.create"));
+
+    const key = resumeKeyFromUrl(input.fileUrl);
+    if (!key) return { success: false, error: t("fileUploadInvalid") };
+    const verified = await verifyResumeUpload({
+      workspaceId: workspace.id,
+      key,
+      fileName: input.fileName,
+      fileType: input.fileType,
+      fileSize: input.fileSize,
+    });
+    if (!verified) return { success: false, error: t("fileUploadInvalid") };
+
+    const buffer = await storage.read(verified.key);
+    const extracted = await extractResumeText({
+      buffer: Buffer.from(buffer),
+      fileName: verified.fileName,
+      mimeType: verified.fileType,
+    });
+    if (!extracted.text.trim()) {
+      return {
+        success: false,
+        error: extracted.diagnostics[0] ?? t("unableToParseResume"),
+      };
+    }
+
+    let fields: ResumeAutofillFields | undefined;
+    let warning: string | undefined;
+    const aiConfig = await getWorkspaceAiConfig(workspace.id);
+    if (aiConfig) {
+      try {
+        fields = await parseResumeWithAI(aiConfig, extracted.text, undefined, {
+          workspaceId: workspace.id,
+          userId: user.id,
+        });
+      } catch (error) {
+        warning = error instanceof Error ? error.message : t("resumeAiFallback");
+      }
+    }
+    if (!fields) {
+      fields = extractResumeAutofillFields({
+        fileName: verified.fileName,
+        text: extracted.text,
+      });
+      warning ??= t("resumeHeuristicFallback");
+    }
+    return {
+      success: true,
+      fields,
+      file: {
+        fileName: verified.fileName,
+        fileUrl: verified.fileUrl,
+        fileType: verified.fileType,
+        fileSize: verified.fileSize,
+      },
+      warning: extracted.diagnostics.length > 0
+        ? [...(warning ? [warning] : []), ...extracted.diagnostics].join(" ")
+        : warning,
+    };
+  } catch (error) {
+    console.error("Failed to preview candidate resume", error);
+    return { success: false, error: t("unableToParseResume") };
+  }
 }
