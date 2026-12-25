@@ -26,7 +26,10 @@ import {
 } from "@harly/db";
 import { getWorkspaceAiConfig } from "@/lib/ai/config";
 import { verifyResumeUpload } from "@/features/applications/resume-upload";
-import { extractResumeAutofillFields, type ResumeAutofillFields } from "@/features/applications/resume-autofill";
+import {
+  extractResumeAutofillFields,
+  type ResumeAutofillFields,
+} from "@/features/applications/resume-autofill";
 import { parseResumeWithAI } from "@/lib/ai/surfaces/parse-resume";
 import { extractResumeText } from "@/lib/resume/extract-text";
 import { storage } from "@/lib/storage";
@@ -2584,11 +2587,6 @@ async function getLatestAuthorizedJobForCandidate(
 
 
 /**
- * Parse a freshly uploaded resume for the bulk-review intake. The file is
- * verified against workspace storage before any text is extracted. AI parsing
- * is best-effort; the deterministic parser is always available as a fallback.
- */
-/**
  * Delete an uploaded resume that has not been attached to a candidate.
  * The workspace and storage key are revalidated server-side before deletion.
  */
@@ -2624,6 +2622,11 @@ export async function discardCandidateResumeUpload(input: {
   }
 }
 
+/**
+ * Parse a freshly uploaded resume for the bulk-review intake. The file is
+ * verified against workspace storage before any text is extracted. AI parsing
+ * is best-effort; the deterministic parser is always available as a fallback.
+ */
 export async function previewCandidateResume(input: {
   workspaceId: string;
   fileName: string;
