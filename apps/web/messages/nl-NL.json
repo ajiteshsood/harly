@@ -13553,7 +13553,9 @@
         "bulkEmailNoRecipients": "Niemand in deze selectie kan de e-mail ontvangen: het zijn voorbeeldgegevens, ze hebben zich afgemeld of een variabele heeft voor hen geen waarde.",
         "candidateInTrash": "Een kandidaat met dit e-mailadres zit in de prullenbak.",
         "jobNotOpen": "Die vacature staat niet open voor sollicitaties. Publiceer haar eerst, of voeg de kandidaat toe zonder vacature.",
-        "alreadyApplied": "Deze kandidaat heeft al een actieve sollicitatie voor die vacature."
+        "alreadyApplied": "Deze kandidaat heeft al een actieve sollicitatie voor die vacature.",
+        "invalidFile": "Dit bestand is ongeldig of kon niet worden gelezen.",
+        "unableToParseResume": "Het cv kon niet worden verwerkt."
       },
       "validation": {
         "noteBodyRequired": "Notitietekst is verplicht.",
