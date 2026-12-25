@@ -2337,6 +2337,7 @@
         "noJob": "Não adicionar a uma vaga",
         "parsing": "Enviando e extraindo dados dos currículos…",
         "parseFailed": "Não foi possível ler este currículo.",
+        "legacyDocUnsupported": "Arquivos .doc antigos não são compatíveis. Salve o currículo como .docx ou PDF e envie-o novamente.",
         "parsedCount": "{count} currículo(s) pronto(s) para revisão.",
         "empty": "Selecione um ou mais currículos para começar.",
         "reviewExtracted": "Revisar dados extraídos",
