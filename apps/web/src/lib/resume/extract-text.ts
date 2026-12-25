@@ -229,6 +229,13 @@ export async function extractResumeText(input: ExtractTextInput): Promise<Extrac
       diagnostics.push(`declared type ${declared} does not match file content (${sniffed}); using content type`);
     }
   }
+  // Legacy binary .doc files use the OLE container, which Mammoth does not parse.
+  // Return a useful conversion instruction instead of a misleading parser error.
+  if (kind === "doc") {
+    diagnostics.push("Legacy .doc files are not supported for text extraction. Please save the resume as .docx or PDF and upload it again.");
+    return { text: "", kind, diagnostics, truncated: false };
+  }
+
   // Declared binary format but plain-text bytes: the file is not what it claims.
   if (sniffed === "txt" && (declared === "pdf" || declared === "docx" || declared === "doc")) {
     diagnostics.push(`file claims to be ${declared} but has no ${declared} signature; read as plain text`);
