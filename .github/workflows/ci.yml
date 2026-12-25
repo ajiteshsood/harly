@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
-    branches: [main]
+    branches: [main, aj-fixes-and-bulk-import]
   # Called by release-image.yml so the exact tagged commit is linted, typechecked,
   # built and tested before any image is published.
   workflow_call:
