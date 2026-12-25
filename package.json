@@ -76,7 +76,7 @@
       "fast-copy@>=4.0.0 <4.1.0": "4.3.1",
       "@mintlify/cli>sharp": "0.35.6",
       "js-yaml@>=4.0.0 <4.3.2": "4.3.2",
-      "htmlparser2@12>domutils": "4.1.2"
+      "htmlparser2>domutils": "4.1.2"
     },
     "packageExtensions": {
       "drizzle-orm": {
