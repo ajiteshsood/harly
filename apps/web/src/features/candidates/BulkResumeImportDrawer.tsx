@@ -73,6 +73,7 @@ export function BulkResumeImportDrawer({
     setIsParsing(true);
     let added = 0;
     for (const file of files) {
+      let uploadedFileUrl: string | undefined;
       const invalid = getResumeFileValidationError(file, tStorage);
       if (invalid) {
         setParseError(`${file.name}: ${invalid}`);
@@ -80,6 +81,7 @@ export function BulkResumeImportDrawer({
       }
       try {
         const uploaded = await uploadCandidateResume(file);
+        uploadedFileUrl = uploaded.fileUrl;
         const parsed = await previewCandidateResume({
           workspaceId,
           fileName: uploaded.fileName,
@@ -113,6 +115,9 @@ export function BulkResumeImportDrawer({
         }]);
         added += 1;
       } catch (error) {
+        if (uploadedFileUrl) {
+          await discardCandidateResumeUpload({ workspaceId, fileUrl: uploadedFileUrl });
+        }
         setParseError((current) => [current, `${file.name}: ${error instanceof Error ? error.message : t("parseFailed")}`].filter(Boolean).join("\n"));
       }
     }
