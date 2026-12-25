@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useId, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { FileUp, Loader2, Trash2, UserPlus } from "lucide-react";
@@ -26,6 +26,7 @@ type ResumeRow = {
   fileUrl: string;
   fileType: string;
   fileSize: number;
+  contentHash: string;
   firstName: string;
   lastName: string;
   email: string;
@@ -93,6 +94,7 @@ export function BulkResumeImportDrawer({
           fileUrl: parsed.file!.fileUrl,
           fileType: parsed.file!.fileType,
           fileSize: parsed.file!.fileSize,
+          contentHash: uploaded.contentHash,
           firstName: fields.firstName ?? "",
           lastName: fields.lastName ?? "",
           email: fields.email ?? "",
@@ -151,6 +153,7 @@ export function BulkResumeImportDrawer({
           fileUrl: row.fileUrl,
           fileType: row.fileType,
           fileSize: row.fileSize,
+          contentHash: row.contentHash,
         });
         setRows((current) => current.map((item) => item.id === row.id ? {
           ...item,
@@ -259,7 +262,7 @@ export function BulkResumeImportDrawer({
 }
 
 function Field({ label, value, disabled, onChange }: { label: string; value: string; disabled: boolean; onChange: (value: string) => void }) {
-  const id = label.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  const id = useId();
   return (
     <div className="min-w-0 space-y-1">
       <Label htmlFor={id}>{label}</Label>
