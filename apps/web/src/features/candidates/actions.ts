@@ -2629,7 +2629,7 @@ export async function previewCandidateResume(input: {
     if (!extracted.text.trim()) {
       return {
         success: false,
-        error: extracted.diagnostics[0] ?? t("unableToParseResume"),
+        error: extracted.diagnostics[0] ?? t("invalidFile"),
       };
     }
 
@@ -2643,7 +2643,7 @@ export async function previewCandidateResume(input: {
           userId: user.id,
         });
       } catch (error) {
-        warning = error instanceof Error ? error.message : t("resumeAiFallback");
+        warning = "AI parsing was unavailable; basic extraction was used.";
       }
     }
     if (!fields) {
@@ -2651,7 +2651,7 @@ export async function previewCandidateResume(input: {
         fileName: verified.fileName,
         text: extracted.text,
       });
-      warning ??= t("resumeHeuristicFallback");
+      warning ??= "Basic resume extraction was used.";
     }
     return {
       success: true,
