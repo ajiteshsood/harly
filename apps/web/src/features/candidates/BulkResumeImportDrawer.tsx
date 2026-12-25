@@ -42,6 +42,8 @@ type ResumeRow = {
   websiteUrl: string;
   warning?: string;
   error?: string;
+  /** True only after the resume is confirmed attached to its candidate. */
+  resumeAttached?: boolean;
   status: "ready" | "created";
 };
 
@@ -63,7 +65,9 @@ export function BulkResumeImportDrawer({
   const [parseError, setParseError] = useState<string | null>(null);
 
   function reset() {
-    const pendingUploads = rows.filter((row) => row.status === "ready");
+    // Also clean up uploads whose candidate was created but whose attachment failed.
+    // Attached files are protected again by the server-side discard action.
+    const pendingUploads = rows.filter((row) => !row.resumeAttached);
     for (const row of pendingUploads) {
       void discardCandidateResumeUpload({ workspaceId, fileUrl: row.fileUrl });
     }
@@ -177,6 +181,7 @@ export function BulkResumeImportDrawer({
         setRows((current) => current.map((item) => item.id === row.id ? {
           ...item,
           status: "created",
+          resumeAttached: attached.success,
           error: attached.success ? undefined : t("resumeAttachFailed"),
         } : item));
         created += 1;
@@ -260,7 +265,7 @@ export function BulkResumeImportDrawer({
                   <p className="truncate text-sm font-medium">{row.fileName}</p>
                   <p className="text-xs text-muted-foreground">{row.status === "created" ? t("created") : t("reviewExtracted")}</p>
                 </div>
-                {row.status === "ready" ? (
+                {!row.resumeAttached ? (
                   <Button type="button" variant="ghost" size="icon" aria-label={t("remove")} disabled={isPending || isParsing} onClick={() => {
                     void discardCandidateResumeUpload({ workspaceId, fileUrl: row.fileUrl });
                     setRows((current) => current.filter((item) => item.id !== row.id));
