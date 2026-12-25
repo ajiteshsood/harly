@@ -79,6 +79,10 @@ export function BulkResumeImportDrawer({
     let added = 0;
     for (const file of files) {
       let uploadedFileUrl: string | undefined;
+      if (/\.doc$/i.test(file.name)) {
+        setParseError((current) => [current, `${file.name}: ${t("legacyDocUnsupported")}`].filter(Boolean).join("\n"));
+        continue;
+      }
       const invalid = getResumeFileValidationError(file, tStorage);
       if (invalid) {
         setParseError(`${file.name}: ${invalid}`);
@@ -222,7 +226,7 @@ export function BulkResumeImportDrawer({
               id="bulk-resume-files"
               type="file"
               multiple
-              accept=".pdf,.doc,.docx,.txt,.json"
+              accept=".pdf,.docx,.txt,.json"
               disabled={isParsing || isPending}
               onChange={(event) => {
                 const files = Array.from(event.target.files ?? []);
