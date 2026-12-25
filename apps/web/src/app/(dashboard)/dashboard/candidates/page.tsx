@@ -325,16 +325,6 @@ const initialImportSource: ImportSource | undefined =
           icon={Users}
           title={t("emptyTitle")}
           description={t("emptyDescription")}
-          action={
-            canCreateCandidates ? (
-              <AddCandidateDrawer
-                workspaceId={workspaceContext.organization.id}
-                jobs={importJobsProp}
-                members={members}
-                currentUserId={workspaceContext.user.id}
-              />
-            ) : undefined
-          }
           secondaryAction={
             <ImportCandidatesDrawer jobs={importJobsProp} initialSource={initialImportSource} />
           }
