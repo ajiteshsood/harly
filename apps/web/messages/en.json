@@ -2356,7 +2356,8 @@
       "creating": "Creating…",
       "createCount": "Create {count} candidate(s)",
       "retryRecovery": "Retry unfinished steps",
-      "recoveryComplete": "Candidate setup completed."
+      "recoveryComplete": "Candidate setup completed.",
+      "batchSummary": "{created} created · {review} need attention · {ready} ready to create"
     },
     "editCandidate": {
       "title": "Edit candidate",
