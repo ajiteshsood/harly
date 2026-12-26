@@ -281,7 +281,7 @@ export function BulkResumeImportDrawer({
         // Prevent Escape, backdrop clicks, or other close requests from cleaning
         // up files while parsing or candidate creation is still in progress.
         if (!next && (isPending || isParsing || hasUnfinishedRecovery)) {
-          if (hasUnfinishedRecovery) toast.warning(t("finishRecoveryBeforeClose"));
+          if (hasUnfinishedRecovery) toast.warning(t("retryRecovery"));
           return;
         }
         setOpen(next);
