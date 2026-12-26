@@ -87,7 +87,7 @@ export async function addToPoolAction(input: {
     });
   } catch (error) {
     if (isActivePoolEntryUniqueViolation(error)) {
-      return { success: false, error: t("alreadyInPool") };
+      return { success: false, error: t("alreadyInPool"), code: "already_in_pool" };
     }
     throw error;
   }
