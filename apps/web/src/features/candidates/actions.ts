@@ -109,7 +109,7 @@ import {
 } from "./resume-details";
 import { resumeKeyFromUrl } from "@/lib/resume/storage-key";
 import { isCandidateEmailConflict } from "./create-candidate-errors";
-import { normalizePhone, phonesMatch } from "./duplicate-signals";
+import { normalizePhone, phoneKey, phonesMatch } from "./duplicate-signals";
 import { createApplicationInTx } from "@/features/applications/create-application";
 import { isWorkspaceStorageKey } from "@/lib/storage-validation";
 import { withNotificationCopy } from "@/features/notifications/copy";
