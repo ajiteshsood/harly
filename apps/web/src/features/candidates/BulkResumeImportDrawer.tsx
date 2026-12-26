@@ -148,7 +148,6 @@ export function BulkResumeImportDrawer({
     if (ready.length === 0) return;
     startTransition(async () => {
       let created = 0;
-      let addedToPool = 0;
       let failed = 0;
       for (const row of ready) {
         // Incomplete rows stay in the drawer for correction; they do not block
@@ -187,7 +186,6 @@ export function BulkResumeImportDrawer({
             candidateId: result.candidateId,
             source: "imported",
           });
-          if (pooled.success) addedToPool += 1;
           else poolError = pooled.error ?? t("createFailed");
         }
 
@@ -209,7 +207,6 @@ export function BulkResumeImportDrawer({
         created += 1;
       }
       if (created > 0) toast.success(t("createdCount", { count: created }));
-      if (addedToPool > 0) toast.success(t("addedToPool", { count: addedToPool }));
       setParseError(failed > 0 ? t("createFailed") : null);
       router.refresh();
     });
