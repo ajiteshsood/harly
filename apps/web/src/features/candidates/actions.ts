@@ -808,7 +808,7 @@ export async function createCandidate(input: {
   success: boolean;
   error?: string;
   /** Stable reason for a refusal the form can act on. */
-  code?: "candidateEmailExists" | "candidateInTrash" | "jobNotOpen" | "alreadyApplied";
+  code?: "candidateEmailExists" | "candidatePhoneExists" | "candidateInTrash" | "jobNotOpen" | "alreadyApplied";
   /** The trashed candidate that already has this email, so the form can offer to restore it. */
   existingCandidateId?: string;
   candidateId?: string;
@@ -894,8 +894,8 @@ export async function createCandidate(input: {
         );
         if (phoneMatch) {
           return {
-            error: t("candidateEmailExists"),
-            code: "candidateEmailExists",
+            error: t("candidatePhoneExists"),
+            code: "candidatePhoneExists",
           } as const;
         }
       }
