@@ -584,6 +584,27 @@ export function CandidatesTable({
     });
   }
 
+  async function runBulkAddToPool() {
+    const candidatesToAdd = selectedRows.filter((row) => !row.inPool);
+    if (candidatesToAdd.length === 0) {
+      toast.success(tx("addedToPool", { name: String(selectedRows.length) }));
+      return;
+    }
+    startTransition(async () => {
+      let added = 0;
+      let failed = 0;
+      for (const row of candidatesToAdd) {
+        const result = await addToPoolAction({ candidateId: row.id, source: "sourced" });
+        if (result.success) added += 1;
+        else failed += 1;
+      }
+      if (failed > 0) toast.warning(`${added} added to Talent Pool; ${failed} could not be added.`);
+      else toast.success(`${added} added to Talent Pool.`);
+      setSelected(new Set());
+      router.refresh();
+    });
+  }
+
   async function runBulkDelete() {
     const ids = filtered.filter((r) => selected.has(r.id)).map((r) => r.id);
     if (ids.length === 0) return;
@@ -984,6 +1005,12 @@ export function CandidatesTable({
       </DirectoryCard>
 
       <BulkActionBar count={selectedCount} onClear={() => setSelected(new Set())}>
+        {selectedRows.some((row) => !row.inPool) ? (
+          <BulkAction disabled={isPending} onClick={runBulkAddToPool}>
+            <BookmarkSimpleIcon />
+            {t("addToPool")}
+          </BulkAction>
+        ) : null}
         <BulkAction disabled={isPending} onClick={() => setBulkEmailOpen(true)}>
           <Mail />
           {t("email")}
