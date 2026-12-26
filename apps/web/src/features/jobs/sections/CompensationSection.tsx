@@ -11,7 +11,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
-const currencies = ["USD", "INR", "EUR", "GBP", "CLP", "MXN", "ARS", "BRL", "COP"];
+const currencies = ["INR", "USD"];
 
 export function CompensationSection({ job }: { job?: Job }) {
   const t = useTranslations("jobs.compensation");
