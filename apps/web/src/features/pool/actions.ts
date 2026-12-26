@@ -14,7 +14,7 @@ import {
 import { createApplication } from "@/features/applications/create-application";
 import { isActivePoolEntryUniqueViolation } from "@/features/pool/errors";
 
-export type PoolActionState = { success: boolean; error?: string };
+export type PoolActionState = { success: boolean; error?: string; code?: "already_in_pool" };
 
 const addToPoolSchema = z.object({
   candidateId: z.string().uuid(),
@@ -73,7 +73,7 @@ export async function addToPoolAction(input: {
     .limit(1);
 
   if (existing) {
-    return { success: false, error: t("alreadyInPool") };
+    return { success: false, error: t("alreadyInPool"), code: "already_in_pool" };
   }
 
   try {
