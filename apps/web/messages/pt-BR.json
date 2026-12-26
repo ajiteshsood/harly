@@ -5384,8 +5384,8 @@
         "nounPlural": "candidatos",
         "selectCandidate": "Selecionar {name}",
         "bulkMovedToTrashSkipped": "{count, plural, one {# candidato movido} other {# candidatos movidos}} para a lixeira. {skipped, plural, one {# foi deixado de fora (contratado ou fora do seu acesso).} other {# foram deixados de fora (contratados ou fora do seu acesso).}}",
-        "bulkPoolAdded": "{count, plural, one {# candidate added to the Talent Pool.} other {# candidates added to the Talent Pool.}}",
-        "bulkPoolAddedWithFailures": "{added, plural, one {# candidate added} other {# candidates added}} to the Talent Pool; {failed, plural, one {# could not be added.} other {# could not be added.}}"
+        "bulkPoolAdded": "{count, plural, one {# candidato adicionado ao banco de talentos.} other {# candidatos adicionados ao banco de talentos.}}",
+        "bulkPoolAddedWithFailures": "{added, plural, one {# candidato adicionado} other {# candidatos adicionados}} ao banco de talentos; {failed, plural, one {# não pôde ser adicionado.} other {# não puderam ser adicionados.}}"
       },
       "scorecardList": {
         "rating": {
@@ -13558,7 +13558,7 @@
         "alreadyApplied": "Este candidato já tem uma candidatura ativa para essa vaga.",
         "invalidFile": "Este arquivo é inválido ou não pôde ser lido.",
         "unableToParseResume": "Não foi possível processar o currículo.",
-        "candidatePhoneExists": "A candidate with this phone number already exists."
+        "candidatePhoneExists": "Já existe um candidato com este número de telefone."
       },
       "validation": {
         "noteBodyRequired": "O texto da nota é obrigatório.",
