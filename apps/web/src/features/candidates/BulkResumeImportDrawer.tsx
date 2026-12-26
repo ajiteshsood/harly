@@ -182,27 +182,39 @@ export function BulkResumeImportDrawer({
 
         let poolError: string | undefined;
         if (jobId === NO_JOB) {
-          const pooled = await addToPoolAction({
-            candidateId: result.candidateId,
-            source: "imported",
-          });
-          if (!pooled.success) poolError = pooled.error ?? t("createFailed");
+          try {
+            const pooled = await addToPoolAction({
+              candidateId: result.candidateId,
+              source: "imported",
+            });
+            if (!pooled.success) poolError = pooled.error ?? t("createFailed");
+          } catch {
+            poolError = t("createFailed");
+          }
         }
 
-        const attached = await attachCandidateFile({
-          candidateId: result.candidateId,
-          workspaceId,
-          fileName: row.fileName,
-          fileUrl: row.fileUrl,
-          fileType: row.fileType,
-          fileSize: row.fileSize,
-          contentHash: row.contentHash,
-        });
+        let resumeAttached = false;
+        let attachmentError: string | undefined;
+        try {
+          const attached = await attachCandidateFile({
+            candidateId: result.candidateId,
+            workspaceId,
+            fileName: row.fileName,
+            fileUrl: row.fileUrl,
+            fileType: row.fileType,
+            fileSize: row.fileSize,
+            contentHash: row.contentHash,
+          });
+          resumeAttached = attached.success;
+          if (!attached.success) attachmentError = t("resumeAttachFailed");
+        } catch {
+          attachmentError = t("resumeAttachFailed");
+        }
         setRows((current) => current.map((item) => item.id === row.id ? {
           ...item,
           status: "created",
-          resumeAttached: attached.success,
-          error: poolError ?? (attached.success ? undefined : t("resumeAttachFailed")),
+          resumeAttached,
+          error: poolError ?? attachmentError,
         } : item));
         created += 1;
       }
