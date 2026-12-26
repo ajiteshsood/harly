@@ -2,7 +2,6 @@ import "server-only";
 
 import {
   type AnyColumn,
-  type SQL,
   and,
   eq,
   isNull,
@@ -15,14 +14,8 @@ import {
 import { candidateDuplicateDismissals, candidates, db } from "@harly/db";
 
 import {
-  ACCENT_FROM,
-  ACCENT_TO,
   assessDuplicate,
   type DuplicateAssessment,
-  escapeLikePattern,
-  nameTokens,
-  normalizeGithubUrl,
-  normalizeLinkedinUrl,
   phoneKey,
   normalizeEmail,
 } from "@/features/candidates/duplicate-signals";
@@ -59,25 +52,15 @@ export type DuplicateSuspect = {
   assessment: DuplicateAssessment;
 };
 
-const folded = (column: AnyColumn | SQL) =>
-  sql`translate(lower(${column}), ${ACCENT_FROM}, ${ACCENT_TO})`;
-
-/** SQL twin of `normalizeEmail`, so identical mailboxes are found by the database. */
+/** SQL twin of normalizeEmail: trim surrounding whitespace and lowercase only. */
 function emailKeySql(column: AnyColumn) {
-  const lowered = sql`lower(${column})`;
-  const domain = sql`split_part(${lowered}, '@', 2)`;
-  const local = sql`split_part(split_part(${lowered}, '@', 1), '+', 1)`;
-  return sql`case when ${domain} in ('gmail.com', 'googlemail.com')
-    then replace(${local}, '.', '') || '@gmail.com'
-    else ${local} || '@' || ${domain} end`;
+  return sql`lower(btrim(${column}))`;
 }
 
 /**
  * Other candidates in the workspace that may be the same person as
  * `candidateId`, strongest first, each with the reasons it matched. The
- * database narrows the field to rows sharing an email, phone, profile link or
- * every word of the full name; `assessDuplicate` then decides, so a shared
- * first or last name alone never produces a suggestion. Pairs marked "not a
+ * database narrows the field to rows sharing an email, phone, or phone; assessDuplicate then applies the email-first, phone-fallback rule. Pairs marked "not a
  * duplicate" are left out. `scope` limits the rows the caller may see.
  */
 export async function findDuplicateSuspects(input: {
@@ -107,26 +90,6 @@ export async function findDuplicateSuspects(input: {
     clauses.push(
       sql`right(regexp_replace(coalesce(${candidates.phone}, ''), '\\D', '', 'g'), 8) = ${phone}`,
     );
-  }
-  const linkedin = normalizeLinkedinUrl(target.linkedinUrl);
-  if (linkedin) {
-    clauses.push(
-      sql`lower(substring(${candidates.linkedinUrl} from 'linkedin\\.com/(?:in|pub)/([^/?#[:space:]]+)')) = ${linkedin}`,
-    );
-  }
-  const github = normalizeGithubUrl(target.githubUrl);
-  if (github) {
-    clauses.push(
-      sql`lower(substring(${candidates.githubUrl} from 'github\\.com/([^/?#[:space:]]+)')) = ${github}`,
-    );
-  }
-  const words = nameTokens(target.firstName, target.lastName);
-  if (words) {
-    const haystack = folded(sql`${candidates.firstName} || ' ' || ${candidates.lastName}`);
-    const everyWord = words.map(
-      (word) => sql`${haystack} like ${`%${escapeLikePattern(word)}%`} escape '\\'`,
-    );
-    clauses.push(sql`(${sql.join(everyWord, sql` and `)})`);
   }
   if (clauses.length === 0) return { target, suspects: [] };
 
