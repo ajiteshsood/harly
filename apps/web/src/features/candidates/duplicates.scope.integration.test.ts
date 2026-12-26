@@ -70,7 +70,7 @@ describe.skipIf(!runPipelineIntegration)("duplicate candidates (database)", () =
   beforeAll(async () => {
     fx = await createAuthorizationFixture();
     target = await addCandidate("Dana", last, email, fx.jobA);
-    sameEmail = await addCandidate("D.", `Other${tag}`, `DANA.${tag}+jobs@Example.test`, fx.jobA);
+    sameEmail = await addCandidate("D.", `Other${tag}`, `DANA.${tag}@Example.test`, fx.jobA);
     reversedName = await addCandidate(last, "Dana", `reversed.${tag}@example.test`, fx.jobB);
     sameLastName = await addCandidate("Ana", last, `ana.${tag}@example.test`, fx.jobA);
     sameFirstName = await addCandidate("Dana", `Mendez${tag}`, `mendez.${tag}@example.test`, fx.jobA);
@@ -80,18 +80,12 @@ describe.skipIf(!runPipelineIntegration)("duplicate candidates (database)", () =
     await fx?.cleanup();
   });
 
-  it("matches shared email and full name, never only a first or last name", async () => {
+  it("matches an exact email regardless of case, but never names or profile details", async () => {
     actAs("full");
     const rows = await findSuspectDuplicates(target, fx.workspaceId);
-    expect(ids(rows)).toEqual([sameEmail, reversedName].sort());
-    expect(rows.find((row) => row.candidateId === sameEmail)).toMatchObject({
-      confidence: "high",
-      reasons: ["email"],
-    });
-    expect(rows.find((row) => row.candidateId === reversedName)).toMatchObject({
-      confidence: "medium",
-      reasons: ["name"],
-    });
+    expect(ids(rows)).toEqual([sameEmail]);
+    expect(rows[0]).toMatchObject({ confidence: "high", reasons: ["email"] });
+    expect(ids(rows)).not.toContain(reversedName);
     expect(ids(rows)).not.toContain(sameLastName);
     expect(ids(rows)).not.toContain(sameFirstName);
   });
@@ -126,7 +120,7 @@ describe.skipIf(!runPipelineIntegration)("duplicate candidates (database)", () =
     // Repeating the decision is harmless.
     expect(await dismissDuplicatePair({ ...pair, candidateId: sameEmail, otherCandidateId: target })).toBe(true);
 
-    expect(ids(await findSuspectDuplicates(target, fx.workspaceId))).toEqual([reversedName]);
+    expect(ids(await findSuspectDuplicates(target, fx.workspaceId))).toEqual([]);
     expect(ids(await findSuspectDuplicates(sameEmail, fx.workspaceId))).not.toContain(target);
     expect(
       await db
@@ -144,7 +138,7 @@ describe.skipIf(!runPipelineIntegration)("duplicate candidates (database)", () =
     expect(ids(await listDismissedDuplicates(target, fx.workspaceId))).toEqual([sameEmail]);
 
     await restoreDuplicatePair({ ...pair, candidateId: sameEmail, otherCandidateId: target });
-    expect(ids(await findSuspectDuplicates(target, fx.workspaceId))).toEqual([sameEmail, reversedName].sort());
+    expect(ids(await findSuspectDuplicates(target, fx.workspaceId))).toEqual([sameEmail]);
     expect(await listDismissedDuplicates(target, fx.workspaceId)).toEqual([]);
   });
 
