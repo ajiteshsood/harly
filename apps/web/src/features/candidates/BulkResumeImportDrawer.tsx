@@ -271,7 +271,17 @@ export function BulkResumeImportDrawer({
     });
   }
 
-  const pendingCount = rows.filter((row) => row.status === "ready").length;
+  const eligibleCount = rows.filter((row) => row.status === "ready" && row.firstName.trim() && row.lastName.trim() && row.email.trim()).length;
+  const completedCount = rows.filter((row) => row.status === "created" && !row.error && row.resumeAttached && (!row.needsPool || row.poolAdded)).length;
+  const needsAttentionCount = rows.filter((row) => row.status === "ready" && (!row.firstName.trim() || !row.lastName.trim() || !row.email.trim() || Boolean(row.error))).length
+    + rows.filter((row) => row.status === "created" && Boolean(row.error)).length;
+  const visibleRows = rows
+    .filter((row) => row.status === "ready" || Boolean(row.error))
+    .sort((a, b) => {
+      const aNeedsAttention = Boolean(a.error) || !a.firstName.trim() || !a.lastName.trim() || !a.email.trim();
+      const bNeedsAttention = Boolean(b.error) || !b.firstName.trim() || !b.lastName.trim() || !b.email.trim();
+      return Number(bNeedsAttention) - Number(aNeedsAttention);
+    });
   const hasUnfinishedRecovery = rows.some((row) => row.status === "created" && ((!row.resumeAttached) || (row.needsPool && !row.poolAdded)));
 
   return (
@@ -302,8 +312,8 @@ export function BulkResumeImportDrawer({
             <SheetClose asChild>
               <Button variant="outline" disabled={isPending || isParsing || hasUnfinishedRecovery}>{t("close")}</Button>
             </SheetClose>
-            <Button type="button" onClick={createAll} disabled={isPending || isParsing || pendingCount === 0}>
-              {isPending ? <><Loader2 className="size-4 animate-spin" />{t("creating")}</> : <><UserPlus className="size-4" />{t("createCount", { count: pendingCount })}</>}
+            <Button type="button" onClick={createAll} disabled={isPending || isParsing || eligibleCount === 0}>
+              {isPending ? <><Loader2 className="size-4 animate-spin" />{t("creating")}</> : <><UserPlus className="size-4" />{t("createCount", { count: eligibleCount })}</>}
             </Button>
           </>
         }
@@ -340,9 +350,14 @@ export function BulkResumeImportDrawer({
           ) : null}
 
           {isParsing ? <p className="text-sm text-muted-foreground">{t("parsing")}</p> : null}
+          {rows.length > 0 ? (
+            <div className="rounded-lg bg-muted/50 px-3 py-2 text-sm" aria-live="polite">
+              {t("batchSummary", { created: completedCount, review: needsAttentionCount, ready: eligibleCount })}
+            </div>
+          ) : null}
           {parseError ? <Callout tone="warning"><span className="whitespace-pre-line">{parseError}</span></Callout> : null}
 
-          {rows.map((row) => (
+          {visibleRows.map((row) => (
             <div key={row.id} className="space-y-3 rounded-lg border p-3">
               <div className="flex items-center justify-between gap-2">
                 <div className="min-w-0">
