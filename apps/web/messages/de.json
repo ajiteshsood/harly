@@ -2356,7 +2356,8 @@
       "creating": "Wird angelegt…",
       "createCount": "{count} Kandidat(en) anlegen",
       "retryRecovery": "Offene Schritte erneut versuchen",
-      "recoveryComplete": "Kandidatenverarbeitung abgeschlossen."
+      "recoveryComplete": "Kandidatenverarbeitung abgeschlossen.",
+      "batchSummary": "{created} erstellt · {review} benötigen Aufmerksamkeit · {ready} bereit zum Erstellen"
     },
     "editCandidate": {
       "title": "Kandidat:in bearbeiten",
