@@ -12,6 +12,7 @@ import {
   discardCandidateResumeUpload,
   previewCandidateResume,
 } from "@/features/candidates/actions";
+import { addToPoolAction } from "@/features/pool/actions";
 import { uploadCandidateResume } from "@/features/candidates/resume-upload-client";
 import { getResumeFileValidationError } from "@/lib/storage-validation";
 import type { ImportJobOption } from "@/features/candidates/import/ImportCandidatesDrawer";
@@ -145,14 +146,22 @@ export function BulkResumeImportDrawer({
   function createAll() {
     const ready = rows.filter((row) => row.status === "ready");
     if (ready.length === 0) return;
-    const invalid = ready.find((row) => !row.firstName.trim() || !row.lastName.trim() || !row.email.trim());
-    if (invalid) {
-      setParseError(t("requiredFields", { file: invalid.fileName }));
-      return;
-    }
     startTransition(async () => {
       let created = 0;
+      let addedToPool = 0;
+      let failed = 0;
+      let needsReview = 0;
       for (const row of ready) {
+        // Incomplete rows stay in the drawer for correction; they do not block
+        // valid candidates elsewhere in the batch.
+        if (!row.firstName.trim() || !row.lastName.trim() || !row.email.trim()) {
+          needsReview += 1;
+          setRows((current) => current.map((item) => item.id === row.id
+            ? { ...item, error: t("requiredFields", { file: item.fileName }) }
+            : item));
+          continue;
+        }
+
         const result = await createCandidate({
           workspaceId,
           firstName: row.firstName,
@@ -167,9 +176,23 @@ export function BulkResumeImportDrawer({
           applyToJobId: jobId === NO_JOB ? undefined : jobId,
         });
         if (!result.success || !result.candidateId) {
-          setRows((current) => current.map((item) => item.id === row.id ? { ...item, error: result.error ?? t("createFailed") } : item));
+          failed += 1;
+          setRows((current) => current.map((item) => item.id === row.id
+            ? { ...item, error: result.error ?? t("createFailed") }
+            : item));
           continue;
         }
+
+        let poolError: string | undefined;
+        if (jobId === NO_JOB) {
+          const pooled = await addToPoolAction({
+            candidateId: result.candidateId,
+            source: "imported",
+          });
+          if (pooled.success) addedToPool += 1;
+          else poolError = pooled.error ?? t("createFailed");
+        }
+
         const attached = await attachCandidateFile({
           candidateId: result.candidateId,
           workspaceId,
@@ -183,11 +206,22 @@ export function BulkResumeImportDrawer({
           ...item,
           status: "created",
           resumeAttached: attached.success,
-          error: attached.success ? undefined : t("resumeAttachFailed"),
+          error: poolError ?? (attached.success ? undefined : t("resumeAttachFailed")),
         } : item));
         created += 1;
       }
-      if (created > 0) toast.success(t("createdCount", { count: created }));
+      if (created > 0) {
+        toast.success(
+          jobId === NO_JOB
+            ? t("createdCount", { count: addedToPool })
+            : t("createdCount", { count: created }),
+        );
+      }
+      if (needsReview > 0 || failed > 0) {
+        setParseError(t("batchReviewSummary", { review: needsReview, failed }));
+      } else {
+        setParseError(null);
+      }
       router.refresh();
     });
   }
