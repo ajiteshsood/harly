@@ -2356,7 +2356,8 @@
       "creating": "Creando…",
       "createCount": "Crear {count} candidato(s)",
       "retryRecovery": "Reintentar pasos pendientes",
-      "recoveryComplete": "Se completó la preparación del candidato."
+      "recoveryComplete": "Se completó la preparación del candidato.",
+      "batchSummary": "{created} creados · {review} necesitan atención · {ready} listos para crear"
     },
     "editCandidate": {
       "title": "Editar candidato",
