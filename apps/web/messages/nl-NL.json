@@ -5384,8 +5384,8 @@
         "nounPlural": "kandidaten",
         "selectCandidate": "{name} selecteren",
         "bulkMovedToTrashSkipped": "{count, plural, one {# kandidaat} other {# kandidaten}} naar de prullenbak verplaatst. {skipped, plural, one {# is overgeslagen (aangenomen, of buiten je toegang).} other {# zijn overgeslagen (aangenomen, of buiten je toegang).}}",
-        "bulkPoolAdded": "{count, plural, one {# candidate added to the Talent Pool.} other {# candidates added to the Talent Pool.}}",
-        "bulkPoolAddedWithFailures": "{added, plural, one {# candidate added} other {# candidates added}} to the Talent Pool; {failed, plural, one {# could not be added.} other {# could not be added.}}"
+        "bulkPoolAdded": "{count, plural, one {# kandidaat toegevoegd aan de talentenpool.} other {# kandidaten toegevoegd aan de talentenpool.}}",
+        "bulkPoolAddedWithFailures": "{added, plural, one {# kandidaat toegevoegd} other {# kandidaten toegevoegd}} aan de talentenpool; {failed, plural, one {# kon niet worden toegevoegd.} other {# konden niet worden toegevoegd.}}"
       },
       "scorecardList": {
         "rating": {
@@ -13558,7 +13558,7 @@
         "alreadyApplied": "Deze kandidaat heeft al een actieve sollicitatie voor die vacature.",
         "invalidFile": "Dit bestand is ongeldig of kon niet worden gelezen.",
         "unableToParseResume": "Het cv kon niet worden verwerkt.",
-        "candidatePhoneExists": "A candidate with this phone number already exists."
+        "candidatePhoneExists": "Er bestaat al een kandidaat met dit telefoonnummer."
       },
       "validation": {
         "noteBodyRequired": "Notitietekst is verplicht.",
