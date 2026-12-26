@@ -2354,7 +2354,10 @@
       "resumeAttachFailed": "De kandidaat is aangemaakt, maar het cv kon niet worden toegevoegd. Upload het via het kandidaatprofiel.",
       "createdCount": "{count} kandidaat/kandidaten aangemaakt.",
       "creating": "Aanmaken…",
-      "createCount": "{count} kandidaat/kandidaten aanmaken"
+      "createCount": "{count} kandidaat/kandidaten aanmaken",
+      "retryRecovery": "Onvoltooide stappen opnieuw proberen",
+      "recoveryComplete": "De kandidaat is volledig verwerkt.",
+      "batchSummary": "{created} aangemaakt · {review} vereisen aandacht · {ready} klaar om aan te maken"
     },
     "editCandidate": {
       "title": "Kandidaat bewerken",
@@ -5383,7 +5386,9 @@
         "nounSingular": "kandidaat",
         "nounPlural": "kandidaten",
         "selectCandidate": "{name} selecteren",
-        "bulkMovedToTrashSkipped": "{count, plural, one {# kandidaat} other {# kandidaten}} naar de prullenbak verplaatst. {skipped, plural, one {# is overgeslagen (aangenomen, of buiten je toegang).} other {# zijn overgeslagen (aangenomen, of buiten je toegang).}}"
+        "bulkMovedToTrashSkipped": "{count, plural, one {# kandidaat} other {# kandidaten}} naar de prullenbak verplaatst. {skipped, plural, one {# is overgeslagen (aangenomen, of buiten je toegang).} other {# zijn overgeslagen (aangenomen, of buiten je toegang).}}",
+        "bulkPoolAdded": "{count, plural, one {# kandidaat toegevoegd aan de talentenpool.} other {# kandidaten toegevoegd aan de talentenpool.}}",
+        "bulkPoolAddedWithFailures": "{added, plural, one {# kandidaat toegevoegd} other {# kandidaten toegevoegd}} aan de talentenpool; {failed, plural, one {# kon niet worden toegevoegd.} other {# konden niet worden toegevoegd.}}"
       },
       "scorecardList": {
         "rating": {
@@ -13555,7 +13560,8 @@
         "jobNotOpen": "Die vacature staat niet open voor sollicitaties. Publiceer haar eerst, of voeg de kandidaat toe zonder vacature.",
         "alreadyApplied": "Deze kandidaat heeft al een actieve sollicitatie voor die vacature.",
         "invalidFile": "Dit bestand is ongeldig of kon niet worden gelezen.",
-        "unableToParseResume": "Het cv kon niet worden verwerkt."
+        "unableToParseResume": "Het cv kon niet worden verwerkt.",
+        "candidatePhoneExists": "Er bestaat al een kandidaat met dit telefoonnummer."
       },
       "validation": {
         "noteBodyRequired": "Notitietekst is verplicht.",
