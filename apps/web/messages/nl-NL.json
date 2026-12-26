@@ -5383,7 +5383,9 @@
         "nounSingular": "kandidaat",
         "nounPlural": "kandidaten",
         "selectCandidate": "{name} selecteren",
-        "bulkMovedToTrashSkipped": "{count, plural, one {# kandidaat} other {# kandidaten}} naar de prullenbak verplaatst. {skipped, plural, one {# is overgeslagen (aangenomen, of buiten je toegang).} other {# zijn overgeslagen (aangenomen, of buiten je toegang).}}"
+        "bulkMovedToTrashSkipped": "{count, plural, one {# kandidaat} other {# kandidaten}} naar de prullenbak verplaatst. {skipped, plural, one {# is overgeslagen (aangenomen, of buiten je toegang).} other {# zijn overgeslagen (aangenomen, of buiten je toegang).}}",
+        "bulkPoolAdded": "{count, plural, one {# candidate added to the Talent Pool.} other {# candidates added to the Talent Pool.}}",
+        "bulkPoolAddedWithFailures": "{added, plural, one {# candidate added} other {# candidates added}} to the Talent Pool; {failed, plural, one {# could not be added.} other {# could not be added.}}"
       },
       "scorecardList": {
         "rating": {
