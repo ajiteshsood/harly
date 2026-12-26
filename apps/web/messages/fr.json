@@ -2354,7 +2354,9 @@
       "resumeAttachFailed": "Le candidat a été créé, mais le CV n’a pas pu être joint. Importez-le depuis le profil du candidat.",
       "createdCount": "{count} candidat(s) créé(s).",
       "creating": "Création…",
-      "createCount": "Créer {count} candidat(s)"
+      "createCount": "Créer {count} candidat(s)",
+      "retryRecovery": "Réessayer les étapes inachevées",
+      "recoveryComplete": "La préparation du candidat est terminée."
     },
     "editCandidate": {
       "title": "Modifier la candidature",
