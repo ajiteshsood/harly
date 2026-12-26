@@ -13555,7 +13555,8 @@
         "jobNotOpen": "That job is not open for applications. Publish it first, or add the candidate without a job.",
         "alreadyApplied": "This candidate already has an active application to that job.",
         "invalidFile": "This file is invalid or could not be read.",
-        "unableToParseResume": "Unable to parse the resume."
+        "unableToParseResume": "Unable to parse the resume.",
+        "candidatePhoneExists": "A candidate with this phone number already exists."
       },
       "validation": {
         "noteBodyRequired": "Note body is required.",
