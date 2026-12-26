@@ -2356,7 +2356,8 @@
       "creating": "Aanmaken…",
       "createCount": "{count} kandidaat/kandidaten aanmaken",
       "retryRecovery": "Onvoltooide stappen opnieuw proberen",
-      "recoveryComplete": "De kandidaat is volledig verwerkt."
+      "recoveryComplete": "De kandidaat is volledig verwerkt.",
+      "batchSummary": "{created} aangemaakt · {review} vereisen aandacht · {ready} klaar om aan te maken"
     },
     "editCandidate": {
       "title": "Kandidaat bewerken",
