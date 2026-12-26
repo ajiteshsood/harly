@@ -5383,7 +5383,9 @@
         "nounSingular": "candidate",
         "nounPlural": "candidates",
         "selectCandidate": "Select {name}",
-        "bulkMovedToTrashSkipped": "{count, plural, one {# candidate} other {# candidates}} moved to trash. {skipped, plural, one {# was left out (hired, or outside your access).} other {# were left out (hired, or outside your access).}}"
+        "bulkMovedToTrashSkipped": "{count, plural, one {# candidate} other {# candidates}} moved to trash. {skipped, plural, one {# was left out (hired, or outside your access).} other {# were left out (hired, or outside your access).}}",
+        "bulkPoolAdded": "{count, plural, one {# candidate added to the Talent Pool.} other {# candidates added to the Talent Pool.}}",
+        "bulkPoolAddedWithFailures": "{added, plural, one {# candidate added} other {# candidates added}} to the Talent Pool; {failed, plural, one {# could not be added.} other {# could not be added.}}"
       },
       "scorecardList": {
         "rating": {
