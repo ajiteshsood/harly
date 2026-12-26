@@ -45,6 +45,9 @@ type ResumeRow = {
   error?: string;
   /** True only after the resume is confirmed attached to its candidate. */
   resumeAttached?: boolean;
+  candidateId?: string;
+  needsPool?: boolean;
+  poolAdded?: boolean;
   status: "ready" | "created";
 };
 
@@ -143,6 +146,47 @@ export function BulkResumeImportDrawer({
     setRows((current) => current.map((row) => row.id === id ? { ...row, [field]: value, error: undefined } : row));
   }
 
+  async function retryRecovery(row: ResumeRow) {
+    if (!row.candidateId) return;
+    let poolAdded = row.poolAdded ?? !row.needsPool;
+    let resumeAttached = row.resumeAttached ?? false;
+    let error: string | undefined;
+
+    if (row.needsPool && !poolAdded) {
+      try {
+        const pooled = await addToPoolAction({ candidateId: row.candidateId, source: "imported" });
+        poolAdded = pooled.success || pooled.error === "alreadyInPool";
+        if (!poolAdded) error = pooled.error ?? t("createFailed");
+      } catch {
+        error = t("createFailed");
+      }
+    }
+
+    if (!resumeAttached) {
+      try {
+        const attached = await attachCandidateFile({
+          candidateId: row.candidateId,
+          workspaceId,
+          fileName: row.fileName,
+          fileUrl: row.fileUrl,
+          fileType: row.fileType,
+          fileSize: row.fileSize,
+          contentHash: row.contentHash,
+        });
+        resumeAttached = attached.success;
+        if (!attached.success) error = t("resumeAttachFailed");
+      } catch {
+        error = t("resumeAttachFailed");
+      }
+    }
+
+    setRows((current) => current.map((item) => item.id === row.id
+      ? { ...item, poolAdded, resumeAttached, error: error ?? undefined }
+      : item));
+    if (!error) toast.success(t("recoveryComplete"));
+    router.refresh();
+  }
+
   function createAll() {
     const ready = rows.filter((row) => row.status === "ready");
     if (ready.length === 0) return;
@@ -213,6 +257,9 @@ export function BulkResumeImportDrawer({
         setRows((current) => current.map((item) => item.id === row.id ? {
           ...item,
           status: "created",
+          candidateId: result.candidateId,
+          needsPool: jobId === NO_JOB,
+          poolAdded: jobId !== NO_JOB || !poolError,
           resumeAttached,
           error: poolError ?? attachmentError,
         } : item));
@@ -309,6 +356,11 @@ export function BulkResumeImportDrawer({
               </div>
               {row.warning ? <p className="text-xs text-muted-foreground">{row.warning}</p> : null}
               {row.error ? <Callout tone="warning">{row.error}</Callout> : null}
+              {row.status === "created" && row.error ? (
+                <Button type="button" variant="outline" size="sm" disabled={isPending || isParsing} onClick={() => startTransition(() => retryRecovery(row))}>
+                  {t("retryRecovery")}
+                </Button>
+              ) : null}
               <div className="grid grid-cols-2 gap-2">
                 <Field label={t("firstName")} value={row.firstName} disabled={row.status === "created" || isPending} onChange={(v) => updateRow(row.id, "firstName", v)} />
                 <Field label={t("lastName")} value={row.lastName} disabled={row.status === "created" || isPending} onChange={(v) => updateRow(row.id, "lastName", v)} />
