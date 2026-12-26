@@ -2,6 +2,7 @@ import "server-only";
 
 import {
   type AnyColumn,
+  type SQL,
   and,
   eq,
   isNull,
@@ -60,7 +61,7 @@ function emailKeySql(column: AnyColumn) {
 /**
  * Other candidates in the workspace that may be the same person as
  * `candidateId`, strongest first, each with the reasons it matched. The
- * database narrows the field to rows sharing an email, phone, or phone; assessDuplicate then applies the email-first, phone-fallback rule. Pairs marked "not a
+ * database narrows the field to rows sharing an email or phone; assessDuplicate then applies the email-first, phone-fallback rule. Pairs marked "not a
  * duplicate" are left out. `scope` limits the rows the caller may see.
  */
 export async function findDuplicateSuspects(input: {
