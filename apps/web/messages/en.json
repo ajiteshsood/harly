@@ -2354,7 +2354,9 @@
       "resumeAttachFailed": "Candidate created, but the resume could not be attached. Upload it from the candidate profile.",
       "createdCount": "Created {count} candidate(s).",
       "creating": "Creating…",
-      "createCount": "Create {count} candidate(s)"
+      "createCount": "Create {count} candidate(s)",
+      "retryRecovery": "Retry unfinished steps",
+      "recoveryComplete": "Candidate setup completed."
     },
     "editCandidate": {
       "title": "Edit candidate",
