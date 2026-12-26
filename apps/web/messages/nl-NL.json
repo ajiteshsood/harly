@@ -2354,7 +2354,9 @@
       "resumeAttachFailed": "De kandidaat is aangemaakt, maar het cv kon niet worden toegevoegd. Upload het via het kandidaatprofiel.",
       "createdCount": "{count} kandidaat/kandidaten aangemaakt.",
       "creating": "Aanmaken…",
-      "createCount": "{count} kandidaat/kandidaten aanmaken"
+      "createCount": "{count} kandidaat/kandidaten aanmaken",
+      "retryRecovery": "Onvoltooide stappen opnieuw proberen",
+      "recoveryComplete": "De kandidaat is volledig verwerkt."
     },
     "editCandidate": {
       "title": "Kandidaat bewerken",
