@@ -2354,7 +2354,9 @@
       "resumeAttachFailed": "Kandidat wurde angelegt, aber der Lebenslauf konnte nicht angehängt werden. Lade ihn im Kandidatenprofil hoch.",
       "createdCount": "{count} Kandidat(en) angelegt.",
       "creating": "Wird angelegt…",
-      "createCount": "{count} Kandidat(en) anlegen"
+      "createCount": "{count} Kandidat(en) anlegen",
+      "retryRecovery": "Offene Schritte erneut versuchen",
+      "recoveryComplete": "Kandidatenverarbeitung abgeschlossen."
     },
     "editCandidate": {
       "title": "Kandidat:in bearbeiten",
