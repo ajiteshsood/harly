@@ -71,6 +71,7 @@ describe("addToPoolAction concurrency handling", () => {
     expect(result).toEqual({
       success: false,
       error: "Candidate is already in the pool.",
+      code: "already_in_pool",
     });
     expect(mocks.insert).not.toHaveBeenCalled();
   });
@@ -91,6 +92,7 @@ describe("addToPoolAction concurrency handling", () => {
     expect(result).toEqual({
       success: false,
       error: "Candidate is already in the pool.",
+      code: "already_in_pool",
     });
   });
 });

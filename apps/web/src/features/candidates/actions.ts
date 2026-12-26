@@ -109,6 +109,7 @@ import {
 } from "./resume-details";
 import { resumeKeyFromUrl } from "@/lib/resume/storage-key";
 import { isCandidateEmailConflict } from "./create-candidate-errors";
+import { normalizePhone, phoneKey, phonesMatch } from "./duplicate-signals";
 import { createApplicationInTx } from "@/features/applications/create-application";
 import { isWorkspaceStorageKey } from "@/lib/storage-validation";
 import { withNotificationCopy } from "@/features/notifications/copy";
@@ -807,7 +808,7 @@ export async function createCandidate(input: {
   success: boolean;
   error?: string;
   /** Stable reason for a refusal the form can act on. */
-  code?: "candidateEmailExists" | "candidateInTrash" | "jobNotOpen" | "alreadyApplied";
+  code?: "candidateEmailExists" | "candidatePhoneExists" | "candidateInTrash" | "jobNotOpen" | "alreadyApplied";
   /** The trashed candidate that already has this email, so the form can offer to restore it. */
   existingCandidateId?: string;
   candidateId?: string;
@@ -874,6 +875,30 @@ export async function createCandidate(input: {
           ),
         )
         .limit(1);
+      // Email is the primary duplicate identifier. If it does not match,
+      // compare phone numbers as the only fallback; names and profile fields
+      // are intentionally ignored.
+      if (!existing && normalizePhone(parsed.data.phone)) {
+        const phoneRows = await tx
+          .select({ id: candidates.id, phone: candidates.phone })
+          .from(candidates)
+          .where(
+            and(
+              eq(candidates.workspaceId, workspace.id),
+              isNull(candidates.deletedAt),
+              sql`right(regexp_replace(coalesce(${candidates.phone}, ''), '\\D', '', 'g'), 8) = ${phoneKey(parsed.data.phone)}`,
+            ),
+          );
+        const phoneMatch = phoneRows.find((row) =>
+          phonesMatch(parsed.data.phone, row.phone),
+        );
+        if (phoneMatch) {
+          return {
+            error: t("candidatePhoneExists"),
+            code: "candidatePhoneExists",
+          } as const;
+        }
+      }
       // A candidate in the trash is not a duplicate: it can be brought back.
       if (existing && !existing.deletedAt) {
         return { error: t("candidateEmailExists"), code: "candidateEmailExists" } as const;

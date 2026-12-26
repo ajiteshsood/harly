@@ -2354,7 +2354,10 @@
       "resumeAttachFailed": "O candidato foi criado, mas não foi possível anexar o currículo. Envie-o pelo perfil do candidato.",
       "createdCount": "{count} candidato(s) criado(s).",
       "creating": "Criando…",
-      "createCount": "Criar {count} candidato(s)"
+      "createCount": "Criar {count} candidato(s)",
+      "retryRecovery": "Tentar novamente as etapas pendentes",
+      "recoveryComplete": "A preparação do candidato foi concluída.",
+      "batchSummary": "{created} criados · {review} precisam de atenção · {ready} prontos para criar"
     },
     "editCandidate": {
       "title": "Editar candidato",
@@ -5383,7 +5386,9 @@
         "nounSingular": "candidato",
         "nounPlural": "candidatos",
         "selectCandidate": "Selecionar {name}",
-        "bulkMovedToTrashSkipped": "{count, plural, one {# candidato movido} other {# candidatos movidos}} para a lixeira. {skipped, plural, one {# foi deixado de fora (contratado ou fora do seu acesso).} other {# foram deixados de fora (contratados ou fora do seu acesso).}}"
+        "bulkMovedToTrashSkipped": "{count, plural, one {# candidato movido} other {# candidatos movidos}} para a lixeira. {skipped, plural, one {# foi deixado de fora (contratado ou fora do seu acesso).} other {# foram deixados de fora (contratados ou fora do seu acesso).}}",
+        "bulkPoolAdded": "{count, plural, one {# candidato adicionado ao banco de talentos.} other {# candidatos adicionados ao banco de talentos.}}",
+        "bulkPoolAddedWithFailures": "{added, plural, one {# candidato adicionado} other {# candidatos adicionados}} ao banco de talentos; {failed, plural, one {# não pôde ser adicionado.} other {# não puderam ser adicionados.}}"
       },
       "scorecardList": {
         "rating": {
@@ -13555,7 +13560,8 @@
         "jobNotOpen": "Essa vaga não está aberta para candidaturas. Publique-a primeiro ou adicione o candidato sem uma vaga.",
         "alreadyApplied": "Este candidato já tem uma candidatura ativa para essa vaga.",
         "invalidFile": "Este arquivo é inválido ou não pôde ser lido.",
-        "unableToParseResume": "Não foi possível processar o currículo."
+        "unableToParseResume": "Não foi possível processar o currículo.",
+        "candidatePhoneExists": "Já existe um candidato com este número de telefone."
       },
       "validation": {
         "noteBodyRequired": "O texto da nota é obrigatório.",

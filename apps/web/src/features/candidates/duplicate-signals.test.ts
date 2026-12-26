@@ -76,11 +76,11 @@ describe("normalizeLinkedinUrl", () => {
 });
 
 describe("normalizeEmail", () => {
-  it("ignores case and +tags", () => {
-    expect(normalizeEmail(" Carlos.Rivera+jobs@Example.com ")).toBe("carlos.rivera@example.com");
+  it("ignores case and surrounding whitespace only", () => {
+    expect(normalizeEmail(" Carlos.Rivera+jobs@Example.com ")).toBe("carlos.rivera+jobs@example.com");
   });
-  it("ignores dots only for Gmail, and folds googlemail.com", () => {
-    expect(normalizeEmail("carlos.rivera@gmail.com")).toBe(normalizeEmail("CarlosRivera+x@googlemail.com"));
+  it("keeps dots, plus tags and provider domains distinct", () => {
+    expect(normalizeEmail("carlos.rivera@gmail.com")).not.toBe(normalizeEmail("CarlosRivera+x@googlemail.com"));
     expect(normalizeEmail("carlos.rivera@example.com")).not.toBe(normalizeEmail("carlosrivera@example.com"));
   });
   it("rejects values that are not an address", () => {
@@ -123,60 +123,27 @@ describe("fullNameKey", () => {
 describe("assessDuplicate", () => {
   const carlos = { firstName: "Carlos", lastName: "Rivera", email: "carlos.rivera@example.com" };
 
-  it("does not match people who only share a last name", () => {
-    expect(assessDuplicate(carlos, { firstName: "Ana", lastName: "Rivera", email: "ana.rivera@example.com" })).toBeNull();
+  it("matches email regardless of case and surrounding whitespace", () => {
+    expect(assessDuplicate(carlos, { firstName: "Different", lastName: "Person", email: " CARLOS.RIVERA@EXAMPLE.COM " }))
+      .toEqual({ confidence: "high", reasons: ["email"] });
   });
-  it("does not match people who only share a first name", () => {
-    expect(assessDuplicate(carlos, { firstName: "Carlos", lastName: "Mendez", email: "c.mendez@example.com" })).toBeNull();
+  it("does not treat Gmail dots or plus tags as equivalent", () => {
+    expect(assessDuplicate(
+      { ...carlos, email: "carlos.rivera@gmail.com" },
+      { ...carlos, email: "carlosrivera+jobs@gmail.com" },
+    )).toBeNull();
   });
-  it("does not match on shared location or headline alone", () => {
-    expect(
-      assessDuplicate(
-        { ...carlos, location: "Lima", headline: "Designer" },
-        { firstName: "Ana", lastName: "Rivera", email: "ana@example.com", location: "Lima", headline: "Designer" },
-      ),
-    ).toBeNull();
+  it("uses phone as fallback when email differs", () => {
+    expect(assessDuplicate(
+      { ...carlos, email: "one@example.com", phone: "+1 415 555 0100" },
+      { firstName: "Other", lastName: "Person", email: "two@example.com", phone: "415.555.0100" },
+    )).toEqual({ confidence: "high", reasons: ["phone"] });
   });
-  it("matches the same email written with different case, dots or tags", () => {
-    expect(
-      assessDuplicate(
-        { firstName: "C", lastName: "R", email: "Carlos.Rivera@Gmail.com" },
-        { firstName: "Charles", lastName: "Rivers", email: "carlosrivera+jobs@gmail.com" },
-      ),
-    ).toEqual({ confidence: "high", reasons: ["email"] });
-  });
-  it("matches the same phone", () => {
-    expect(
-      assessDuplicate(
-        { firstName: "A", lastName: "B", email: "a@example.com", phone: "+54 11 5555-1234" },
-        { firstName: "C", lastName: "D", email: "c@example.com", phone: "011 5555 1234" },
-      ),
-    ).toEqual({ confidence: "high", reasons: ["phone"] });
-  });
-  it("matches the same LinkedIn profile", () => {
-    expect(
-      assessDuplicate(
-        { firstName: "A", lastName: "B", email: "a@example.com", linkedinUrl: "https://linkedin.com/in/ana-b/" },
-        { firstName: "C", lastName: "D", email: "c@example.com", linkedinUrl: "linkedin.com/in/ANA-B" },
-      )?.reasons,
-    ).toEqual(["linkedin"]);
-  });
-  it("matches the same full name as a possible duplicate, with supporting signals", () => {
-    expect(
-      assessDuplicate(
-        { ...carlos, location: "Lima, Peru", headline: "Backend Engineer" },
-        { firstName: "Carlos", lastName: "Rivera", email: "other@example.com", location: "lima", headline: "backend engineer" },
-      ),
-    ).toEqual({ confidence: "medium", reasons: ["name", "location", "headline"] });
-  });
-  it("matches the same name in reversed order", () => {
-    expect(assessDuplicate(carlos, { firstName: "Rivera", lastName: "Carlos", email: "x@example.com" })).toEqual({
-      confidence: "medium",
-      reasons: ["name"],
-    });
-  });
-  it("combines strong and name reasons", () => {
-    expect(assessDuplicate(carlos, { ...carlos, email: "CARLOS.RIVERA@example.com" })?.reasons).toEqual(["email", "name"]);
+  it("does not match names, profile links, location or headline", () => {
+    expect(assessDuplicate(
+      { ...carlos, linkedinUrl: "https://linkedin.com/in/carlos", location: "Lima", headline: "Engineer" },
+      { ...carlos, email: "different@example.com", linkedinUrl: "https://linkedin.com/in/carlos", location: "Lima", headline: "Engineer" },
+    )).toBeNull();
   });
 });
 

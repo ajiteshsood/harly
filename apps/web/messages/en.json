@@ -2354,7 +2354,10 @@
       "resumeAttachFailed": "Candidate created, but the resume could not be attached. Upload it from the candidate profile.",
       "createdCount": "Created {count} candidate(s).",
       "creating": "Creating…",
-      "createCount": "Create {count} candidate(s)"
+      "createCount": "Create {count} candidate(s)",
+      "retryRecovery": "Retry unfinished steps",
+      "recoveryComplete": "Candidate setup completed.",
+      "batchSummary": "{created} created · {review} need attention · {ready} ready to create"
     },
     "editCandidate": {
       "title": "Edit candidate",
@@ -5383,7 +5386,9 @@
         "nounSingular": "candidate",
         "nounPlural": "candidates",
         "selectCandidate": "Select {name}",
-        "bulkMovedToTrashSkipped": "{count, plural, one {# candidate} other {# candidates}} moved to trash. {skipped, plural, one {# was left out (hired, or outside your access).} other {# were left out (hired, or outside your access).}}"
+        "bulkMovedToTrashSkipped": "{count, plural, one {# candidate} other {# candidates}} moved to trash. {skipped, plural, one {# was left out (hired, or outside your access).} other {# were left out (hired, or outside your access).}}",
+        "bulkPoolAdded": "{count, plural, one {# candidate added to the Talent Pool.} other {# candidates added to the Talent Pool.}}",
+        "bulkPoolAddedWithFailures": "{added, plural, one {# candidate added} other {# candidates added}} to the Talent Pool; {failed, plural, one {# could not be added.} other {# could not be added.}}"
       },
       "scorecardList": {
         "rating": {
@@ -13555,7 +13560,8 @@
         "jobNotOpen": "That job is not open for applications. Publish it first, or add the candidate without a job.",
         "alreadyApplied": "This candidate already has an active application to that job.",
         "invalidFile": "This file is invalid or could not be read.",
-        "unableToParseResume": "Unable to parse the resume."
+        "unableToParseResume": "Unable to parse the resume.",
+        "candidatePhoneExists": "A candidate with this phone number already exists."
       },
       "validation": {
         "noteBodyRequired": "Note body is required.",
