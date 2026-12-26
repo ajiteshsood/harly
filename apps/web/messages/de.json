@@ -13555,7 +13555,8 @@
         "jobNotOpen": "Diese Stelle nimmt keine Bewerbungen an. Veröffentliche sie zuerst oder füge den Kandidaten ohne Stelle hinzu.",
         "alreadyApplied": "Dieser Kandidat hat bereits eine aktive Bewerbung auf diese Stelle.",
         "invalidFile": "Diese Datei ist ungültig oder konnte nicht gelesen werden.",
-        "unableToParseResume": "Der Lebenslauf konnte nicht verarbeitet werden."
+        "unableToParseResume": "Der Lebenslauf konnte nicht verarbeitet werden.",
+        "candidatePhoneExists": "A candidate with this phone number already exists."
       },
       "validation": {
         "noteBodyRequired": "Notiztext ist erforderlich.",
