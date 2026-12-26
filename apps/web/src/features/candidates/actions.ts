@@ -886,7 +886,7 @@ export async function createCandidate(input: {
             and(
               eq(candidates.workspaceId, workspace.id),
               isNull(candidates.deletedAt),
-              sql`right(regexp_replace(coalesce(${candidates.phone}, ''), '\\\\D', '', 'g'), 8) = ${phoneKey(parsed.data.phone)}`,
+              sql`right(regexp_replace(coalesce(${candidates.phone}, ''), '\\D', '', 'g'), 8) = ${phoneKey(parsed.data.phone)}`,
             ),
           );
         const phoneMatch = phoneRows.find((row) =>
