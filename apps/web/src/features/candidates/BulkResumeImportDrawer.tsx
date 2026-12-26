@@ -186,7 +186,7 @@ export function BulkResumeImportDrawer({
             candidateId: result.candidateId,
             source: "imported",
           });
-          else poolError = pooled.error ?? t("createFailed");
+          if (!pooled.success) poolError = pooled.error ?? t("createFailed");
         }
 
         const attached = await attachCandidateFile({
