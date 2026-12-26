@@ -13555,7 +13555,8 @@
         "jobNotOpen": "Essa vaga não está aberta para candidaturas. Publique-a primeiro ou adicione o candidato sem uma vaga.",
         "alreadyApplied": "Este candidato já tem uma candidatura ativa para essa vaga.",
         "invalidFile": "Este arquivo é inválido ou não pôde ser lido.",
-        "unableToParseResume": "Não foi possível processar o currículo."
+        "unableToParseResume": "Não foi possível processar o currículo.",
+        "candidatePhoneExists": "A candidate with this phone number already exists."
       },
       "validation": {
         "noteBodyRequired": "O texto da nota é obrigatório.",
