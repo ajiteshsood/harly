@@ -13555,7 +13555,8 @@
         "jobNotOpen": "Ce poste n’est pas ouvert aux candidatures. Publiez-le d’abord, ou ajoutez le candidat sans poste.",
         "alreadyApplied": "Ce candidat a déjà une candidature active pour ce poste.",
         "invalidFile": "Ce fichier est invalide ou n’a pas pu être lu.",
-        "unableToParseResume": "Impossible d’analyser le CV."
+        "unableToParseResume": "Impossible d’analyser le CV.",
+        "candidatePhoneExists": "A candidate with this phone number already exists."
       },
       "validation": {
         "noteBodyRequired": "Le contenu de la note est obligatoire.",
