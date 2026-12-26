@@ -39,7 +39,7 @@ export function CompensationSection({ job }: { job?: Job }) {
           />
         </FieldBox>
         <FieldBox label={t("currency")} htmlFor="currency">
-          <Select name="currency" defaultValue={job?.currency ?? "USD"}>
+          <Select name="currency" defaultValue={job?.currency ?? "INR"}>
             <SelectTrigger id="currency" className={fieldBoxSelectTriggerClassName}>
               <SelectValue />
             </SelectTrigger>
