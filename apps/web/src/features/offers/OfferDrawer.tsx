@@ -33,7 +33,7 @@ import {
 import { Sheet, SheetClose } from "@/components/ui/sheet";
 import { Textarea } from "@/components/ui/textarea";
 
-const CURRENCIES = ["USD", "EUR", "GBP", "CLP", "MXN", "ARS", "BRL", "CAD", "AUD", "JPY"];
+const CURRENCIES = ["INR", "USD"];
 const DEFAULT_TEMPLATE = "__default__";
 const NO_PREVIOUS = "__none__";
 
@@ -63,7 +63,7 @@ export function OfferDrawer({
   const [applicationId, setApplicationId] = useState(applications[0]?.id ?? "");
   const [title, setTitle] = useState("");
   const [salary, setSalary] = useState("");
-  const [currency, setCurrency] = useState("USD");
+  const [currency, setCurrency] = useState("INR");
   const [period, setPeriod] = useState<"annual" | "monthly">("annual");
   const [equity, setEquity] = useState("");
   const [startDate, setStartDate] = useState("");
@@ -92,7 +92,7 @@ export function OfferDrawer({
         setApplicationId(source?.applicationId ?? applications[0]?.id ?? "");
         setTitle(source?.title ?? "");
         setSalary(source?.salaryAmount?.toString() ?? "");
-        setCurrency(source?.currency ?? "USD");
+        setCurrency(source?.currency ?? "INR");
         setPeriod(source?.salaryPeriod ?? "annual");
         setEquity(source?.equity ?? "");
         setStartDate(offer?.startDate ? startDayOf(new Date(offer.startDate)) : "");

@@ -11,7 +11,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
-const currencies = ["USD", "EUR", "GBP", "CLP", "MXN", "ARS", "BRL", "COP"];
+const currencies = ["INR", "USD"];
 
 export function CompensationSection({ job }: { job?: Job }) {
   const t = useTranslations("jobs.compensation");
@@ -39,7 +39,7 @@ export function CompensationSection({ job }: { job?: Job }) {
           />
         </FieldBox>
         <FieldBox label={t("currency")} htmlFor="currency">
-          <Select name="currency" defaultValue={job?.currency ?? "USD"}>
+          <Select name="currency" defaultValue={job?.currency ?? "INR"}>
             <SelectTrigger id="currency" className={fieldBoxSelectTriggerClassName}>
               <SelectValue />
             </SelectTrigger>
