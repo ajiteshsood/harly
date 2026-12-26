@@ -160,6 +160,7 @@ export function BulkResumeImportDrawer({
           email: row.email,
           phone: row.phone,
           address: row.address,
+          headline: "",
           linkedinUrl: row.linkedinUrl,
           githubUrl: row.githubUrl,
           websiteUrl: row.websiteUrl,
