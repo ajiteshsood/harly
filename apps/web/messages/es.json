@@ -2354,7 +2354,9 @@
       "resumeAttachFailed": "El candidato se creó, pero no se pudo adjuntar el currículum. Súbelo desde el perfil del candidato.",
       "createdCount": "Se crearon {count} candidato(s).",
       "creating": "Creando…",
-      "createCount": "Crear {count} candidato(s)"
+      "createCount": "Crear {count} candidato(s)",
+      "retryRecovery": "Reintentar pasos pendientes",
+      "recoveryComplete": "Se completó la preparación del candidato."
     },
     "editCandidate": {
       "title": "Editar candidato",
