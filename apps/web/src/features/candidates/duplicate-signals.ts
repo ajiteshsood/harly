@@ -59,8 +59,6 @@ export function phonesMatch(a: string | null | undefined, b: string | null | und
   return national.length >= 8 && long.endsWith(national);
 }
 
-const GMAIL_DOMAINS = new Set(["gmail.com", "googlemail.com"]);
-
 /** Email identity: trim surrounding whitespace and compare case-insensitively. */
 export function normalizeEmail(value: string | null | undefined): string | null {
   const normalized = (value ?? "").trim().toLowerCase();
@@ -110,22 +108,6 @@ export function nameTokens(firstName: string | null | undefined, lastName: strin
 
 export function fullNameKey(firstName: string | null | undefined, lastName: string | null | undefined): string | null {
   return nameTokens(firstName, lastName)?.join(" ") ?? null;
-}
-
-/** The city part of a location: "Buenos Aires, Argentina" -> "buenos aires". */
-function cityKey(value: string | null | undefined): string | null {
-  const city = foldName((value ?? "").split(",")[0]);
-  return city.length >= 2 ? city : null;
-}
-
-function sameLocation(a: string | null | undefined, b: string | null | undefined): boolean {
-  const cityA = cityKey(a);
-  return Boolean(cityA) && cityA === cityKey(b);
-}
-
-function sameHeadline(a: string | null | undefined, b: string | null | undefined): boolean {
-  const headline = foldName(a);
-  return headline.length >= 3 && headline === foldName(b);
 }
 
 /** Why two candidates look like the same person. */
