@@ -33,7 +33,7 @@ import {
 import { Sheet, SheetClose } from "@/components/ui/sheet";
 import { Textarea } from "@/components/ui/textarea";
 
-const CURRENCIES = ["USD", "INR", "EUR", "GBP", "CLP", "MXN", "ARS", "BRL", "CAD", "AUD", "JPY"];
+const CURRENCIES = ["INR", "USD"];
 const DEFAULT_TEMPLATE = "__default__";
 const NO_PREVIOUS = "__none__";
 
