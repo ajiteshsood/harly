@@ -155,7 +155,7 @@ export function BulkResumeImportDrawer({
     if (row.needsPool && !poolAdded) {
       try {
         const pooled = await addToPoolAction({ candidateId: row.candidateId, source: "imported" });
-        poolAdded = pooled.success || pooled.error === "alreadyInPool";
+        poolAdded = pooled.success || pooled.code === "already_in_pool";
         if (!poolAdded) error = pooled.error ?? t("createFailed");
       } catch {
         error = t("createFailed");
@@ -231,7 +231,7 @@ export function BulkResumeImportDrawer({
               candidateId: result.candidateId,
               source: "imported",
             });
-            if (!pooled.success) poolError = pooled.error ?? t("createFailed");
+            if (!pooled.success && pooled.code !== "already_in_pool") poolError = pooled.error ?? t("createFailed");
           } catch {
             poolError = t("createFailed");
           }
@@ -272,6 +272,7 @@ export function BulkResumeImportDrawer({
   }
 
   const pendingCount = rows.filter((row) => row.status === "ready").length;
+  const hasUnfinishedRecovery = rows.some((row) => row.status === "created" && ((!row.resumeAttached) || (row.needsPool && !row.poolAdded)));
 
   return (
     <Sheet
@@ -279,7 +280,10 @@ export function BulkResumeImportDrawer({
       onOpenChange={(next) => {
         // Prevent Escape, backdrop clicks, or other close requests from cleaning
         // up files while parsing or candidate creation is still in progress.
-        if (!next && (isPending || isParsing)) return;
+        if (!next && (isPending || isParsing || hasUnfinishedRecovery)) {
+          if (hasUnfinishedRecovery) toast.warning(t("finishRecoveryBeforeClose"));
+          return;
+        }
         setOpen(next);
         if (!next) reset();
       }}
@@ -296,7 +300,7 @@ export function BulkResumeImportDrawer({
         footer={
           <>
             <SheetClose asChild>
-              <Button variant="outline" disabled={isPending || isParsing}>{t("close")}</Button>
+              <Button variant="outline" disabled={isPending || isParsing || hasUnfinishedRecovery}>{t("close")}</Button>
             </SheetClose>
             <Button type="button" onClick={createAll} disabled={isPending || isParsing || pendingCount === 0}>
               {isPending ? <><Loader2 className="size-4 animate-spin" />{t("creating")}</> : <><UserPlus className="size-4" />{t("createCount", { count: pendingCount })}</>}
@@ -345,7 +349,7 @@ export function BulkResumeImportDrawer({
                   <p className="truncate text-sm font-medium">{row.fileName}</p>
                   <p className="text-xs text-muted-foreground">{row.status === "created" ? t("created") : t("reviewExtracted")}</p>
                 </div>
-                {!row.resumeAttached ? (
+                {row.status === "ready" && !row.resumeAttached ? (
                   <Button type="button" variant="ghost" size="icon" aria-label={t("remove")} disabled={isPending || isParsing} onClick={() => {
                     void discardCandidateResumeUpload({ workspaceId, fileUrl: row.fileUrl });
                     setRows((current) => current.filter((item) => item.id !== row.id));
