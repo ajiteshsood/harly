@@ -39,8 +39,9 @@ describe.skipIf(!runPipelineIntegration)("duplicate candidates (database)", () =
   const tag = randomUUID().slice(0, 8);
   const last = `Quill${tag}`;
   const email = `dana.${tag}@example.test`;
+  const phone = "+1 415 555 0199";
   let target: string;
-  let sameEmail: string; // different name, same mailbox written differently, on job A
+  let samePhone: string; // different name and email, same phone with country code omitted, on job A
   let reversedName: string; // "Quill Dana" on job B only
   let sameLastName: string; // different first name, same last name, on job A
   let sameFirstName: string; // same first name, different last name, on job A
@@ -51,10 +52,22 @@ describe.skipIf(!runPipelineIntegration)("duplicate candidates (database)", () =
     ctx.roleKey = fx.roleKeys[key];
   }
 
-  async function addCandidate(firstName: string, lastName: string, candidateEmail: string, jobId?: string) {
+  async function addCandidate(
+    firstName: string,
+    lastName: string,
+    candidateEmail: string,
+    jobId?: string,
+    candidatePhone?: string,
+  ) {
     const [row] = await db
       .insert(candidates)
-      .values({ workspaceId: fx.workspaceId, firstName, lastName, email: candidateEmail })
+      .values({
+        workspaceId: fx.workspaceId,
+        firstName,
+        lastName,
+        email: candidateEmail,
+        phone: candidatePhone,
+      })
       .returning({ id: candidates.id });
     if (jobId) {
       const stage = jobId === fx.jobA ? fx.stagesA.applied! : fx.stagesB.applied!;
@@ -69,8 +82,8 @@ describe.skipIf(!runPipelineIntegration)("duplicate candidates (database)", () =
 
   beforeAll(async () => {
     fx = await createAuthorizationFixture();
-    target = await addCandidate("Dana", last, email, fx.jobA);
-    sameEmail = await addCandidate("D.", `Other${tag}`, `DANA.${tag}@Example.test`, fx.jobA);
+    target = await addCandidate("Dana", last, email, fx.jobA, phone);
+    samePhone = await addCandidate("D.", `Other${tag}`, `other.${tag}@example.test`, fx.jobA, "415-555-0199");
     reversedName = await addCandidate(last, "Dana", `reversed.${tag}@example.test`, fx.jobB);
     sameLastName = await addCandidate("Ana", last, `ana.${tag}@example.test`, fx.jobA);
     sameFirstName = await addCandidate("Dana", `Mendez${tag}`, `mendez.${tag}@example.test`, fx.jobA);
@@ -80,11 +93,11 @@ describe.skipIf(!runPipelineIntegration)("duplicate candidates (database)", () =
     await fx?.cleanup();
   });
 
-  it("matches an exact email regardless of case, but never names or profile details", async () => {
+  it("matches a phone number when formatting or country code differs, but never names or profile details", async () => {
     actAs("full");
     const rows = await findSuspectDuplicates(target, fx.workspaceId);
-    expect(ids(rows)).toEqual([sameEmail]);
-    expect(rows[0]).toMatchObject({ confidence: "high", reasons: ["email"] });
+    expect(ids(rows)).toEqual([samePhone]);
+    expect(rows[0]).toMatchObject({ confidence: "high", reasons: ["phone"] });
     expect(ids(rows)).not.toContain(reversedName);
     expect(ids(rows)).not.toContain(sameLastName);
     expect(ids(rows)).not.toContain(sameFirstName);
@@ -92,7 +105,7 @@ describe.skipIf(!runPipelineIntegration)("duplicate candidates (database)", () =
 
   it("does not show candidates outside a restricted caller's scope", async () => {
     actAs("scoped");
-    expect(ids(await findSuspectDuplicates(target, fx.workspaceId))).toEqual([sameEmail]);
+    expect(ids(await findSuspectDuplicates(target, fx.workspaceId))).toEqual([samePhone]);
   });
 
   it("treats % and _ in names literally", async () => {
@@ -116,12 +129,12 @@ describe.skipIf(!runPipelineIntegration)("duplicate candidates (database)", () =
   it("remembers 'not a duplicate' for both sides, audits it and can undo it", async () => {
     actAs("full");
     const pair = { workspaceId: fx.workspaceId, actorId: fx.users.full };
-    expect(await dismissDuplicatePair({ ...pair, candidateId: target, otherCandidateId: sameEmail })).toBe(true);
+    expect(await dismissDuplicatePair({ ...pair, candidateId: target, otherCandidateId: samePhone })).toBe(true);
     // Repeating the decision is harmless.
-    expect(await dismissDuplicatePair({ ...pair, candidateId: sameEmail, otherCandidateId: target })).toBe(true);
+    expect(await dismissDuplicatePair({ ...pair, candidateId: samePhone, otherCandidateId: target })).toBe(true);
 
     expect(ids(await findSuspectDuplicates(target, fx.workspaceId))).toEqual([]);
-    expect(ids(await findSuspectDuplicates(sameEmail, fx.workspaceId))).not.toContain(target);
+    expect(ids(await findSuspectDuplicates(samePhone, fx.workspaceId))).not.toContain(target);
     expect(
       await db
         .select({ id: candidateDuplicateDismissals.id })
@@ -135,10 +148,10 @@ describe.skipIf(!runPipelineIntegration)("duplicate candidates (database)", () =
         .where(and(eq(auditLogs.workspaceId, fx.workspaceId), eq(auditLogs.action, "candidate.duplicate_dismissed"))),
     ).toHaveLength(1);
 
-    expect(ids(await listDismissedDuplicates(target, fx.workspaceId))).toEqual([sameEmail]);
+    expect(ids(await listDismissedDuplicates(target, fx.workspaceId))).toEqual([samePhone]);
 
-    await restoreDuplicatePair({ ...pair, candidateId: sameEmail, otherCandidateId: target });
-    expect(ids(await findSuspectDuplicates(target, fx.workspaceId))).toEqual([sameEmail]);
+    await restoreDuplicatePair({ ...pair, candidateId: samePhone, otherCandidateId: target });
+    expect(ids(await findSuspectDuplicates(target, fx.workspaceId))).toEqual([samePhone]);
     expect(await listDismissedDuplicates(target, fx.workspaceId)).toEqual([]);
   });
 
@@ -170,7 +183,7 @@ describe.skipIf(!runPipelineIntegration)("duplicate candidates (database)", () =
       candidateId: target,
       config: {} as never,
     });
-    expect(matches.map((match) => match.candidateId)).toEqual([sameEmail]);
-    expect(matches[0]).toMatchObject({ confidence: "high", reasons: ["email"] });
+    expect(matches.map((match) => match.candidateId)).toEqual([samePhone]);
+    expect(matches[0]).toMatchObject({ confidence: "high", reasons: ["phone"] });
   });
 });
