@@ -150,12 +150,10 @@ export function BulkResumeImportDrawer({
       let created = 0;
       let addedToPool = 0;
       let failed = 0;
-      let needsReview = 0;
       for (const row of ready) {
         // Incomplete rows stay in the drawer for correction; they do not block
         // valid candidates elsewhere in the batch.
         if (!row.firstName.trim() || !row.lastName.trim() || !row.email.trim()) {
-          needsReview += 1;
           setRows((current) => current.map((item) => item.id === row.id
             ? { ...item, error: t("requiredFields", { file: item.fileName }) }
             : item));
@@ -210,18 +208,9 @@ export function BulkResumeImportDrawer({
         } : item));
         created += 1;
       }
-      if (created > 0) {
-        toast.success(
-          jobId === NO_JOB
-            ? t("createdCount", { count: addedToPool })
-            : t("createdCount", { count: created }),
-        );
-      }
-      if (needsReview > 0 || failed > 0) {
-        setParseError(t("batchReviewSummary", { review: needsReview, failed }));
-      } else {
-        setParseError(null);
-      }
+      if (created > 0) toast.success(t("createdCount", { count: created }));
+      if (addedToPool > 0) toast.success(t("addedToPool", { count: addedToPool }));
+      setParseError(failed > 0 ? t("createFailed") : null);
       router.refresh();
     });
   }
