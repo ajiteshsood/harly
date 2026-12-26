@@ -586,10 +586,7 @@ export function CandidatesTable({
 
   async function runBulkAddToPool() {
     const candidatesToAdd = selectedRows.filter((row) => !row.inPool);
-    if (candidatesToAdd.length === 0) {
-      toast.success(tx("addedToPool", { name: String(selectedRows.length) }));
-      return;
-    }
+    if (candidatesToAdd.length === 0) return;
     startTransition(async () => {
       let added = 0;
       let failed = 0;
@@ -598,8 +595,11 @@ export function CandidatesTable({
         if (result.success) added += 1;
         else failed += 1;
       }
-      if (failed > 0) toast.warning(`${added} added to Talent Pool; ${failed} could not be added.`);
-      else toast.success(`${added} added to Talent Pool.`);
+      if (failed > 0) {
+        toast.warning(tx("bulkPoolAddedWithFailures", { added, failed }));
+      } else {
+        toast.success(tx("bulkPoolAdded", { count: added }));
+      }
       setSelected(new Set());
       router.refresh();
     });
