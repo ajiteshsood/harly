@@ -5383,7 +5383,9 @@
         "nounSingular": "candidat",
         "nounPlural": "candidats",
         "selectCandidate": "Sélectionner {name}",
-        "bulkMovedToTrashSkipped": "{count, plural, one {# candidat mis} other {# candidats mis}} à la corbeille. {skipped, plural, one {# a été écarté (embauché ou hors de votre accès).} other {# ont été écartés (embauchés ou hors de votre accès).}}"
+        "bulkMovedToTrashSkipped": "{count, plural, one {# candidat mis} other {# candidats mis}} à la corbeille. {skipped, plural, one {# a été écarté (embauché ou hors de votre accès).} other {# ont été écartés (embauchés ou hors de votre accès).}}",
+        "bulkPoolAdded": "{count, plural, one {# candidate added to the Talent Pool.} other {# candidates added to the Talent Pool.}}",
+        "bulkPoolAddedWithFailures": "{added, plural, one {# candidate added} other {# candidates added}} to the Talent Pool; {failed, plural, one {# could not be added.} other {# could not be added.}}"
       },
       "scorecardList": {
         "rating": {
