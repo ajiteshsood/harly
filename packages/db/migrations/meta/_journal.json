@@ -1212,6 +1212,13 @@
       "when": 1798704951960,
       "tag": "0172_internal_job_client_name",
       "breakpoints": true
+    },
+    {
+      "idx": 173,
+      "version": "7",
+      "when": 1798707069889,
+      "tag": "0173_user_table_preferences",
+      "breakpoints": true
     }
   ]
 }
