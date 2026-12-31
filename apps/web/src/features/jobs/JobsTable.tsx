@@ -103,11 +103,15 @@ export function JobsTable({
   const widthsRef = useRef(columnWidths);
   const persistedWidthsRef = useRef(columnWidths);
   const [savingColumns, setSavingColumns] = useState(false);
+  // Serialize visibility and ordering writes so a stale failed request cannot
+  // roll the UI back over a newer preference change.
+  const columnSaveInFlightRef = useRef(false);
   const [draggedColumn, setDraggedColumn] = useState<string | null>(null);
   const [resizing, setResizing] = useState<{ key: string; startX: number; startWidth: number } | null>(null);
 
   async function toggleColumn(column: string, checked: boolean) {
-    if (savingColumns) return;
+    if (columnSaveInFlightRef.current) return;
+    columnSaveInFlightRef.current = true;
     const previous = visibleColumnKeys;
     const next = checked
       ? [...previous, column]
@@ -124,20 +128,26 @@ export function JobsTable({
       setVisibleColumnKeys(previous);
       toast.error(t("saveColumnsError"));
     } finally {
+      columnSaveInFlightRef.current = false;
       setSavingColumns(false);
     }
   }
 
-
   async function persistOrder(next: string[]) {
+    if (columnSaveInFlightRef.current) return;
+    columnSaveInFlightRef.current = true;
     const previous = visibleColumnKeys;
     setVisibleColumnKeys(next);
+    setSavingColumns(true);
     try {
       const result = await saveTablePreferenceAction({ tableKey: "jobs", visibleColumns: next });
       if (!result.success) throw new Error("Could not save column order.");
     } catch {
       setVisibleColumnKeys(previous);
       toast.error(t("saveColumnsError"));
+    } finally {
+      columnSaveInFlightRef.current = false;
+      setSavingColumns(false);
     }
   }
 
