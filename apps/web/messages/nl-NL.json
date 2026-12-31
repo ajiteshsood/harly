@@ -1491,6 +1491,9 @@
       "backToJob": "Vacature"
     },
     "table": {
+      "columns": "Kolommen",
+      "chooseColumns": "Kies welke kolommen worden weergegeven",
+      "saveColumnsError": "Kolomvoorkeuren konden niet worden opgeslagen.",
       "allClients": "Alle klanten",
       "searchClients": "Klanten zoeken…",
       "noClientsFound": "Geen klanten gevonden.",
