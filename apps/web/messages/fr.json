@@ -878,7 +878,7 @@
     "minLength": "Le mot de passe doit contenir au moins 8 caractères.",
     "mismatch": "Les mots de passe ne correspondent pas.",
     "invalidError": "Ce lien est invalide ou a expiré. Demandez-en un nouveau.",
-    "updated": "Mot de passe mis à jour. Connectez-vous avec votre nouveau mot de passe.",
+    "updated": "Mis à jour",
     "invalid": "Ce lien de réinitialisation est invalide ou a expiré.",
     "requestNew": "Demander un nouveau lien",
     "newPassword": "Nouveau mot de passe",
@@ -1540,7 +1540,7 @@
       "updated": "Updated",
       "clientColumn": "Client",
       "location": "Location",
-      "recruiters": "Recruiters"
+      "recruiters": "Recruteurs"
     },
     "list": {
       "title": "Emplois",
