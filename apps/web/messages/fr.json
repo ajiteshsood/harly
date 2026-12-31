@@ -5428,6 +5428,12 @@
         "copied": "{label} copié",
         "copyFailed": "Impossible de copier dans le presse-papiers."
       },
+      "resumePreview": {
+        "title": "Aperçu du CV",
+        "description": "Aperçu du CV envoyé par le candidat.",
+        "unsupported": "Ce type de fichier ne peut pas être prévisualisé ici.",
+        "download": "Télécharger le CV"
+      },
       "decisions": {
         "noApplication": "Ce candidat n’a aucune candidature à mettre à jour.",
         "stageUpdated": "Étape mise à jour. {warning}",
