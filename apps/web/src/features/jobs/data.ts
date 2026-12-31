@@ -28,6 +28,7 @@ import {
   member,
   organization,
   workspaceSettings,
+  user as authUsers,
 } from "@harly/db";
 import { createNotification } from "@/server/notify/inbox";
 import { publishPersistedDomainEvents } from "@/server/events/emit";
@@ -223,6 +224,8 @@ export async function listJobsWithStats() {
       workplaceType: jobs.workplaceType,
       status: jobs.status,
       createdAt: jobs.createdAt,
+      updatedAt: jobs.updatedAt,
+      recruiterNames: sql<string[]>`coalesce((select array_agg(distinct ${authUsers.name} order by ${authUsers.name}) from ${jobHiringTeam} inner join ${authUsers} on ${authUsers.id} = ${jobHiringTeam.userId} where ${jobHiringTeam.jobId} = ${jobs.id} and ${jobHiringTeam.workspaceId} = ${workspace.id} and ${jobHiringTeam.role} = 'recruiter'), ARRAY[]::text[])`,
       openings: jobs.openings,
       closedReason: jobs.closedReason,
       validThrough: jobs.validThrough,
