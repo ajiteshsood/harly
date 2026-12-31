@@ -138,11 +138,13 @@ export function Tr({
 export function Td({
   children,
   className,
+  style,
 }: {
   children: React.ReactNode;
   className?: string;
+  style?: React.CSSProperties;
 }) {
-  return <td className={cn("px-4", className)}>{children}</td>;
+  return <td style={style} className={cn("px-4", className)}>{children}</td>;
 }
 
 /* ── Person cell ─────────────────────────────────────────────────────────── */
