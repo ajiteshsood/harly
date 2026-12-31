@@ -11,6 +11,7 @@ import { stageLabel } from "@/features/pipeline/stage-label";
 import {
   ArrowRightLeft,
   CheckCircle2,
+  FileText,
   Mail,
   MoreHorizontal,
   RotateCcw,
@@ -34,6 +35,7 @@ import { matchesSearch } from "@/features/pipeline/board-state";
 import { matchesOwnership } from "@/features/pipeline/board-filters";
 import { OwnershipFilterToggles } from "@/features/pipeline/OwnershipFilterToggles";
 import { AssignOwnerDialog } from "@/features/candidates/AssignOwnerDialog";
+import { CandidateResumePreviewDialog } from "@/features/candidates/CandidateResumePreviewDialog";
 import { isOverSla } from "@/features/pipeline/sla";
 import { useMirrorToUrl } from "@/features/pipeline/url-state";
 import {
@@ -112,6 +114,8 @@ export function PipelineList({
   const [hireWithoutOffer, setHireWithoutOffer] = useState<HireWithoutOfferTarget | null>(null);
   const [emailMove, setEmailMove] = useState<{ ids: string[]; stage: PipelineStage } | null>(null);
   const t = useTranslations("features.pipeline.PipelineList");
+  const tCandidate = useTranslations("candidates.table");
+  const [resumePreview, setResumePreview] = useState<PipelineApplication["resume"]>(null);
   const labels = useEnumLabels();
   const tGate = useTranslations("features.applications.gating");
   const confirmMessages = useTranslations("labels.pipeline.confirmation");
@@ -551,6 +555,18 @@ export function PipelineList({
                   onClick={(e) => e.stopPropagation()}
                   onKeyDown={(e) => e.stopPropagation()}
                 >
+                  {a.resume ? (
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="ghost"
+                      className="h-8 gap-1.5 px-2 text-xs text-soft-ink hover:text-near-ink"
+                      onClick={() => setResumePreview(a.resume)}
+                    >
+                      <FileText className="size-3.5" />
+                      {tCandidate("viewResume")}
+                    </Button>
+                  ) : null}
                   <ApplicationStatusBadge status={a.status} />
                   <RowActions
                     name={fullName}
@@ -613,6 +629,14 @@ export function PipelineList({
         }
         pending={isPending}
         onConfirm={(notify) => emailMove && runMove(emailMove.ids, emailMove.stage, notify)}
+      />
+
+      <CandidateResumePreviewDialog
+        resume={resumePreview}
+        open={resumePreview !== null}
+        onOpenChange={(open) => {
+          if (!open) setResumePreview(null);
+        }}
       />
 
       <HireWithoutOfferDialog
