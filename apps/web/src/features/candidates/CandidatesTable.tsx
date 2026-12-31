@@ -133,6 +133,7 @@ export type CandidateRow = {
   hasOpenPrivacyRequest: boolean;
   isReferred: boolean;
   isFeaturedReferral: boolean;
+  resume: { fileId: string; fileName: string; fileType: string | null } | null;
 };
 
 type SortKey = "recent" | "oldest" | "modified" | "name";
