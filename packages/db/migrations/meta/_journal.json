@@ -1219,6 +1219,13 @@
       "when": 1798707069889,
       "tag": "0173_user_table_preferences",
       "breakpoints": true
+    },
+    {
+      "idx": 174,
+      "version": "7",
+      "when": 1798675200000,
+      "tag": "0174_jobs_table_column_widths",
+      "breakpoints": true
     }
   ]
 }
