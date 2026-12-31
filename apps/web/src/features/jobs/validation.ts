@@ -265,6 +265,7 @@ export const jobFormSchema = z
       title: values.title,
       slug: values.slug,
       department: values.department,
+      clientName: values.clientName,
       sector: values.sector,
       location: values.location,
       employmentType: values.employmentType,
