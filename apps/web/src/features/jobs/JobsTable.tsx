@@ -332,7 +332,21 @@ export function JobsTable({
         <HumanTable className="px-2 pb-3">
           <HumanTableHead>
             <Th>{t("jobTitle")}</Th>
-            {visibleColumnKeys.map((column) => <Th key={column}>{t(column)}</Th>)}
+            {visibleColumnKeys.map((column) => (
+              <Th key={column} style={columnStyle(column)} draggable
+                onDragStart={() => setDraggedColumn(column)}
+                onDragOver={(event) => event.preventDefault()}
+                onDrop={() => handleDrop(column)}
+                className="relative cursor-grab select-none">
+                <span>{t(column === "client" ? "clientColumn" : column)}</span>
+                <span role="separator" aria-orientation="vertical" aria-label={"Resize " + column + " column"}
+                  className="absolute right-0 top-0 h-full w-2 cursor-col-resize touch-none"
+                  onPointerDown={(event) => startResize(event, column)}
+                  onPointerMove={moveResize}
+                  onPointerUp={() => void finishResize()}
+                  onPointerCancel={() => void finishResize()} />
+              </Th>
+            ))}
             <Th srOnly>{t("actions")}</Th>
           </HumanTableHead>
           <tbody>
@@ -362,7 +376,7 @@ export function JobsTable({
                     case "client":
                       return <Td key={column} style={columnStyle(column)} className="text-[13px] text-soft-ink">{job.clientName ?? "—"}</Td>;
                     case "department":
-                      return <Td key={column} className="text-[13px] text-soft-ink">{job.department ?? "—"}</Td>;
+                      return <Td key={column} style={columnStyle(column)} className="text-[13px] text-soft-ink">{job.department ?? "—"}</Td>;
                     case "location":
                       return <Td key={column} className="text-[13px] text-soft-ink">{job.location ?? "—"}</Td>;
                     case "workplace":
@@ -387,9 +401,9 @@ export function JobsTable({
                         </span>
                       </Td>;
                     case "hires":
-                      return <Td key={column} className="whitespace-nowrap text-[13px] tabular-nums text-soft-ink">{t("hires", { hired: job.hiredApplicants, openings: job.openings })}</Td>;
+                      return <Td key={column} style={columnStyle(column)} className="whitespace-nowrap text-[13px] tabular-nums text-soft-ink">{t("hires", { hired: job.hiredApplicants, openings: job.openings })}</Td>;
                     case "status":
-                      return <Td key={column}><JobStatusBadge status={job.status} /></Td>;
+                      return <Td key={column} style={columnStyle(column)}><JobStatusBadge status={job.status} /></Td>;
                     default:
                       return null;
                   }
