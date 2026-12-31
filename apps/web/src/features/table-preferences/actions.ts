@@ -20,7 +20,7 @@ export async function saveTablePreferenceAction(input: {
   }).safeParse(input);
   if (!parsed.success) return { success: false, error: "Invalid table preference." };
 
-  const allowed = new Set(TABLE_COLUMN_KEYS[parsed.data.tableKey]);
+  const allowed: ReadonlySet<string> = new Set(TABLE_COLUMN_KEYS[parsed.data.tableKey]);
   if (parsed.data.visibleColumns.some((column) => !allowed.has(column))) {
     return { success: false, error: "Invalid table column." };
   }
