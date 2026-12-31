@@ -1491,6 +1491,9 @@
       "backToJob": "Vaga"
     },
     "table": {
+      "allClients": "Todos os clientes",
+      "searchClients": "Buscar clientes…",
+      "noClientsFound": "Nenhum cliente encontrado.",
       "client": "Cliente: {name}",
       "search": "Buscar vagas…",
       "status": "Status",
