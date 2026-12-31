@@ -2464,6 +2464,7 @@
       "delete": "Excluir",
       "actionsFor": "Ações para {name}",
       "viewProfile": "Ver perfil",
+        "viewResume": "Ver currículo",
       "removeFromPool": "Remover do banco",
       "addToPool": "Adicionar ao banco",
       "fullName": "Nome completo",
