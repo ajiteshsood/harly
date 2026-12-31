@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - aj-talentrise-image-workflow
+      - aj-fixes-and-bulk-import
     paths:
       - "Dockerfile"
       - ".dockerignore"
