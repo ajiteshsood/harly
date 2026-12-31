@@ -105,11 +105,17 @@ export function JobsTable({
       : previous.filter((value) => value !== column);
     setVisibleColumnKeys(next);
     setSavingColumns(true);
-    const result = await saveTablePreferenceAction({ tableKey: "jobs", visibleColumns: next });
-    setSavingColumns(false);
-    if (!result.success) {
+    try {
+      const result = await saveTablePreferenceAction({ tableKey: "jobs", visibleColumns: next });
+      if (!result.success) {
+        setVisibleColumnKeys(previous);
+        toast.error(t("saveColumnsError"));
+      }
+    } catch {
       setVisibleColumnKeys(previous);
       toast.error(t("saveColumnsError"));
+    } finally {
+      setSavingColumns(false);
     }
   }
 
