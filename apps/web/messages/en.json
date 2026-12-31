@@ -1491,6 +1491,7 @@
       "backToJob": "Job"
     },
     "table": {
+      "clientFilterLabel": "Client",
       "columns": "Columns",
       "chooseColumns": "Choose columns to display",
       "saveColumnsError": "Could not save column preferences.",
