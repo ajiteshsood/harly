@@ -1491,6 +1491,7 @@
       "backToJob": "Puesto"
     },
     "table": {
+      "client": "Cliente: {name}",
       "search": "Buscar puestos…",
       "status": "Estado",
       "department": "Departamento",
