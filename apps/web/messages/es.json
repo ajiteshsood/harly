@@ -2126,6 +2126,7 @@
       "title": "Aprobación"
     },
     "overview": {
+      "client": "Cliente: {name}",
       "backToJobs": "Puestos",
       "openPipeline": "Abrir proceso",
       "edit": "Editar puesto",
