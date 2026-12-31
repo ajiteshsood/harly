@@ -1491,6 +1491,9 @@
       "backToJob": "Puesto"
     },
     "table": {
+      "columns": "Columnas",
+      "chooseColumns": "Elegir las columnas que se muestran",
+      "saveColumnsError": "No se pudieron guardar las preferencias de columnas.",
       "allClients": "Todos los clientes",
       "searchClients": "Buscar clientes…",
       "noClientsFound": "No se encontraron clientes.",
