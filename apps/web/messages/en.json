@@ -2464,6 +2464,7 @@
       "delete": "Delete",
       "actionsFor": "Actions for {name}",
       "viewProfile": "View profile",
+        "viewResume": "View resume",
       "removeFromPool": "Remove from Pool",
       "addToPool": "Add to Pool",
       "fullName": "Full name",
