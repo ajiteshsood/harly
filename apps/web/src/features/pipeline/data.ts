@@ -461,16 +461,16 @@ export async function getPipelineData(
   const [featuredReferralRows, resumeRows] = candidateIds.length
     ? await Promise.all([
         db
-        .select({ candidateId: candidateReferrals.candidateId })
-        .from(candidateReferrals)
-        .where(
-          and(
-            eq(candidateReferrals.workspaceId, workspace.id),
-            eq(candidateReferrals.featured, true),
-            inArray(candidateReferrals.candidateId, candidateIds),
-          ),
-        )
-        .groupBy(candidateReferrals.candidateId),
+          .select({ candidateId: candidateReferrals.candidateId })
+          .from(candidateReferrals)
+          .where(
+            and(
+              eq(candidateReferrals.workspaceId, workspace.id),
+              eq(candidateReferrals.featured, true),
+              inArray(candidateReferrals.candidateId, candidateIds),
+            ),
+          )
+          .groupBy(candidateReferrals.candidateId),
         db
           .select({
             id: candidateFiles.id,
