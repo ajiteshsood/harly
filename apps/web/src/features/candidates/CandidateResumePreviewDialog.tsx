@@ -57,12 +57,6 @@ export function CandidateResumePreviewDialog({
             <div className="flex h-full flex-col items-center justify-center gap-3 rounded-lg border border-dashed bg-muted/30 p-8 text-center">
               <FileText className="size-8 text-muted-foreground" />
               <p className="text-sm text-muted-foreground">{t("unsupported")}</p>
-              <Button asChild>
-                <a href={fileUrl} download={resume.fileName}>
-                  <Download className="size-4" />
-                  {t("download")}
-                </a>
-              </Button>
             </div>
           )}
         </div>
