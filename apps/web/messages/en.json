@@ -1491,6 +1491,7 @@
       "backToJob": "Job"
     },
     "table": {
+      "client": "Client: {name}",
       "search": "Search jobs…",
       "status": "Status",
       "department": "Department",
