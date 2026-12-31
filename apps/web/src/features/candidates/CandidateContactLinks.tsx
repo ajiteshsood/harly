@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 import { RedactLink } from "@/features/candidates/IdentityShield";
+import { CopyValueButton } from "@/features/candidates/CopyValueButton";
 
 function ContactLink({
   href,
@@ -75,14 +76,20 @@ export function CandidateContactLinks({
     <TooltipProvider delayDuration={150}>
       <div className="flex flex-wrap items-center gap-0.5">
         {email ? (
-          <ContactLink href={`mailto:${email}`} label={t("email")} value={email}>
-            <Mail className="size-4 shrink-0" strokeWidth={1.6} />
-          </ContactLink>
+          <div className="inline-flex min-w-0 items-center gap-0.5">
+            <ContactLink href={`mailto:${email}`} label={t("email")} value={email}>
+              <Mail className="size-4 shrink-0" strokeWidth={1.6} />
+            </ContactLink>
+            <CopyValueButton value={email} field="email" />
+          </div>
         ) : null}
         {phone ? (
-          <ContactLink href={`tel:${phone}`} label={t("phone")} value={phone}>
-            <Phone className="size-4 shrink-0" strokeWidth={1.6} />
-          </ContactLink>
+          <div className="inline-flex min-w-0 items-center gap-0.5">
+            <ContactLink href={`tel:${phone}`} label={t("phone")} value={phone}>
+              <Phone className="size-4 shrink-0" strokeWidth={1.6} />
+            </ContactLink>
+            <CopyValueButton value={phone} field="phone" />
+          </div>
         ) : null}
         {linkedinUrl ? (
           <ContactLink href={linkedinUrl} label="LinkedIn" external>
