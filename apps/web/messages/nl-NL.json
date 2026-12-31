@@ -1536,7 +1536,11 @@
       "recruiter": "Recruiter",
       "unassigned": "Niet toegewezen",
       "hires": "{hired} van {openings}",
-      "hired": "{hired}/{openings} aangenomen"
+      "hired": "{hired}/{openings} aangenomen",
+      "updated": "Updated",
+      "clientColumn": "Client",
+      "location": "Location",
+      "recruiters": "Recruiters"
     },
     "list": {
       "title": "Vacatures",
@@ -2462,7 +2466,7 @@
       "delete": "Verwijderen",
       "actionsFor": "Acties voor {name}",
       "viewProfile": "Profiel bekijken",
-        "viewResume": "Cv bekijken",
+      "viewResume": "Cv bekijken",
       "removeFromPool": "Uit talentpool verwijderen",
       "addToPool": "Aan talentpool toevoegen",
       "fullName": "Volledige naam",
