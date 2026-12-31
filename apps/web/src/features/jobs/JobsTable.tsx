@@ -378,13 +378,13 @@ export function JobsTable({
                     case "department":
                       return <Td key={column} style={columnStyle(column)} className="text-[13px] text-soft-ink">{job.department ?? "—"}</Td>;
                     case "location":
-                      return <Td key={column} className="text-[13px] text-soft-ink">{job.location ?? "—"}</Td>;
+                      return <Td key={column} style={columnStyle(column)} className="text-[13px] text-soft-ink">{job.location ?? "—"}</Td>;
                     case "workplace":
-                      return <Td key={column} className="text-[13px] text-soft-ink">{labels.workplaceType(job.workplaceType)}</Td>;
+                      return <Td key={column} style={columnStyle(column)} className="text-[13px] text-soft-ink">{labels.workplaceType(job.workplaceType)}</Td>;
                     case "type":
                       return <Td key={column} style={columnStyle(column)} className="whitespace-nowrap text-[13px] text-soft-ink">{labels.employmentType(job.employmentType)}</Td>;
                     case "recruiters":
-                      return <Td key={column} className="text-[13px] text-soft-ink">{job.recruiterNames.length ? job.recruiterNames.join(", ") : t("unassigned")}</Td>;
+                      return <Td key={column} style={columnStyle(column)} className="text-[13px] text-soft-ink">{job.recruiterNames.length ? job.recruiterNames.join(", ") : t("unassigned")}</Td>;
                     case "pendingCandidates":
                       return <Td key={column} style={columnStyle(column)} className="whitespace-nowrap">
                         {job.activeApplicants > 0 ? (
