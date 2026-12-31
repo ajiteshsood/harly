@@ -4899,6 +4899,9 @@
         "download": "Descargar",
         "fullscreen": "Pantalla completa",
         "pages": "{count, plural, one {# página} other {# páginas}}",
+        "pageOf": "Página {page} de {total}",
+        "previousPage": "Página anterior",
+        "nextPage": "Página siguiente",
         "downloadInstead": "Descargar el archivo",
         "previewUnavailable": "La vista previa del CV no está disponible.",
         "downloadFile": "Descargar archivo"
