@@ -5419,6 +5419,14 @@
         "phone": "Telefon",
         "website": "Website"
       },
+      "copyValue": {
+        "name": "Name",
+        "email": "E-Mail",
+        "phone": "Telefon",
+        "copy": "{label} kopieren",
+        "copied": "{label} kopiert",
+        "copyFailed": "Konnte nicht in die Zwischenablage kopieren."
+      },
       "decisions": {
         "noApplication": "Dieser Kandidat hat keine Bewerbung, die aktualisiert werden könnte.",
         "stageUpdated": "Phase aktualisiert. {warning}",
