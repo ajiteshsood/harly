@@ -1536,7 +1536,11 @@
       "recruiter": "Recruiter",
       "unassigned": "Nicht zugewiesen",
       "hires": "{hired} von {openings}",
-      "hired": "{hired}/{openings} eingestellt"
+      "hired": "{hired}/{openings} eingestellt",
+      "updated": "Updated",
+      "clientColumn": "Client",
+      "location": "Location",
+      "recruiters": "Recruiters"
     },
     "list": {
       "title": "Jobs",
@@ -1640,9 +1644,6 @@
       "titleError": "Gib einen Jobtitel mit mindestens 3 Zeichen ein, um fortzufahren.",
       "titlePlaceholder": "Senior Full-Stack-Entwickler:in",
       "department": "Abteilung",
-      "clientName": "Kundenname",
-      "clientNameHint": "Interner Kunde oder einstellendes Unternehmen. Wird nicht in der öffentlichen Stellenanzeige angezeigt.",
-      "clientNamePlaceholder": "z. B. Acme Corporation",
       "clientName": "Kundenname",
       "clientNameHint": "Interner Kunde oder einstellendes Unternehmen. Wird nicht in der öffentlichen Stellenanzeige angezeigt.",
       "clientNamePlaceholder": "z. B. Acme Corporation",
@@ -2465,7 +2466,7 @@
       "delete": "Löschen",
       "actionsFor": "Aktionen für {name}",
       "viewProfile": "Profil ansehen",
-        "viewResume": "Lebenslauf anzeigen",
+      "viewResume": "Lebenslauf anzeigen",
       "removeFromPool": "Aus dem Talentpool entfernen",
       "addToPool": "Zum Talentpool hinzufügen",
       "fullName": "Vollständiger Name",
