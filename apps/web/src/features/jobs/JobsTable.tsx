@@ -88,7 +88,7 @@ export function JobsTable({
     [jobs],
   );
   const clients = useMemo(
-    () => [...new Set(jobs.map((j) => j.clientName?.trim()).filter((value): value is string => Boolean(value)))].sort((a, b) => a.localeCompare(b)),
+    () => canonicalDepartments(jobs.map((j) => j.clientName)),
     [jobs],
   );
 
@@ -104,7 +104,7 @@ export function JobsTable({
       }
       if (status !== FILTER_ALL && j.status !== status) return false;
       if (dept !== FILTER_ALL && departmentKey(j.department) !== departmentKey(dept)) return false;
-      if (client !== FILTER_ALL && j.clientName !== client) return false;
+      if (client !== FILTER_ALL && departmentKey(j.clientName) !== departmentKey(client)) return false;
       if (employment !== FILTER_ALL && j.employmentType !== employment)
         return false;
       if (workplace !== FILTER_ALL && j.workplaceType !== workplace) return false;
