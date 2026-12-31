@@ -5428,6 +5428,12 @@
         "copied": "{label} copiado",
         "copyFailed": "Não foi possível copiar para a área de transferência."
       },
+      "resumePreview": {
+        "title": "Prévia do currículo",
+        "description": "Prévia do currículo enviado pelo candidato.",
+        "unsupported": "Este tipo de arquivo não pode ser visualizado aqui.",
+        "download": "Baixar currículo"
+      },
       "decisions": {
         "noApplication": "Este candidato não tem candidatura para atualizar.",
         "stageUpdated": "Etapa atualizada. {warning}",
