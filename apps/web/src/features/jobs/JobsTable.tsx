@@ -37,6 +37,7 @@ export type JobRow = {
   title: string;
   slug: string;
   department: string | null;
+  clientName: string | null;
   location: string | null;
   employmentType: string;
   workplaceType: string;
@@ -89,7 +90,7 @@ export function JobsTable({
     const q = query.trim().toLowerCase();
     const base = jobs.filter((j) => {
       if (q) {
-        const haystack = [j.title, j.department, j.location]
+        const haystack = [j.title, j.department, j.clientName, j.location]
           .filter(Boolean)
           .join(" ")
           .toLowerCase();
@@ -221,6 +222,9 @@ export function JobsTable({
                       department={job.department}
                       location={job.location}
                     />
+                    {job.clientName ? (
+                      <span className="mt-1 block text-[12px] text-soft-ink">{t("client", { name: job.clientName })}</span>
+                    ) : null}
                   </Link>
                 </Td>
                 <Td className="hidden whitespace-nowrap text-[13.5px] text-near-ink md:table-cell">
