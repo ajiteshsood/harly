@@ -1491,6 +1491,9 @@
       "backToJob": "Job"
     },
     "table": {
+      "allClients": "All clients",
+      "searchClients": "Search clients…",
+      "noClientsFound": "No clients found.",
       "client": "Client: {name}",
       "search": "Search jobs…",
       "status": "Status",
