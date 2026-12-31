@@ -2126,6 +2126,7 @@
       "title": "Aprovação"
     },
     "overview": {
+      "client": "Cliente: {name}",
       "backToJobs": "Vagas",
       "openPipeline": "Abrir funil",
       "edit": "Editar vaga",
