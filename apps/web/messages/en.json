@@ -5428,6 +5428,12 @@
         "copied": "{label} copied",
         "copyFailed": "Could not copy to clipboard."
       },
+      "resumePreview": {
+        "title": "Resume preview",
+        "description": "Preview the candidate's uploaded resume.",
+        "unsupported": "This file type cannot be previewed here.",
+        "download": "Download resume"
+      },
       "decisions": {
         "noApplication": "This candidate has no application to update.",
         "stageUpdated": "Stage updated. {warning}",
