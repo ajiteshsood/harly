@@ -136,6 +136,7 @@ export default async function JobOverviewPage({ params, searchParams }: JobOverv
               <JobStatusBadge status={job.status} />
             </div>
             <p className="text-[13.5px] text-soft-ink">{subtitle}</p>
+            {job.clientName ? <p className="text-[13px] text-soft-ink">{t("client", { name: job.clientName })}</p> : null}
           </div>
           <div className="flex flex-wrap items-center gap-2">
             {canSeeCandidates ? (
