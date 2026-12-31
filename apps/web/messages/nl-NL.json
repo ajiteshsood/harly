@@ -4896,6 +4896,9 @@
         "download": "Downloaden",
         "fullscreen": "Volledig scherm",
         "pages": "{count, plural, one {# pagina} other {# pagina's}}",
+        "pageOf": "Pagina {page} van {total}",
+        "previousPage": "Vorige pagina",
+        "nextPage": "Volgende pagina",
         "downloadInstead": "Download het bestand in plaats daarvan",
         "previewUnavailable": "Voorbeeld van het cv niet beschikbaar.",
         "downloadFile": "Bestand downloaden"
