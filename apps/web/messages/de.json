@@ -1491,6 +1491,7 @@
       "backToJob": "Stelle"
     },
     "table": {
+      "client": "Kunde: {name}",
       "search": "Jobs suchen…",
       "status": "Status",
       "department": "Abteilung",
