@@ -123,7 +123,6 @@ export function PdfViewer({
     if (!pdf || !host || !scroller) return;
 
     const token = ++renderTokenRef.current;
-    const pdfjs = await import("pdfjs-dist");
     const outputScale = Math.min(window.devicePixelRatio || 1, 2);
     lastWidthRef.current = scroller.clientWidth;
     const unclamped = scroller.clientWidth - 40;
