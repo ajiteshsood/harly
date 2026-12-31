@@ -1407,6 +1407,7 @@ export const jobs = pgTable(
     title: text("title").notNull(),
     slug: text("slug").notNull(),
     department: text("department"),
+    clientName: text("client_name"),
     location: text("location"),
     employmentType: employmentTypeEnum("employment_type").notNull(),
     workplaceType: workplaceTypeEnum("workplace_type").notNull(),
