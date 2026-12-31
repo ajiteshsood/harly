@@ -12,6 +12,7 @@ import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import "@/features/candidates/pdf-viewer.css";
 
 type PdfViewerProps = {
   fileUrl: string;
@@ -130,15 +131,21 @@ export function PdfViewer({
       const fit = available / base.width;
       const viewport = page.getViewport({ scale: fit * zoom });
 
+      const pageContainer = document.createElement("div");
+      pageContainer.className = "relative mx-auto bg-white ring-1 ring-black/5";
+      pageContainer.style.width = `${Math.floor(viewport.width)}px`;
+      pageContainer.style.height = `${Math.floor(viewport.height)}px`;
+
       const canvas = document.createElement("canvas");
       canvas.width = Math.floor(viewport.width * outputScale);
       canvas.height = Math.floor(viewport.height * outputScale);
-      canvas.style.width = `${Math.floor(viewport.width)}px`;
-      canvas.style.height = `${Math.floor(viewport.height)}px`;
-      canvas.className = "mx-auto bg-white ring-1 ring-black/5";
+      canvas.style.width = "100%";
+      canvas.style.height = "100%";
+      canvas.className = "absolute inset-0";
       const ctx = canvas.getContext("2d");
       if (!ctx) continue;
-      host.appendChild(canvas);
+      pageContainer.appendChild(canvas);
+      host.appendChild(pageContainer);
 
       try {
         await page.render({
@@ -149,8 +156,22 @@ export function PdfViewer({
               ? [outputScale, 0, 0, outputScale, 0, 0]
               : undefined,
         }).promise;
+
+        // PDF.js creates a positioned text layer over the canvas. Its text is
+        // visually transparent but selectable and copyable like a native PDF.
+        if (token !== renderTokenRef.current) return;
+        const textLayerDiv = document.createElement("div");
+        textLayerDiv.className = "resume-pdf-text-layer";
+        textLayerDiv.style.setProperty("--total-scale-factor", String(viewport.scale));
+        pageContainer.appendChild(textLayerDiv);
+        const textLayer = new pdfjs.TextLayer({
+          textContentSource: page.streamTextContent({ includeMarkedContent: true }),
+          container: textLayerDiv,
+          viewport,
+        });
+        await textLayer.render();
       } catch {
-        // render canceled (newer run) or failed , leave the blank canvas
+        // render canceled (newer run) or failed , leave the page canvas visible
       }
     }
   }, [pageMaxWidth, zoom]);
