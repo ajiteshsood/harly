@@ -5416,6 +5416,14 @@
         "phone": "Telefoon",
         "website": "Website"
       },
+      "copyValue": {
+        "name": "Naam",
+        "email": "E-mail",
+        "phone": "Telefoon",
+        "copy": "{label} kopiëren",
+        "copied": "{label} gekopieerd",
+        "copyFailed": "Kopiëren naar klembord is mislukt."
+      },
       "decisions": {
         "noApplication": "Deze kandidaat heeft geen sollicitatie om bij te werken.",
         "stageUpdated": "Fase bijgewerkt. {warning}",
