@@ -2126,6 +2126,7 @@
       "title": "Freigabe"
     },
     "overview": {
+      "client": "Kunde: {name}",
       "backToJobs": "Stellen",
       "openPipeline": "Pipeline öffnen",
       "edit": "Stelle bearbeiten",
