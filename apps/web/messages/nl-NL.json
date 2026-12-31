@@ -1491,6 +1491,7 @@
       "backToJob": "Vacature"
     },
     "table": {
+      "client": "Klant: {name}",
       "search": "Vacatures zoeken…",
       "status": "Status:",
       "department": "Afdeling",
