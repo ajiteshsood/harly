@@ -2464,6 +2464,7 @@
       "delete": "Löschen",
       "actionsFor": "Aktionen für {name}",
       "viewProfile": "Profil ansehen",
+        "viewResume": "Lebenslauf anzeigen",
       "removeFromPool": "Aus dem Talentpool entfernen",
       "addToPool": "Zum Talentpool hinzufügen",
       "fullName": "Vollständiger Name",
