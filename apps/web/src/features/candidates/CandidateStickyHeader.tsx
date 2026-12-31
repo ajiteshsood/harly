@@ -9,6 +9,7 @@ import { useStickyBar } from "@/components/dashboard/StickyBarContext";
 import { Badge } from "@/components/ui/badge";
 import { UserAvatar } from "@/components/ui/UserAvatar";
 import { stageLabel } from "@/features/pipeline/stage-label";
+import { Redact, RedactLink } from "@/features/candidates/IdentityShield";
 
 type CandidateStickyHeaderProps = {
   name: string;
@@ -95,7 +96,7 @@ export function CandidateStickyHeader({
             <UserAvatar name={name} src={avatarUrl} fallbackSrcs={fallbackSrcs} size="sm" />
 
             <div className="flex min-w-0 items-center gap-2">
-              <span className="truncate text-sm font-semibold text-near-ink">{name}</span>
+              <span className="truncate text-sm font-semibold text-near-ink"><Redact>{name}</Redact></span>
               {jobTitle ? (
                 <span className="hidden min-w-0 max-w-40 truncate text-xs text-soft-ink sm:inline">
                   {jobTitle}
@@ -107,13 +108,13 @@ export function CandidateStickyHeader({
                 </Badge>
               ) : null}
               {phone ? (
-                <a
+                <RedactLink
                   href={`tel:${phone}`}
                   className="hidden shrink-0 items-center gap-1 text-xs text-soft-ink hover:text-near-ink lg:inline-flex"
                 >
                   <Phone className="size-3.5" strokeWidth={1.6} />
                   {phone}
-                </a>
+                </RedactLink>
               ) : null}
             </div>
 
