@@ -7,7 +7,7 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
-import { Download, Loader2, Maximize2, Minus, Plus } from "lucide-react";
+import { ChevronLeft, ChevronRight, Download, Loader2, Maximize2, Minus, Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
@@ -63,6 +63,7 @@ export function PdfViewer({
   const lastWidthRef = useRef(0);
   const [state, setState] = useState<LoadState>({ status: "loading" });
   const [zoom, setZoom] = useState(1);
+  const [currentPage, setCurrentPage] = useState(1);
   // pdfjs is browser-only (canvas, worker, import.meta.url); render nothing on
   // the server so the client-only toolbar/canvas never hydrates against SSR markup.
   const mounted = useSyncExternalStore(
@@ -94,6 +95,7 @@ export function PdfViewer({
           return;
         }
         pdfRef.current = pdf as unknown as typeof pdfRef.current;
+        setCurrentPage(1);
         setState({ status: "ready", numPages: pdf.numPages });
       } catch (err) {
         if (!cancelled) {
@@ -121,6 +123,7 @@ export function PdfViewer({
     if (!pdf || !host || !scroller) return;
 
     const token = ++renderTokenRef.current;
+    const pdfjs = await import("pdfjs-dist");
     const outputScale = Math.min(window.devicePixelRatio || 1, 2);
     lastWidthRef.current = scroller.clientWidth;
     const unclamped = scroller.clientWidth - 40;
@@ -141,6 +144,7 @@ export function PdfViewer({
 
       const pageContainer = document.createElement("div");
       pageContainer.className = "relative mx-auto bg-white ring-1 ring-black/5";
+      pageContainer.dataset.pageNumber = String(i);
       pageContainer.style.width = `${Math.floor(viewport.width)}px`;
       pageContainer.style.height = `${Math.floor(viewport.height)}px`;
 
@@ -215,6 +219,33 @@ export function PdfViewer({
 
   const ready = state.status === "ready";
 
+  const goToPage = useCallback((pageNumber: number) => {
+    if (state.status !== "ready") return;
+    const next = Math.max(1, Math.min(state.numPages, pageNumber));
+    setCurrentPage(next);
+    pagesRef.current?.querySelector<HTMLElement>(`[data-page-number="${next}"]`)?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  }, [state]);
+
+  const updateCurrentPage = useCallback(() => {
+    const scroller = scrollRef.current;
+    const host = pagesRef.current;
+    if (!scroller || !host) return;
+    const anchor = scroller.getBoundingClientRect().top + 80;
+    const pageElements = Array.from(host.querySelectorAll<HTMLElement>("[data-page-number]"));
+    let visiblePage = 1;
+    for (const page of pageElements) {
+      if (page.getBoundingClientRect().top <= anchor) {
+        visiblePage = Number(page.dataset.pageNumber) || visiblePage;
+      } else {
+        break;
+      }
+    }
+    setCurrentPage((current) => current === visiblePage ? current : visiblePage);
+  }, []);
+
   if (!mounted) {
     return (
       <div
@@ -277,9 +308,31 @@ export function PdfViewer({
 
         <div className="ml-auto flex items-center gap-1">
           {ready ? (
-            <span className="mr-1 text-xs tabular-nums text-muted-foreground">
-              {t("pages", { count: state.numPages })}
-            </span>
+            <div className="mr-1 flex items-center gap-1 text-xs tabular-nums text-muted-foreground">
+              <Button
+                size="sm"
+                variant="ghost"
+                className="size-7 p-0"
+                disabled={currentPage <= 1}
+                onClick={() => goToPage(currentPage - 1)}
+                title={t("previousPage")}
+              >
+                <ChevronLeft className="size-3.5" />
+                <span className="sr-only">{t("previousPage")}</span>
+              </Button>
+              <span>{t("pageOf", { page: currentPage, total: state.numPages })}</span>
+              <Button
+                size="sm"
+                variant="ghost"
+                className="size-7 p-0"
+                disabled={currentPage >= state.numPages}
+                onClick={() => goToPage(currentPage + 1)}
+                title={t("nextPage")}
+              >
+                <ChevronRight className="size-3.5" />
+                <span className="sr-only">{t("nextPage")}</span>
+              </Button>
+            </div>
           ) : null}
           <Button
             asChild
@@ -315,6 +368,7 @@ export function PdfViewer({
       <div
         ref={scrollRef}
         className="relative flex-1 overflow-auto bg-muted/35 p-4 [scrollbar-gutter:stable] md:p-5"
+        onScroll={updateCurrentPage}
       >
         {state.status === "loading" ? (
           <div className="flex h-full items-center justify-center gap-2 text-sm text-muted-foreground">
