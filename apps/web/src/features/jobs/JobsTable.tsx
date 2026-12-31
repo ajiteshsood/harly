@@ -101,6 +101,7 @@ export function JobsTable({
   const [visibleColumnKeys, setVisibleColumnKeys] = useState(visibleColumns);
   const [widths, setWidths] = useState(columnWidths);
   const widthsRef = useRef(columnWidths);
+  const persistedWidthsRef = useRef(columnWidths);
   const [savingColumns, setSavingColumns] = useState(false);
   const [draggedColumn, setDraggedColumn] = useState<string | null>(null);
   const [resizing, setResizing] = useState<{ key: string; startX: number; startWidth: number } | null>(null);
@@ -131,18 +132,24 @@ export function JobsTable({
   async function persistOrder(next: string[]) {
     const previous = visibleColumnKeys;
     setVisibleColumnKeys(next);
-    const result = await saveTablePreferenceAction({ tableKey: "jobs", visibleColumns: next });
-    if (!result.success) {
+    try {
+      const result = await saveTablePreferenceAction({ tableKey: "jobs", visibleColumns: next });
+      if (!result.success) throw new Error("Could not save column order.");
+    } catch {
       setVisibleColumnKeys(previous);
       toast.error(t("saveColumnsError"));
     }
   }
 
   async function persistWidths(next: Record<string, number>) {
-    const result = await saveTableColumnWidthsAction({ tableKey: "jobs", columnWidths: next });
-    if (!result.success) {
-      widthsRef.current = columnWidths;
-      setWidths(columnWidths);
+    try {
+      const result = await saveTableColumnWidthsAction({ tableKey: "jobs", columnWidths: next });
+      if (!result.success) throw new Error("Could not save column widths.");
+      persistedWidthsRef.current = result.columnWidths;
+    } catch {
+      const previous = persistedWidthsRef.current;
+      widthsRef.current = previous;
+      setWidths(previous);
       toast.error(t("saveColumnsError"));
     }
   }
@@ -171,6 +178,14 @@ export function JobsTable({
     setWidths(finalWidths);
     setResizing(null);
     await persistWidths(finalWidths);
+  }
+
+  function cancelResize() {
+    if (!resizing) return;
+    const restoredWidths = { ...widthsRef.current, [resizing.key]: resizing.startWidth };
+    widthsRef.current = restoredWidths;
+    setWidths(restoredWidths);
+    setResizing(null);
   }
 
   function columnStyle(key: string): React.CSSProperties | undefined {
@@ -341,7 +356,13 @@ export function JobsTable({
             <Th>{t("jobTitle")}</Th>
             {visibleColumnKeys.map((column) => (
               <Th key={column} style={columnStyle(column)} draggable
-                onDragStart={() => setDraggedColumn(column)}
+                onDragStart={(event) => {
+                  if (resizing || (event.target instanceof HTMLElement && event.target.closest('[role="separator"]'))) {
+                    event.preventDefault();
+                    return;
+                  }
+                  setDraggedColumn(column);
+                }}
                 onDragOver={(event) => event.preventDefault()}
                 onDrop={() => handleDrop(column)}
                 className="relative cursor-grab select-none">
@@ -351,7 +372,7 @@ export function JobsTable({
                   onPointerDown={(event) => startResize(event, column)}
                   onPointerMove={moveResize}
                   onPointerUp={(event) => void finishResize(event)}
-                  onPointerCancel={(event) => void finishResize(event)} />
+                  onPointerCancel={cancelResize} />
               </Th>
             ))}
             <Th srOnly>{t("actions")}</Th>
