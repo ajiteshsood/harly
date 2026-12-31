@@ -1491,6 +1491,7 @@
       "backToJob": "Vaga"
     },
     "table": {
+      "clientFilterLabel": "Cliente",
       "columns": "Colunas",
       "chooseColumns": "Escolha as colunas a exibir",
       "saveColumnsError": "Não foi possível salvar as preferências de colunas.",
