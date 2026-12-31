@@ -1536,7 +1536,11 @@
       "recruiter": "Recrutador",
       "unassigned": "Sem responsável",
       "hires": "{hired} de {openings}",
-      "hired": "{hired}/{openings} contratados"
+      "hired": "{hired}/{openings} contratados",
+      "updated": "Updated",
+      "clientColumn": "Client",
+      "location": "Location",
+      "recruiters": "Recruiters"
     },
     "list": {
       "title": "Vagas",
@@ -1640,9 +1644,6 @@
       "titleError": "Digite um título com pelo menos 3 caracteres para continuar.",
       "titlePlaceholder": "Engenheiro(a) Full Stack sênior",
       "department": "Departamento",
-      "clientName": "Nome do cliente",
-      "clientNameHint": "Cliente interno ou empresa contratante. Não aparece na vaga pública.",
-      "clientNamePlaceholder": "ex.: Acme Corporation",
       "clientName": "Nome do cliente",
       "clientNameHint": "Cliente interno ou empresa contratante. Não aparece na vaga pública.",
       "clientNamePlaceholder": "ex.: Acme Corporation",
@@ -2465,7 +2466,7 @@
       "delete": "Excluir",
       "actionsFor": "Ações para {name}",
       "viewProfile": "Ver perfil",
-        "viewResume": "Ver currículo",
+      "viewResume": "Ver currículo",
       "removeFromPool": "Remover do banco",
       "addToPool": "Adicionar ao banco",
       "fullName": "Nome completo",
