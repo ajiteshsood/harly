@@ -93,6 +93,7 @@ export const jobFormSchema = z
     title: z.string().trim().min(1, "Add a job title to continue."),
     slug: optionalSlug,
     department: optionalText,
+    clientName: optionalText,
     sector: optionalText,
     location: optionalText,
     // Structural columns: sensible defaults so a title alone is enough.
