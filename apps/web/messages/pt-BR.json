@@ -878,7 +878,7 @@
     "minLength": "A senha deve ter pelo menos 8 caracteres.",
     "mismatch": "As senhas não coincidem.",
     "invalidError": "Este link é inválido ou expirou. Solicite um novo.",
-    "updated": "Senha atualizada. Entre com sua nova senha.",
+    "updated": "Atualizado",
     "invalid": "Este link de redefinição de senha é inválido ou expirou.",
     "requestNew": "Solicitar um novo link",
     "newPassword": "Nova senha",
@@ -1538,9 +1538,9 @@
       "hires": "{hired} de {openings}",
       "hired": "{hired}/{openings} contratados",
       "updated": "Updated",
-      "clientColumn": "Client",
+      "clientColumn": "Cliente",
       "location": "Location",
-      "recruiters": "Recruiters"
+      "recruiters": "Recrutadores"
     },
     "list": {
       "title": "Vagas",
