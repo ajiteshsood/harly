@@ -1,0 +1,1 @@
+ALTER TABLE "jobs" ADD COLUMN "client_name" text;
