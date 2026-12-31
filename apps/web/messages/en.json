@@ -1536,7 +1536,11 @@
       "recruiter": "Recruiter",
       "unassigned": "Unassigned",
       "hires": "{hired} of {openings}",
-      "hired": "{hired}/{openings} hired"
+      "hired": "{hired}/{openings} hired",
+      "updated": "Updated",
+      "clientColumn": "Client",
+      "location": "Location",
+      "recruiters": "Recruiters"
     },
     "list": {
       "title": "Jobs",
@@ -1640,9 +1644,6 @@
       "titleError": "Enter a job title with at least 3 characters to continue.",
       "titlePlaceholder": "Senior Full Stack Engineer",
       "department": "Department",
-      "clientName": "Client name",
-      "clientNameHint": "Internal client or hiring company. Not shown on the public job posting.",
-      "clientNamePlaceholder": "e.g. Acme Corporation",
       "clientName": "Client name",
       "clientNameHint": "Internal client or hiring company. Not shown on the public job posting.",
       "clientNamePlaceholder": "e.g. Acme Corporation",
@@ -2465,7 +2466,7 @@
       "delete": "Delete",
       "actionsFor": "Actions for {name}",
       "viewProfile": "View profile",
-        "viewResume": "View resume",
+      "viewResume": "View resume",
       "removeFromPool": "Remove from Pool",
       "addToPool": "Add to Pool",
       "fullName": "Full name",

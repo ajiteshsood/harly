@@ -3759,6 +3759,10 @@ export const userTablePreferences = pgTable(
       .$type<string[]>()
       .default(sql`'[]'::jsonb`)
       .notNull(),
+    columnWidths: jsonb("column_widths")
+      .$type<Record<string, number>>()
+      .default(sql`'{}'::jsonb`)
+      .notNull(),
     ...timestamps(),
   },
   (table) => [

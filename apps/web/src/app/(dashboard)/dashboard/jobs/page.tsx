@@ -12,7 +12,7 @@ import {
   listTrashedJobs,
 } from "@/features/jobs/data";
 import { JobsTable } from "@/features/jobs/JobsTable";
-import { getVisibleTableColumns } from "@/features/table-preferences/service";
+import { getVisibleTableColumns, getTableColumnWidths } from "@/features/table-preferences/service";
 import { JobIdentity } from "@/features/jobs/JobIdentity";
 import { TrashJobActions } from "@/features/jobs/TrashJobActions";
 import { cn } from "@/lib/utils";
@@ -44,10 +44,11 @@ export default async function DashboardJobsPage({ searchParams }: JobsPageProps)
       can("candidates:reject"),
     ]);
 
-  const visibleColumns = await getVisibleTableColumns(
-    { workspaceId: workspace.id, userId: user.id },
-    "jobs",
-  );
+  const preferenceOwner = { workspaceId: workspace.id, userId: user.id };
+  const [visibleColumns, columnWidths] = await Promise.all([
+    getVisibleTableColumns(preferenceOwner, "jobs"),
+    getTableColumnWidths(preferenceOwner, "jobs"),
+  ]);
 
   const openRoles = jobs.filter((j) => j.status === "open").length;
   const draftRoles = jobs.filter((j) => j.status === "draft").length;
@@ -144,6 +145,7 @@ export default async function DashboardJobsPage({ searchParams }: JobsPageProps)
         <JobsTable
           jobs={jobs}
           visibleColumns={visibleColumns}
+          columnWidths={columnWidths}
           boardBase={await getPublicBoardBase(workspace.slug)}
           permissions={{ canEdit, canCreate, canDelete, canReject }}
         />

@@ -52,14 +52,29 @@ export function Th({
   children,
   className,
   srOnly,
+  style,
+  draggable,
+  onDragStart,
+  onDragOver,
+  onDrop,
 }: {
   children: React.ReactNode;
   className?: string;
   srOnly?: boolean;
+  style?: React.CSSProperties;
+  draggable?: boolean;
+  onDragStart?: React.DragEventHandler<HTMLTableCellElement>;
+  onDragOver?: React.DragEventHandler<HTMLTableCellElement>;
+  onDrop?: React.DragEventHandler<HTMLTableCellElement>;
 }) {
   return (
     <th
       scope="col"
+      style={style}
+      draggable={draggable}
+      onDragStart={onDragStart}
+      onDragOver={onDragOver}
+      onDrop={onDrop}
       className={cn(
         "type-col-head px-4 pb-2 font-normal uppercase",
         srOnly && "sr-only",
@@ -123,11 +138,13 @@ export function Tr({
 export function Td({
   children,
   className,
+  style,
 }: {
   children: React.ReactNode;
   className?: string;
+  style?: React.CSSProperties;
 }) {
-  return <td className={cn("px-4", className)}>{children}</td>;
+  return <td style={style} className={cn("px-4", className)}>{children}</td>;
 }
 
 /* ── Person cell ─────────────────────────────────────────────────────────── */
