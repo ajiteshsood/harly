@@ -42,7 +42,7 @@ export function ClientFilterCombobox({
           )}
         >
           <span className="truncate text-[13px]">
-            <span className="text-soft-ink">{t("client")}</span>{" "}
+            <span className="text-soft-ink">{t("clientFilterLabel")}</span>{" "}
             <span className="font-medium text-near-ink">{value === FILTER_ALL ? t("allClients") : value}</span>
           </span>
           <ChevronsUpDown className="size-4 shrink-0 opacity-50" />
