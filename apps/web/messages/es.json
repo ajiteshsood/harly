@@ -5428,6 +5428,12 @@
         "copied": "{label} copiado",
         "copyFailed": "No se pudo copiar al portapapeles."
       },
+      "resumePreview": {
+        "title": "Vista previa del currículum",
+        "description": "Vista previa del currículum cargado del candidato.",
+        "unsupported": "Este tipo de archivo no se puede previsualizar aquí.",
+        "download": "Descargar currículum"
+      },
       "decisions": {
         "noApplication": "Este candidato no tiene ninguna postulación que actualizar.",
         "stageUpdated": "Etapa actualizada. {warning}",
