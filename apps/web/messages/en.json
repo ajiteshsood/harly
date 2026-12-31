@@ -5419,6 +5419,14 @@
         "phone": "Phone",
         "website": "Website"
       },
+      "copyValue": {
+        "name": "Name",
+        "email": "Email",
+        "phone": "Phone",
+        "copy": "Copy {label}",
+        "copied": "{label} copied",
+        "copyFailed": "Could not copy to clipboard."
+      },
       "decisions": {
         "noApplication": "This candidate has no application to update.",
         "stageUpdated": "Stage updated. {warning}",
