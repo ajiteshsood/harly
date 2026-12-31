@@ -1491,6 +1491,7 @@
       "backToJob": "Vaga"
     },
     "table": {
+      "client": "Cliente: {name}",
       "search": "Buscar vagas…",
       "status": "Status",
       "department": "Departamento",
