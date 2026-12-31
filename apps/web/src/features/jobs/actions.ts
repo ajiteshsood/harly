@@ -53,6 +53,7 @@ function parseJobFormData(formData: FormData) {
     title: formData.get("title"),
     slug: formData.get("slug"),
     department: formData.get("department"),
+    clientName: formData.get("clientName"),
     location: formData.get("location"),
     employmentType: formData.get("employmentType"),
     workplaceType: formData.get("workplaceType"),

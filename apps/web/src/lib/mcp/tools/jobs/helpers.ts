@@ -41,6 +41,7 @@ export const jobFieldsShape = {
     .optional()
     .describe("URL slug. Omit to keep the current one (new jobs derive it from the title). Must stay stable once the job is public."),
   department: z.string().trim().max(120).nullable().optional().describe("Department name, e.g. Engineering. null clears it."),
+  clientName: z.string().trim().max(200).nullable().optional().describe("Internal client or hiring company name. null clears it."),
   sector: z.string().trim().max(120).nullable().optional().describe("Industry / sector label. null clears it."),
   location: z.string().trim().max(200).nullable().optional().describe("Human location, e.g. 'Madrid, Spain'. null clears it."),
   employmentType: z.enum(EMPLOYMENT_TYPES).optional().describe("Employment type."),
@@ -145,6 +146,7 @@ export function draftToHtml(draft: {
 
 const CLEARABLE_KEYS = [
   "department",
+  "clientName",
   "sector",
   "location",
   "experienceLevel",
@@ -167,6 +169,7 @@ export function newJobBase(title: string): JobFormValues {
     title,
     slug: undefined,
     department: undefined,
+    clientName: undefined,
     sector: undefined,
     location: undefined,
     employmentType: "full_time",

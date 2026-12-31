@@ -1491,6 +1491,14 @@
       "backToJob": "Puesto"
     },
     "table": {
+      "clientFilterLabel": "Cliente",
+      "columns": "Columnas",
+      "chooseColumns": "Elegir las columnas que se muestran",
+      "saveColumnsError": "No se pudieron guardar las preferencias de columnas.",
+      "allClients": "Todos los clientes",
+      "searchClients": "Buscar clientes…",
+      "noClientsFound": "No se encontraron clientes.",
+      "client": "Cliente: {name}",
       "search": "Buscar puestos…",
       "status": "Estado",
       "department": "Departamento",
@@ -1632,6 +1640,12 @@
       "titleError": "Escribe un título de al menos 3 caracteres para continuar.",
       "titlePlaceholder": "Ingeniero/a Full Stack sénior",
       "department": "Departamento",
+      "clientName": "Nombre del cliente",
+      "clientNameHint": "Cliente interno o empresa contratante. No se muestra en la oferta pública.",
+      "clientNamePlaceholder": "p. ej., Acme Corporation",
+      "clientName": "Nombre del cliente",
+      "clientNameHint": "Cliente interno o empresa contratante. No se muestra en la oferta pública.",
+      "clientNamePlaceholder": "p. ej., Acme Corporation",
       "countryCode": "Código de país para búsquedas",
       "region": "Estado o región",
       "regionPlaceholder": "California",
@@ -2120,6 +2134,7 @@
       "title": "Aprobación"
     },
     "overview": {
+      "client": "Cliente: {name}",
       "backToJobs": "Puestos",
       "openPipeline": "Abrir proceso",
       "edit": "Editar puesto",
@@ -2450,6 +2465,7 @@
       "delete": "Eliminar",
       "actionsFor": "Acciones para {name}",
       "viewProfile": "Ver perfil",
+        "viewResume": "Ver currículum",
       "removeFromPool": "Quitar de la base",
       "addToPool": "Añadir a la base",
       "fullName": "Nombre completo",
@@ -4884,6 +4900,9 @@
         "download": "Descargar",
         "fullscreen": "Pantalla completa",
         "pages": "{count, plural, one {# página} other {# páginas}}",
+        "pageOf": "Página {page} de {total}",
+        "previousPage": "Página anterior",
+        "nextPage": "Página siguiente",
         "downloadInstead": "Descargar el archivo",
         "previewUnavailable": "La vista previa del CV no está disponible.",
         "downloadFile": "Descargar archivo"
@@ -5404,6 +5423,20 @@
         "email": "Correo",
         "phone": "Teléfono",
         "website": "Sitio web"
+      },
+      "copyValue": {
+        "name": "Nombre",
+        "email": "Correo electrónico",
+        "phone": "Teléfono",
+        "copy": "Copiar {label}",
+        "copied": "{label} copiado",
+        "copyFailed": "No se pudo copiar al portapapeles."
+      },
+      "resumePreview": {
+        "title": "Vista previa del currículum",
+        "description": "Vista previa del currículum cargado del candidato.",
+        "unsupported": "Este tipo de archivo no se puede previsualizar aquí.",
+        "download": "Descargar currículum"
       },
       "decisions": {
         "noApplication": "Este candidato no tiene ninguna postulación que actualizar.",

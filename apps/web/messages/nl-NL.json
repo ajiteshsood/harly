@@ -1491,6 +1491,14 @@
       "backToJob": "Vacature"
     },
     "table": {
+      "clientFilterLabel": "Klant",
+      "columns": "Kolommen",
+      "chooseColumns": "Kies welke kolommen worden weergegeven",
+      "saveColumnsError": "Kolomvoorkeuren konden niet worden opgeslagen.",
+      "allClients": "Alle klanten",
+      "searchClients": "Klanten zoeken…",
+      "noClientsFound": "Geen klanten gevonden.",
+      "client": "Klant: {name}",
       "search": "Vacatures zoeken…",
       "status": "Status:",
       "department": "Afdeling",
@@ -1632,6 +1640,9 @@
       "titleError": "Vul een functietitel van minstens 3 tekens in om door te gaan.",
       "titlePlaceholder": "Senior fullstack engineer",
       "department": "Afdeling",
+      "clientName": "Klantnaam",
+      "clientNameHint": "Interne klant of werkgever. Wordt niet weergegeven in de openbare vacature.",
+      "clientNamePlaceholder": "bijv. Acme Corporation",
       "countryCode": "Landcode voor zoekopdrachten",
       "region": "Provincie of regio",
       "regionPlaceholder": "Californië",
@@ -2120,6 +2131,7 @@
       "title": "Goedkeuring"
     },
     "overview": {
+      "client": "Klant: {name}",
       "backToJobs": "Vacatures",
       "openPipeline": "Pijplijn openen",
       "edit": "Vacature bewerken",
@@ -2450,6 +2462,7 @@
       "delete": "Verwijderen",
       "actionsFor": "Acties voor {name}",
       "viewProfile": "Profiel bekijken",
+        "viewResume": "Cv bekijken",
       "removeFromPool": "Uit talentpool verwijderen",
       "addToPool": "Aan talentpool toevoegen",
       "fullName": "Volledige naam",
@@ -4884,6 +4897,9 @@
         "download": "Downloaden",
         "fullscreen": "Volledig scherm",
         "pages": "{count, plural, one {# pagina} other {# pagina's}}",
+        "pageOf": "Pagina {page} van {total}",
+        "previousPage": "Vorige pagina",
+        "nextPage": "Volgende pagina",
         "downloadInstead": "Download het bestand in plaats daarvan",
         "previewUnavailable": "Voorbeeld van het cv niet beschikbaar.",
         "downloadFile": "Bestand downloaden"
@@ -5404,6 +5420,20 @@
         "email": "E-mail",
         "phone": "Telefoon",
         "website": "Website"
+      },
+      "copyValue": {
+        "name": "Naam",
+        "email": "E-mail",
+        "phone": "Telefoon",
+        "copy": "{label} kopiëren",
+        "copied": "{label} gekopieerd",
+        "copyFailed": "Kopiëren naar klembord is mislukt."
+      },
+      "resumePreview": {
+        "title": "Cv-voorbeeld",
+        "description": "Voorbeeld van het geüploade cv van de kandidaat.",
+        "unsupported": "Dit bestandstype kan hier niet worden weergegeven.",
+        "download": "Cv downloaden"
       },
       "decisions": {
         "noApplication": "Deze kandidaat heeft geen sollicitatie om bij te werken.",

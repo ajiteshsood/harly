@@ -88,6 +88,7 @@ import {
   type HireWithoutOfferTarget,
 } from "@/features/applications/HireWithoutOfferDialog";
 import { cn } from "@/lib/utils";
+import { CandidateResumePreviewDialog } from "@/features/candidates/CandidateResumePreviewDialog";
 
 export type CandidateRow = {
   id: string;
@@ -133,6 +134,7 @@ export type CandidateRow = {
   hasOpenPrivacyRequest: boolean;
   isReferred: boolean;
   isFeaturedReferral: boolean;
+  resume: { fileId: string; fileName: string; fileType: string | null } | null;
 };
 
 type SortKey = "recent" | "oldest" | "modified" | "name";
@@ -267,6 +269,7 @@ export function CandidatesTable({
   const [rejectFromBulk, setRejectFromBulk] = useState(false);
   const [rejectOpen, setRejectOpen] = useState(false);
   const [hireWithoutOffer, setHireWithoutOffer] = useState<HireWithoutOfferTarget | null>(null);
+  const [resumePreview, setResumePreview] = useState<CandidateRow["resume"]>(null);
   const tGate = useTranslations("features.applications.gating");
   // Rows whose application has to be chosen before an action can run.
   const [choice, setChoice] = useState<{
@@ -919,6 +922,17 @@ export function CandidatesTable({
                             ) : null}
                           </div>
                         </Link>
+                        {row.resume ? (
+                          <Button
+                            type="button"
+                            size="sm"
+                            variant="ghost"
+                            className="mt-1 h-7 px-2 text-xs text-soft-ink hover:text-near-ink"
+                            onClick={() => setResumePreview(row.resume)}
+                          >
+                            {t("viewResume")}
+                          </Button>
+                        ) : null}
                       </td>
 
                       <td className={cn(dirTd, "hidden text-near-ink md:table-cell")}>
@@ -1098,6 +1112,14 @@ export function CandidatesTable({
         targets={rejectTargets}
         onRejected={() => {
           if (rejectFromBulk) setSelected(new Set());
+        }}
+      />
+
+      <CandidateResumePreviewDialog
+        resume={resumePreview}
+        open={resumePreview !== null}
+        onOpenChange={(open) => {
+          if (!open) setResumePreview(null);
         }}
       />
 

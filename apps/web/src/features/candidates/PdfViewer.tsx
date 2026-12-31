@@ -7,11 +7,12 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
-import { Download, Loader2, Maximize2, Minus, Plus } from "lucide-react";
+import { ChevronLeft, ChevronRight, Download, Loader2, Maximize2, Minus, Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import "@/features/candidates/pdf-viewer.css";
 
 type PdfViewerProps = {
   fileUrl: string;
@@ -24,6 +25,12 @@ type LoadState =
   | { status: "loading" }
   | { status: "ready"; numPages: number }
   | { status: "error"; message: string };
+
+type PdfTextLayerConstructor = new (options: {
+  textContentSource: unknown;
+  container: HTMLDivElement;
+  viewport: unknown;
+}) => { render: () => Promise<void> };
 
 // pdfjs worker only needs wiring once per session.
 let workerConfigured = false;
@@ -51,10 +58,12 @@ export function PdfViewer({
     getPage: (n: number) => Promise<unknown>;
     destroy?: () => void;
   } | null>(null);
+  const textLayerConstructorRef = useRef<PdfTextLayerConstructor | null>(null);
   const renderTokenRef = useRef(0);
   const lastWidthRef = useRef(0);
   const [state, setState] = useState<LoadState>({ status: "loading" });
   const [zoom, setZoom] = useState(1);
+  const [currentPage, setCurrentPage] = useState(1);
   // pdfjs is browser-only (canvas, worker, import.meta.url); render nothing on
   // the server so the client-only toolbar/canvas never hydrates against SSR markup.
   const mounted = useSyncExternalStore(
@@ -71,6 +80,7 @@ export function PdfViewer({
       setState({ status: "loading" });
       try {
         const pdfjs = await import("pdfjs-dist");
+        textLayerConstructorRef.current = pdfjs.TextLayer as unknown as PdfTextLayerConstructor;
         if (!workerConfigured) {
           const workerBase = import.meta.url;
           pdfjs.GlobalWorkerOptions.workerSrc = !workerBase || workerBase.startsWith("file:")
@@ -85,6 +95,7 @@ export function PdfViewer({
           return;
         }
         pdfRef.current = pdf as unknown as typeof pdfRef.current;
+        setCurrentPage(1);
         setState({ status: "ready", numPages: pdf.numPages });
       } catch (err) {
         if (!cancelled) {
@@ -130,15 +141,22 @@ export function PdfViewer({
       const fit = available / base.width;
       const viewport = page.getViewport({ scale: fit * zoom });
 
+      const pageContainer = document.createElement("div");
+      pageContainer.className = "relative mx-auto bg-white ring-1 ring-black/5";
+      pageContainer.dataset.pageNumber = String(i);
+      pageContainer.style.width = `${Math.floor(viewport.width)}px`;
+      pageContainer.style.height = `${Math.floor(viewport.height)}px`;
+
       const canvas = document.createElement("canvas");
       canvas.width = Math.floor(viewport.width * outputScale);
       canvas.height = Math.floor(viewport.height * outputScale);
-      canvas.style.width = `${Math.floor(viewport.width)}px`;
-      canvas.style.height = `${Math.floor(viewport.height)}px`;
-      canvas.className = "mx-auto bg-white ring-1 ring-black/5";
+      canvas.style.width = "100%";
+      canvas.style.height = "100%";
+      canvas.className = "absolute inset-0";
       const ctx = canvas.getContext("2d");
       if (!ctx) continue;
-      host.appendChild(canvas);
+      pageContainer.appendChild(canvas);
+      host.appendChild(pageContainer);
 
       try {
         await page.render({
@@ -149,8 +167,24 @@ export function PdfViewer({
               ? [outputScale, 0, 0, outputScale, 0, 0]
               : undefined,
         }).promise;
+
+        // PDF.js creates a positioned text layer over the canvas. Its text is
+        // visually transparent but selectable and copyable like a native PDF.
+        if (token !== renderTokenRef.current) return;
+        const textLayerDiv = document.createElement("div");
+        textLayerDiv.className = "resume-pdf-text-layer";
+        textLayerDiv.style.setProperty("--total-scale-factor", String(viewport.scale));
+        pageContainer.appendChild(textLayerDiv);
+        const TextLayer = textLayerConstructorRef.current;
+        if (!TextLayer) return;
+        const textLayer = new TextLayer({
+          textContentSource: page.streamTextContent({ includeMarkedContent: true }),
+          container: textLayerDiv,
+          viewport,
+        });
+        await textLayer.render();
       } catch {
-        // render canceled (newer run) or failed , leave the blank canvas
+        // render canceled (newer run) or failed , leave the page canvas visible
       }
     }
   }, [pageMaxWidth, zoom]);
@@ -183,6 +217,33 @@ export function PdfViewer({
   }, [render]);
 
   const ready = state.status === "ready";
+
+  const goToPage = useCallback((pageNumber: number) => {
+    if (state.status !== "ready") return;
+    const next = Math.max(1, Math.min(state.numPages, pageNumber));
+    setCurrentPage(next);
+    pagesRef.current?.querySelector<HTMLElement>(`[data-page-number="${next}"]`)?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  }, [state]);
+
+  const updateCurrentPage = useCallback(() => {
+    const scroller = scrollRef.current;
+    const host = pagesRef.current;
+    if (!scroller || !host) return;
+    const anchor = scroller.getBoundingClientRect().top + 80;
+    const pageElements = Array.from(host.querySelectorAll<HTMLElement>("[data-page-number]"));
+    let visiblePage = 1;
+    for (const page of pageElements) {
+      if (page.getBoundingClientRect().top <= anchor) {
+        visiblePage = Number(page.dataset.pageNumber) || visiblePage;
+      } else {
+        break;
+      }
+    }
+    setCurrentPage((current) => current === visiblePage ? current : visiblePage);
+  }, []);
 
   if (!mounted) {
     return (
@@ -246,9 +307,31 @@ export function PdfViewer({
 
         <div className="ml-auto flex items-center gap-1">
           {ready ? (
-            <span className="mr-1 text-xs tabular-nums text-muted-foreground">
-              {t("pages", { count: state.numPages })}
-            </span>
+            <div className="mr-1 flex items-center gap-1 text-xs tabular-nums text-muted-foreground">
+              <Button
+                size="sm"
+                variant="ghost"
+                className="size-7 p-0"
+                disabled={currentPage <= 1}
+                onClick={() => goToPage(currentPage - 1)}
+                title={t("previousPage")}
+              >
+                <ChevronLeft className="size-3.5" />
+                <span className="sr-only">{t("previousPage")}</span>
+              </Button>
+              <span>{t("pageOf", { page: currentPage, total: state.numPages })}</span>
+              <Button
+                size="sm"
+                variant="ghost"
+                className="size-7 p-0"
+                disabled={currentPage >= state.numPages}
+                onClick={() => goToPage(currentPage + 1)}
+                title={t("nextPage")}
+              >
+                <ChevronRight className="size-3.5" />
+                <span className="sr-only">{t("nextPage")}</span>
+              </Button>
+            </div>
           ) : null}
           <Button
             asChild
@@ -284,6 +367,7 @@ export function PdfViewer({
       <div
         ref={scrollRef}
         className="relative flex-1 overflow-auto bg-muted/35 p-4 [scrollbar-gutter:stable] md:p-5"
+        onScroll={updateCurrentPage}
       >
         {state.status === "loading" ? (
           <div className="flex h-full items-center justify-center gap-2 text-sm text-muted-foreground">

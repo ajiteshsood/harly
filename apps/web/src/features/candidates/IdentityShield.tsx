@@ -32,6 +32,11 @@ import { cn } from "@/lib/utils";
 // supplies the real `revealed` state (false = masked until the reviewer opts in).
 const RevealContext = createContext(true);
 
+/** True when identity values may be exposed to UI actions such as copying. */
+export function useIdentityRevealed(): boolean {
+  return useContext(RevealContext);
+}
+
 export function IdentityShield({
   anonymize,
   children,

@@ -33,6 +33,7 @@ export function jobToFormValues(job: Job): JobFormValues {
     title: job.title,
     slug: job.slug,
     department: job.department ?? undefined,
+    clientName: job.clientName ?? undefined,
     sector: job.sector ?? undefined,
     location: job.location ?? undefined,
     employmentType: job.employmentType,

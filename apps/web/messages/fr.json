@@ -1491,6 +1491,14 @@
       "backToJob": "Poste"
     },
     "table": {
+      "clientFilterLabel": "Client",
+      "columns": "Colonnes",
+      "chooseColumns": "Choisir les colonnes à afficher",
+      "saveColumnsError": "Impossible d’enregistrer les préférences de colonnes.",
+      "allClients": "Tous les clients",
+      "searchClients": "Rechercher des clients…",
+      "noClientsFound": "Aucun client trouvé.",
+      "client": "Client : {name}",
       "search": "Rechercher des emplois…",
       "status": "Statut",
       "department": "Service",
@@ -1632,6 +1640,12 @@
       "titleError": "Saisissez un intitulé d’au moins 3 caractères pour continuer.",
       "titlePlaceholder": "Ingénieur·e Full Stack senior",
       "department": "Service",
+      "clientName": "Nom du client",
+      "clientNameHint": "Client interne ou entreprise qui recrute. Non affiché sur l’offre publique.",
+      "clientNamePlaceholder": "Ex. : Acme Corporation",
+      "clientName": "Nom du client",
+      "clientNameHint": "Client interne ou entreprise qui recrute. Non affiché sur l’offre publique.",
+      "clientNamePlaceholder": "Ex. : Acme Corporation",
       "countryCode": "Code pays pour la recherche",
       "region": "État ou région",
       "regionPlaceholder": "Californie",
@@ -2120,6 +2134,7 @@
       "title": "Approbation"
     },
     "overview": {
+      "client": "Client : {name}",
       "backToJobs": "Postes",
       "openPipeline": "Ouvrir le pipeline",
       "edit": "Modifier le poste",
@@ -2450,6 +2465,7 @@
       "delete": "Supprimer",
       "actionsFor": "Actions pour {name}",
       "viewProfile": "Voir le profil",
+        "viewResume": "Voir le CV",
       "removeFromPool": "Retirer du vivier",
       "addToPool": "Ajouter au vivier",
       "fullName": "Nom complet",
@@ -4884,6 +4900,9 @@
         "download": "Télécharger",
         "fullscreen": "Plein écran",
         "pages": "{count, plural, one {# page} other {# pages}}",
+        "pageOf": "Page {page} sur {total}",
+        "previousPage": "Page précédente",
+        "nextPage": "Page suivante",
         "downloadInstead": "Télécharger le fichier à la place",
         "previewUnavailable": "Aperçu du CV indisponible.",
         "downloadFile": "Télécharger le fichier"
@@ -5404,6 +5423,20 @@
         "email": "E-mail",
         "phone": "Téléphone",
         "website": "Site web"
+      },
+      "copyValue": {
+        "name": "Nom",
+        "email": "E-mail",
+        "phone": "Téléphone",
+        "copy": "Copier {label}",
+        "copied": "{label} copié",
+        "copyFailed": "Impossible de copier dans le presse-papiers."
+      },
+      "resumePreview": {
+        "title": "Aperçu du CV",
+        "description": "Aperçu du CV envoyé par le candidat.",
+        "unsupported": "Ce type de fichier ne peut pas être prévisualisé ici.",
+        "download": "Télécharger le CV"
       },
       "decisions": {
         "noApplication": "Ce candidat n’a aucune candidature à mettre à jour.",

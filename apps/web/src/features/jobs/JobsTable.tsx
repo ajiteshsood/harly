@@ -1,6 +1,17 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { SlidersHorizontal } from "lucide-react";
+import { toast } from "@/lib/notification-island/toast";
+import { saveTablePreferenceAction } from "@/features/table-preferences/actions";
+import {
+  DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -25,6 +36,7 @@ import {
 } from "@/components/ui/human-table";
 import { ShortDate } from "@/lib/date-hydration";
 import { JobIdentity } from "@/features/jobs/JobIdentity";
+import { ClientFilterCombobox } from "@/features/jobs/ClientFilterCombobox";
 import { canonicalDepartments, departmentKey } from "@/features/jobs/department";
 import {
   EMPLOYMENT_TYPES,
@@ -37,6 +49,7 @@ export type JobRow = {
   title: string;
   slug: string;
   department: string | null;
+  clientName: string | null;
   location: string | null;
   employmentType: string;
   workplaceType: string;
@@ -61,11 +74,13 @@ export function JobsTable({
   jobs,
   boardBase,
   permissions,
+  visibleColumns,
 }: {
   jobs: JobRow[];
   /** Public board base of the workspace (`getPublicBoardBase`). */
   boardBase: string;
   permissions: JobActionsPermissions;
+  visibleColumns: string[];
 }) {
   const t = useTranslations("jobs.table");
   const labels = useEnumLabels();
@@ -75,13 +90,44 @@ export function JobsTable({
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState(FILTER_ALL);
   const [dept, setDept] = useState(FILTER_ALL);
+  const [client, setClient] = useState(FILTER_ALL);
   const [employment, setEmployment] = useState(FILTER_ALL);
   const [workplace, setWorkplace] = useState(FILTER_ALL);
   const [sortKey, setSortKey] = useState<SortKey>("recent");
+  const [visibleColumnKeys, setVisibleColumnKeys] = useState(visibleColumns);
+  const [savingColumns, setSavingColumns] = useState(false);
+
+  async function toggleColumn(column: string, checked: boolean) {
+    if (savingColumns) return;
+    const previous = visibleColumnKeys;
+    const next = checked
+      ? [...previous, column]
+      : previous.filter((value) => value !== column);
+    setVisibleColumnKeys(next);
+    setSavingColumns(true);
+    try {
+      const result = await saveTablePreferenceAction({ tableKey: "jobs", visibleColumns: next });
+      if (!result.success) {
+        setVisibleColumnKeys(previous);
+        toast.error(t("saveColumnsError"));
+      }
+    } catch {
+      setVisibleColumnKeys(previous);
+      toast.error(t("saveColumnsError"));
+    } finally {
+      setSavingColumns(false);
+    }
+  }
+
+  const isColumnVisible = (column: string) => visibleColumnKeys.includes(column);
 
   // "Engineering" and "engineering" are one department.
   const departments = useMemo(
     () => canonicalDepartments(jobs.map((j) => j.department)),
+    [jobs],
+  );
+  const clients = useMemo(
+    () => canonicalDepartments(jobs.map((j) => j.clientName)),
     [jobs],
   );
 
@@ -89,7 +135,7 @@ export function JobsTable({
     const q = query.trim().toLowerCase();
     const base = jobs.filter((j) => {
       if (q) {
-        const haystack = [j.title, j.department, j.location]
+        const haystack = [j.title, j.department, j.clientName, j.location]
           .filter(Boolean)
           .join(" ")
           .toLowerCase();
@@ -97,6 +143,7 @@ export function JobsTable({
       }
       if (status !== FILTER_ALL && j.status !== status) return false;
       if (dept !== FILTER_ALL && departmentKey(j.department) !== departmentKey(dept)) return false;
+      if (client !== FILTER_ALL && departmentKey(j.clientName) !== departmentKey(client)) return false;
       if (employment !== FILTER_ALL && j.employmentType !== employment)
         return false;
       if (workplace !== FILTER_ALL && j.workplaceType !== workplace) return false;
@@ -110,11 +157,12 @@ export function JobsTable({
         return a.createdAt.getTime() - b.createdAt.getTime();
       return b.createdAt.getTime() - a.createdAt.getTime();
     });
-  }, [jobs, query, status, dept, employment, workplace, sortKey]);
+  }, [jobs, query, status, dept, client, employment, workplace, sortKey]);
 
   const filtersActive =
     status !== FILTER_ALL ||
     dept !== FILTER_ALL ||
+    client !== FILTER_ALL ||
     employment !== FILTER_ALL ||
     workplace !== FILTER_ALL ||
     query.trim() !== "";
@@ -123,6 +171,7 @@ export function JobsTable({
     setQuery("");
     setStatus(FILTER_ALL);
     setDept(FILTER_ALL);
+    setClient(FILTER_ALL);
     setEmployment(FILTER_ALL);
     setWorkplace(FILTER_ALL);
   }
@@ -154,6 +203,7 @@ export function JobsTable({
           onChange={setDept}
           options={departments}
         />
+        <ClientFilterCombobox clients={clients} value={client} onChange={setClient} />
         <FilterPill
           label={t("type")}
           value={employment}
@@ -172,6 +222,23 @@ export function JobsTable({
             WORKPLACE_OPTIONS.map((o) => [o, labels.workplaceType(o)]),
           )}
         />
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button type="button" variant="outline" size="sm" className="h-9 rounded-full border-transparent bg-soft-kraft px-3.5 shadow-none hover:bg-row-wash">
+              <SlidersHorizontal className="size-3.5" />
+              {t("columns")}
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end" className="min-w-52">
+            <DropdownMenuLabel>{t("chooseColumns")}</DropdownMenuLabel>
+            <DropdownMenuSeparator />
+            <DropdownMenuCheckboxItem checked={isColumnVisible("created")} disabled={savingColumns} onCheckedChange={(checked) => void toggleColumn("created", checked)}>{t("created")}</DropdownMenuCheckboxItem>
+            <DropdownMenuCheckboxItem checked={isColumnVisible("type")} disabled={savingColumns} onCheckedChange={(checked) => void toggleColumn("type", checked)}>{t("type")}</DropdownMenuCheckboxItem>
+            <DropdownMenuCheckboxItem checked={isColumnVisible("pendingCandidates")} disabled={savingColumns} onCheckedChange={(checked) => void toggleColumn("pendingCandidates", checked)}>{t("pendingCandidates")}</DropdownMenuCheckboxItem>
+            <DropdownMenuCheckboxItem checked={isColumnVisible("candidates")} disabled={savingColumns} onCheckedChange={(checked) => void toggleColumn("candidates", checked)}>{t("candidates")}</DropdownMenuCheckboxItem>
+            <DropdownMenuCheckboxItem checked={isColumnVisible("status")} disabled={savingColumns} onCheckedChange={(checked) => void toggleColumn("status", checked)}>{t("status")}</DropdownMenuCheckboxItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
         <FilterPill
           label={t("sort")}
           value={sortKey}
@@ -201,11 +268,11 @@ export function JobsTable({
         <HumanTable className="px-2 pb-3">
           <HumanTableHead>
             <Th>{t("jobTitle")}</Th>
-            <Th className="hidden md:table-cell">{t("created")}</Th>
-            <Th className="hidden sm:table-cell">{t("type")}</Th>
-            <Th>{t("pendingCandidates")}</Th>
-            <Th className="hidden lg:table-cell">{t("candidates")}</Th>
-            <Th>{t("status")}</Th>
+            {isColumnVisible("created") ? <Th className="hidden md:table-cell">{t("created")}</Th> : null}
+            {isColumnVisible("type") ? <Th className="hidden sm:table-cell">{t("type")}</Th> : null}
+            {isColumnVisible("pendingCandidates") ? <Th>{t("pendingCandidates")}</Th> : null}
+            {isColumnVisible("candidates") ? <Th className="hidden lg:table-cell">{t("candidates")}</Th> : null}
+            {isColumnVisible("status") ? <Th>{t("status")}</Th> : null}
             <Th srOnly>{t("actions")}</Th>
           </HumanTableHead>
           <tbody>
@@ -221,17 +288,20 @@ export function JobsTable({
                       department={job.department}
                       location={job.location}
                     />
+                    {job.clientName ? (
+                      <span className="mt-1 block text-[12px] text-soft-ink">{t("client", { name: job.clientName })}</span>
+                    ) : null}
                   </Link>
                 </Td>
-                <Td className="hidden whitespace-nowrap text-[13.5px] text-near-ink md:table-cell">
+                {isColumnVisible("created") ? <Td className="hidden whitespace-nowrap text-[13.5px] text-near-ink md:table-cell">
                   <ShortDate value={job.createdAt} />
-                </Td>
-                <Td className="hidden whitespace-nowrap text-[13px] text-soft-ink sm:table-cell">
+                </Td> : null}
+                {isColumnVisible("type") ? <Td className="hidden whitespace-nowrap text-[13px] text-soft-ink sm:table-cell">
                   {[labels.employmentType(job.employmentType), labels.distinctWorkplace(job)]
                     .filter(Boolean)
                     .join(" · ")}
-                </Td>
-                <Td className="whitespace-nowrap">
+                </Td> : null}
+                {isColumnVisible("pendingCandidates") ? <Td className="whitespace-nowrap">
                   {job.activeApplicants > 0 ? (
                     <Link
                       href={`/dashboard/pipeline?jobId=${job.id}` as Route}
@@ -247,8 +317,8 @@ export function JobsTable({
                       {t("newCandidates", { count: job.newApplicants })}
                     </span>
                   ) : null}
-                </Td>
-                <Td className="hidden lg:table-cell">
+                </Td> : null}
+                {isColumnVisible("candidates") ? <Td className="hidden lg:table-cell">
                   <span
                     className="inline-flex items-center rounded-full bg-card-inset px-2.5 py-1 text-[12px] font-medium tabular-nums text-near-ink"
                     title={t("candidateCounts", { total: job.applicants, active: job.activeApplicants })}
@@ -259,10 +329,10 @@ export function JobsTable({
                   <span className="ml-2 text-[12px] tabular-nums text-soft-ink">
                     {t("hired", { hired: job.hiredApplicants, openings: job.openings })}
                   </span>
-                </Td>
-                <Td>
+                </Td> : null}
+                {isColumnVisible("status") ? <Td>
                   <JobStatusBadge status={job.status} />
-                </Td>
+                </Td> : null}
                 <Td className="w-12 text-right">
                   <JobActionsMenu
                     jobId={job.id}

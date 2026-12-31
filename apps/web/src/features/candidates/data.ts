@@ -184,6 +184,7 @@ export type CandidateDirectoryPage = {
      * means the recruiter has to choose before acting.
      */
     applications: DirectoryApplicationOption[];
+    resume: { fileId: string; fileName: string; fileType: string | null } | null;
   })[];
   total: number;
   page: number;
@@ -745,7 +746,7 @@ export async function listCandidateDirectory(
   ]);
 
   const candidateIds = rows.map((row) => row.id);
-  const [tagRows, poolRows, privacyRows, referralRows, optionRows] = candidateIds.length
+  const [tagRows, poolRows, privacyRows, referralRows, optionRows, resumeRows] = candidateIds.length
     ? await Promise.all([
         db
           .select({ candidateId: candidateTags.candidateId, label: candidateTags.label })
@@ -824,8 +825,23 @@ export async function listCandidateDirectory(
             ),
           )
           .orderBy(desc(applications.appliedAt), desc(applications.id)),
+        db
+          .select({
+            id: candidateFiles.id,
+            candidateId: candidateFiles.candidateId,
+            fileName: candidateFiles.fileName,
+            fileType: candidateFiles.fileType,
+          })
+          .from(candidateFiles)
+          .where(
+            and(
+              eq(candidateFiles.workspaceId, workspace.id),
+              inArray(candidateFiles.candidateId, candidateIds),
+            ),
+          )
+          .orderBy(desc(candidateFiles.createdAt), desc(candidateFiles.id)),
       ])
-    : [[], [], [], [], []];
+    : [[], [], [], [], [], []];
 
   const tagsByCandidate = new Map<string, string[]>();
   for (const row of tagRows) {
@@ -855,6 +871,16 @@ export async function listCandidateDirectory(
   const featuredReferralIds = new Set(
     referralRows.filter((row) => row.featured).map((row) => row.candidateId),
   );
+  const resumeByCandidate = new Map<string, { fileId: string; fileName: string; fileType: string | null }>();
+  for (const row of resumeRows) {
+    if (!resumeByCandidate.has(row.candidateId)) {
+      resumeByCandidate.set(row.candidateId, {
+        fileId: row.id,
+        fileName: row.fileName,
+        fileType: row.fileType,
+      });
+    }
+  }
 
   return {
     rows: rows.map((row) => ({
@@ -891,6 +917,7 @@ export async function listCandidateDirectory(
             }
           : null,
       updatedAt: row.updatedAt,
+      resume: resumeByCandidate.get(row.id) ?? null,
     })),
     total: Number(totalRow[0]?.total ?? 0),
     page,

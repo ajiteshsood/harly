@@ -1491,6 +1491,14 @@
       "backToJob": "Stelle"
     },
     "table": {
+      "clientFilterLabel": "Kunde",
+      "columns": "Spalten",
+      "chooseColumns": "Anzuzeigende Spalten auswählen",
+      "saveColumnsError": "Spalteneinstellungen konnten nicht gespeichert werden.",
+      "allClients": "Alle Kunden",
+      "searchClients": "Kunden suchen…",
+      "noClientsFound": "Keine Kunden gefunden.",
+      "client": "Kunde: {name}",
       "search": "Jobs suchen…",
       "status": "Status",
       "department": "Abteilung",
@@ -1632,6 +1640,12 @@
       "titleError": "Gib einen Jobtitel mit mindestens 3 Zeichen ein, um fortzufahren.",
       "titlePlaceholder": "Senior Full-Stack-Entwickler:in",
       "department": "Abteilung",
+      "clientName": "Kundenname",
+      "clientNameHint": "Interner Kunde oder einstellendes Unternehmen. Wird nicht in der öffentlichen Stellenanzeige angezeigt.",
+      "clientNamePlaceholder": "z. B. Acme Corporation",
+      "clientName": "Kundenname",
+      "clientNameHint": "Interner Kunde oder einstellendes Unternehmen. Wird nicht in der öffentlichen Stellenanzeige angezeigt.",
+      "clientNamePlaceholder": "z. B. Acme Corporation",
       "countryCode": "Ländercode für die Suche",
       "region": "Bundesland oder Region",
       "regionPlaceholder": "Kalifornien",
@@ -2120,6 +2134,7 @@
       "title": "Freigabe"
     },
     "overview": {
+      "client": "Kunde: {name}",
       "backToJobs": "Stellen",
       "openPipeline": "Pipeline öffnen",
       "edit": "Stelle bearbeiten",
@@ -2450,6 +2465,7 @@
       "delete": "Löschen",
       "actionsFor": "Aktionen für {name}",
       "viewProfile": "Profil ansehen",
+        "viewResume": "Lebenslauf anzeigen",
       "removeFromPool": "Aus dem Talentpool entfernen",
       "addToPool": "Zum Talentpool hinzufügen",
       "fullName": "Vollständiger Name",
@@ -4884,6 +4900,9 @@
         "download": "Herunterladen",
         "fullscreen": "Vollbild",
         "pages": "{count, plural, one {# Seite} other {# Seiten}}",
+        "pageOf": "Seite {page} von {total}",
+        "previousPage": "Vorherige Seite",
+        "nextPage": "Nächste Seite",
         "downloadInstead": "Stattdessen die Datei herunterladen",
         "previewUnavailable": "Vorschau des Lebenslaufs nicht verfügbar.",
         "downloadFile": "Datei herunterladen"
@@ -5404,6 +5423,20 @@
         "email": "E-Mail",
         "phone": "Telefon",
         "website": "Website"
+      },
+      "copyValue": {
+        "name": "Name",
+        "email": "E-Mail",
+        "phone": "Telefon",
+        "copy": "{label} kopieren",
+        "copied": "{label} kopiert",
+        "copyFailed": "Konnte nicht in die Zwischenablage kopieren."
+      },
+      "resumePreview": {
+        "title": "Lebenslaufvorschau",
+        "description": "Vorschau des hochgeladenen Lebenslaufs.",
+        "unsupported": "Dieser Dateityp kann hier nicht angezeigt werden.",
+        "download": "Lebenslauf herunterladen"
       },
       "decisions": {
         "noApplication": "Dieser Kandidat hat keine Bewerbung, die aktualisiert werden könnte.",

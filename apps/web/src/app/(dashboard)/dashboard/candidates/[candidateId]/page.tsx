@@ -11,6 +11,7 @@ import { CandidateActionBar } from "@/features/candidates/CandidateActionBar";
 import { CandidateActivityRail } from "@/features/candidates/CandidateActivityRail";
 import { RejectionReasonTag } from "@/features/rejection-reasons/RejectionReasonTag";
 import { CandidateContactLinks } from "@/features/candidates/CandidateContactLinks";
+import { CopyValueButton } from "@/features/candidates/CopyValueButton";
 import { CandidateSummaryCard } from "@/features/candidates/CandidateSummaryCard";
 import { CandidatePager } from "@/features/candidates/CandidatePager";
 import { CandidateStickyHeader } from "@/features/candidates/CandidateStickyHeader";
@@ -399,6 +400,7 @@ export default async function CandidateDetailPage({
             <h1 className="font-display text-[26px] leading-tight tracking-[-0.01em] text-near-ink [overflow-wrap:anywhere]">
               <Redact>{fullName}</Redact>
             </h1>
+            <CopyValueButton value={fullName} field="name" />
             {focusedApplication ? (
               <ApplicationStatusBadge status={focusedApplication.status} showActive />
             ) : null}
@@ -483,21 +485,21 @@ export default async function CandidateDetailPage({
       </div>
 
       <div className="min-w-0 space-y-5">
-        <CandidateStickyHeader
-          name={fullName}
-          avatarUrl={candidate.avatarUrl ?? null}
-          fallbackSrcs={avatarFallbackSrcs}
-          stageName={focusedApplication?.currentStageName ?? null}
-          jobTitle={focusedApplication?.jobTitle ?? null}
-          phone={candidate.phone}
-          actions={<CandidateActionBar {...actionBarProps} variant="compact" />}
-        >
-          <IdentityShield anonymize={aiStatus.resumeAnonymization}>
+        <IdentityShield anonymize={aiStatus.resumeAnonymization}>
+          <CandidateStickyHeader
+            name={fullName}
+            avatarUrl={candidate.avatarUrl ?? null}
+            fallbackSrcs={avatarFallbackSrcs}
+            stageName={focusedApplication?.currentStageName ?? null}
+            jobTitle={focusedApplication?.jobTitle ?? null}
+            phone={candidate.phone}
+            actions={<CandidateActionBar {...actionBarProps} variant="compact" />}
+          >
             <div className="rounded-[var(--radius-card)] bg-card p-5 shadow-[var(--shadow-card)] sm:p-6">
               <CandidateActionBar {...actionBarProps} identity={identity} />
             </div>
-          </IdentityShield>
-        </CandidateStickyHeader>
+          </CandidateStickyHeader>
+        </IdentityShield>
 
         <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
           <div className="min-w-0 space-y-5">

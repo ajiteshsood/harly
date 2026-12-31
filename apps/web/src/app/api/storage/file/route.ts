@@ -1,4 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { and, eq } from "drizzle-orm";
+import { candidateFiles, db } from "@harly/db";
 
 import { getWorkspaceContextOrNull } from "@/features/workspaces/context";
 import {
@@ -27,24 +29,45 @@ function contentTypeFor(key: string) {
 
 export async function GET(request: NextRequest) {
   const requested = request.nextUrl.searchParams.get("key");
-  const key = requested ? resumeKeyFromUrl(requested) : null;
-  if (!key) return new NextResponse("Not found", { status: 404 });
-
-  const keyWorkspaceId = key.match(/^workspaces\/([^/]+)\/resumes\//)?.[1] ?? null;
+  const requestedFileId = request.nextUrl.searchParams.get("fileId");
   const context = await getWorkspaceContextOrNull();
   const token = (await cookies()).get(PORTAL_SESSION_COOKIE)?.value;
   const portal = token ? await resolvePortalSession(token) : null;
-  const workspaceId = keyWorkspaceId ?? context?.organization.id ?? portal?.workspaceId;
-  if (!workspaceId) return new NextResponse("Not found", { status: 404 });
 
-  if (
-    keyWorkspaceId &&
-    context?.organization.id !== keyWorkspaceId &&
-    portal?.workspaceId !== keyWorkspaceId
-  ) {
-    return new NextResponse("Not found", { status: 404 });
+  let key: string | null = null;
+  let workspaceId: string | null = null;
+
+  if (requestedFileId) {
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(requestedFileId)) {
+      return new NextResponse("Not found", { status: 404 });
+    }
+    workspaceId = context?.organization.id ?? portal?.workspaceId ?? null;
+    if (!workspaceId) return new NextResponse("Not found", { status: 404 });
+    const [candidateFile] = await db
+      .select({ fileUrl: candidateFiles.fileUrl })
+      .from(candidateFiles)
+      .where(
+        and(
+          eq(candidateFiles.id, requestedFileId),
+          eq(candidateFiles.workspaceId, workspaceId),
+        ),
+      )
+      .limit(1);
+    key = candidateFile ? resumeKeyFromUrl(candidateFile.fileUrl) : null;
+  } else {
+    key = requested ? resumeKeyFromUrl(requested) : null;
+    const keyWorkspaceId = key?.match(/^workspaces\/([^/]+)\/resumes\//)?.[1] ?? null;
+    workspaceId = keyWorkspaceId ?? context?.organization.id ?? portal?.workspaceId ?? null;
+    if (
+      keyWorkspaceId &&
+      context?.organization.id !== keyWorkspaceId &&
+      portal?.workspaceId !== keyWorkspaceId
+    ) {
+      return new NextResponse("Not found", { status: 404 });
+    }
   }
 
+  if (!key || !workspaceId) return new NextResponse("Not found", { status: 404 });
   const file = await findCandidateFileForKey(workspaceId, key);
   let allowed = false;
 

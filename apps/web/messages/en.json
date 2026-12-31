@@ -1491,6 +1491,14 @@
       "backToJob": "Job"
     },
     "table": {
+      "clientFilterLabel": "Client",
+      "columns": "Columns",
+      "chooseColumns": "Choose columns to display",
+      "saveColumnsError": "Could not save column preferences.",
+      "allClients": "All clients",
+      "searchClients": "Search clients…",
+      "noClientsFound": "No clients found.",
+      "client": "Client: {name}",
       "search": "Search jobs…",
       "status": "Status",
       "department": "Department",
@@ -1632,6 +1640,12 @@
       "titleError": "Enter a job title with at least 3 characters to continue.",
       "titlePlaceholder": "Senior Full Stack Engineer",
       "department": "Department",
+      "clientName": "Client name",
+      "clientNameHint": "Internal client or hiring company. Not shown on the public job posting.",
+      "clientNamePlaceholder": "e.g. Acme Corporation",
+      "clientName": "Client name",
+      "clientNameHint": "Internal client or hiring company. Not shown on the public job posting.",
+      "clientNamePlaceholder": "e.g. Acme Corporation",
       "countryCode": "Country code for search",
       "region": "State or region",
       "regionPlaceholder": "California",
@@ -2120,6 +2134,7 @@
       "title": "Approval"
     },
     "overview": {
+      "client": "Client: {name}",
       "backToJobs": "Jobs",
       "openPipeline": "Open pipeline",
       "edit": "Edit job",
@@ -2450,6 +2465,7 @@
       "delete": "Delete",
       "actionsFor": "Actions for {name}",
       "viewProfile": "View profile",
+        "viewResume": "View resume",
       "removeFromPool": "Remove from Pool",
       "addToPool": "Add to Pool",
       "fullName": "Full name",
@@ -4884,6 +4900,9 @@
         "download": "Download",
         "fullscreen": "Fullscreen",
         "pages": "{count, plural, one {# page} other {# pages}}",
+        "pageOf": "Page {page} of {total}",
+        "previousPage": "Previous page",
+        "nextPage": "Next page",
         "downloadInstead": "Download the file instead",
         "previewUnavailable": "Resume preview unavailable.",
         "downloadFile": "Download file"
@@ -5404,6 +5423,20 @@
         "email": "Email",
         "phone": "Phone",
         "website": "Website"
+      },
+      "copyValue": {
+        "name": "Name",
+        "email": "Email",
+        "phone": "Phone",
+        "copy": "Copy {label}",
+        "copied": "{label} copied",
+        "copyFailed": "Could not copy to clipboard."
+      },
+      "resumePreview": {
+        "title": "Resume preview",
+        "description": "Preview the candidate's uploaded resume.",
+        "unsupported": "This file type cannot be previewed here.",
+        "download": "Download resume"
       },
       "decisions": {
         "noApplication": "This candidate has no application to update.",

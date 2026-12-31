@@ -1,0 +1,43 @@
+.resume-pdf-text-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color-scheme: only light;
+  text-align: initial;
+  line-height: 1;
+  letter-spacing: normal;
+  word-spacing: normal;
+  transform-origin: 0 0;
+  --min-font-size: 1;
+  --text-scale-factor: var(--total-scale-factor);
+}
+
+.resume-pdf-text-layer span,
+.resume-pdf-text-layer br {
+  position: absolute;
+  color: transparent;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0 0;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.resume-pdf-text-layer > :not(.markedContent),
+.resume-pdf-text-layer .markedContent span:not(.markedContent) {
+  z-index: 1;
+  --font-height: 0;
+  font-size: calc(var(--text-scale-factor) * var(--font-height));
+  --scale-x: 1;
+  --rotate: 0deg;
+  transform: rotate(var(--rotate)) scaleX(var(--scale-x));
+}
+
+.resume-pdf-text-layer .markedContent {
+  display: contents;
+}
+
+.resume-pdf-text-layer ::selection {
+  background: rgb(0 100 255 / 25%);
+  color: transparent;
+}

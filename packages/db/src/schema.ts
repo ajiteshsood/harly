@@ -1407,6 +1407,7 @@ export const jobs = pgTable(
     title: text("title").notNull(),
     slug: text("slug").notNull(),
     department: text("department"),
+    clientName: text("client_name"),
     location: text("location"),
     employmentType: employmentTypeEnum("employment_type").notNull(),
     workplaceType: workplaceTypeEnum("workplace_type").notNull(),
@@ -3735,8 +3736,46 @@ export const savedViews = pgTable(
   ],
 );
 
+
 export type SavedView = typeof savedViews.$inferSelect;
 export type NewSavedView = typeof savedViews.$inferInsert;
+
+/**
+ * Per-recruiter table layout preferences, scoped to a workspace and table.
+ * Column identifiers are validated by the owning feature before persistence.
+ */
+export const userTablePreferences = pgTable(
+  "user_table_preferences",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    workspaceId: text("workspace_id")
+      .notNull()
+      .references(() => organization.id, { onDelete: "cascade" }),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    tableKey: text("table_key").notNull(),
+    visibleColumns: jsonb("visible_columns")
+      .$type<string[]>()
+      .default(sql`'[]'::jsonb`)
+      .notNull(),
+    ...timestamps(),
+  },
+  (table) => [
+    uniqueIndex("user_table_preferences_workspace_user_key_uidx").on(
+      table.workspaceId,
+      table.userId,
+      table.tableKey,
+    ),
+    index("user_table_preferences_user_idx").on(
+      table.workspaceId,
+      table.userId,
+    ),
+  ],
+);
+
+export type UserTablePreference = typeof userTablePreferences.$inferSelect;
+export type NewUserTablePreference = typeof userTablePreferences.$inferInsert;
 
 // Versioned, recruiter-approved evaluation rubric. AI and deterministic rules
 // are both consumers of this neutral contract.
