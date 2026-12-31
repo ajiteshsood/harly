@@ -26,6 +26,12 @@ type LoadState =
   | { status: "ready"; numPages: number }
   | { status: "error"; message: string };
 
+type PdfTextLayerConstructor = new (options: {
+  textContentSource: unknown;
+  container: HTMLDivElement;
+  viewport: unknown;
+}) => { render: () => Promise<void> };
+
 // pdfjs worker only needs wiring once per session.
 let workerConfigured = false;
 
@@ -52,6 +58,7 @@ export function PdfViewer({
     getPage: (n: number) => Promise<unknown>;
     destroy?: () => void;
   } | null>(null);
+  const textLayerConstructorRef = useRef<PdfTextLayerConstructor | null>(null);
   const renderTokenRef = useRef(0);
   const lastWidthRef = useRef(0);
   const [state, setState] = useState<LoadState>({ status: "loading" });
@@ -72,6 +79,7 @@ export function PdfViewer({
       setState({ status: "loading" });
       try {
         const pdfjs = await import("pdfjs-dist");
+        textLayerConstructorRef.current = pdfjs.TextLayer as unknown as PdfTextLayerConstructor;
         if (!workerConfigured) {
           const workerBase = import.meta.url;
           pdfjs.GlobalWorkerOptions.workerSrc = !workerBase || workerBase.startsWith("file:")
@@ -164,7 +172,9 @@ export function PdfViewer({
         textLayerDiv.className = "resume-pdf-text-layer";
         textLayerDiv.style.setProperty("--total-scale-factor", String(viewport.scale));
         pageContainer.appendChild(textLayerDiv);
-        const textLayer = new pdfjs.TextLayer({
+        const TextLayer = textLayerConstructorRef.current;
+        if (!TextLayer) return;
+        const textLayer = new TextLayer({
           textContentSource: page.streamTextContent({ includeMarkedContent: true }),
           container: textLayerDiv,
           viewport,
