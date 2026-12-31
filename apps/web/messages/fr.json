@@ -1491,6 +1491,9 @@
       "backToJob": "Poste"
     },
     "table": {
+      "allClients": "Tous les clients",
+      "searchClients": "Rechercher des clients…",
+      "noClientsFound": "Aucun client trouvé.",
       "client": "Client : {name}",
       "search": "Rechercher des emplois…",
       "status": "Statut",
