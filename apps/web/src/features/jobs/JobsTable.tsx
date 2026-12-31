@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { SlidersHorizontal } from "lucide-react";
 import { toast } from "@/lib/notification-island/toast";
-import { saveTablePreferenceAction } from "@/features/table-preferences/actions";
+import { saveTablePreferenceAction, saveTableColumnWidthsAction } from "@/features/table-preferences/actions";
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -77,12 +77,14 @@ export function JobsTable({
   boardBase,
   permissions,
   visibleColumns,
+  columnWidths,
 }: {
   jobs: JobRow[];
   /** Public board base of the workspace (`getPublicBoardBase`). */
   boardBase: string;
   permissions: JobActionsPermissions;
   visibleColumns: string[];
+  columnWidths: Record<string, number>;
 }) {
   const t = useTranslations("jobs.table");
   const labels = useEnumLabels();
@@ -97,7 +99,10 @@ export function JobsTable({
   const [workplace, setWorkplace] = useState(FILTER_ALL);
   const [sortKey, setSortKey] = useState<SortKey>("recent");
   const [visibleColumnKeys, setVisibleColumnKeys] = useState(visibleColumns);
+  const [widths, setWidths] = useState(columnWidths);
   const [savingColumns, setSavingColumns] = useState(false);
+  const [draggedColumn, setDraggedColumn] = useState<string | null>(null);
+  const [resizing, setResizing] = useState<{ key: string; startX: number; startWidth: number } | null>(null);
 
   async function toggleColumn(column: string, checked: boolean) {
     if (savingColumns) return;
@@ -119,6 +124,63 @@ export function JobsTable({
     } finally {
       setSavingColumns(false);
     }
+  }
+
+
+  async function persistOrder(next: string[]) {
+    const previous = visibleColumnKeys;
+    setVisibleColumnKeys(next);
+    const result = await saveTablePreferenceAction({ tableKey: "jobs", visibleColumns: next });
+    if (!result.success) {
+      setVisibleColumnKeys(previous);
+      toast.error(t("saveColumnsError"));
+    }
+  }
+
+  async function persistWidths(next: Record<string, number>) {
+    const result = await saveTableColumnWidthsAction({ tableKey: "jobs", columnWidths: next });
+    if (!result.success) {
+      setWidths(columnWidths);
+      toast.error(t("saveColumnsError"));
+    }
+  }
+
+  function startResize(event: React.PointerEvent<HTMLSpanElement>, key: string) {
+    event.preventDefault();
+    event.stopPropagation();
+    const startWidth = widths[key] ?? (key === "recruiters" ? 190 : key === "pendingCandidates" ? 180 : 145);
+    event.currentTarget.setPointerCapture(event.pointerId);
+    setResizing({ key, startX: event.clientX, startWidth });
+  }
+
+  function moveResize(event: React.PointerEvent<HTMLSpanElement>) {
+    if (!resizing) return;
+    const width = Math.min(520, Math.max(90, resizing.startWidth + event.clientX - resizing.startX));
+    setWidths((current) => ({ ...current, [resizing.key]: width }));
+  }
+
+  async function finishResize() {
+    if (!resizing) return;
+    const finalWidths = widths;
+    setResizing(null);
+    await persistWidths(finalWidths);
+  }
+
+  function columnStyle(key: string): React.CSSProperties | undefined {
+    const width = widths[key];
+    return width ? { width, minWidth: width, maxWidth: width } : undefined;
+  }
+
+  function handleDrop(target: string) {
+    if (!draggedColumn || draggedColumn === target) return;
+    const next = [...visibleColumnKeys];
+    const from = next.indexOf(draggedColumn);
+    const to = next.indexOf(target);
+    if (from < 0 || to < 0) return;
+    next.splice(from, 1);
+    next.splice(to, 0, draggedColumn);
+    setDraggedColumn(null);
+    void persistOrder(next);
   }
 
   const isColumnVisible = (column: string) => visibleColumnKeys.includes(column);
@@ -286,7 +348,7 @@ export function JobsTable({
                       department={job.department}
                       location={job.location}
                     />
-                    {job.clientName ? (
+                    {job.clientName && !isColumnVisible("client") ? (
                       <span className="mt-1 block text-[12px] text-soft-ink">{t("client", { name: job.clientName })}</span>
                     ) : null}
                   </Link>
@@ -294,11 +356,11 @@ export function JobsTable({
                 {visibleColumnKeys.map((column) => {
                   switch (column) {
                     case "created":
-                      return <Td key={column} className="whitespace-nowrap text-[13.5px] text-near-ink"><ShortDate value={job.createdAt} /></Td>;
+                      return <Td key={column} style={columnStyle(column)} className="whitespace-nowrap text-[13.5px] text-near-ink"><ShortDate value={job.createdAt} /></Td>;
                     case "updated":
-                      return <Td key={column} className="whitespace-nowrap text-[13.5px] text-near-ink"><ShortDate value={job.updatedAt} /></Td>;
+                      return <Td key={column} style={columnStyle(column)} className="whitespace-nowrap text-[13.5px] text-near-ink"><ShortDate value={job.updatedAt} /></Td>;
                     case "client":
-                      return <Td key={column} className="text-[13px] text-soft-ink">{job.clientName ?? "—"}</Td>;
+                      return <Td key={column} style={columnStyle(column)} className="text-[13px] text-soft-ink">{job.clientName ?? "—"}</Td>;
                     case "department":
                       return <Td key={column} className="text-[13px] text-soft-ink">{job.department ?? "—"}</Td>;
                     case "location":
@@ -306,11 +368,11 @@ export function JobsTable({
                     case "workplace":
                       return <Td key={column} className="text-[13px] text-soft-ink">{labels.workplaceType(job.workplaceType)}</Td>;
                     case "type":
-                      return <Td key={column} className="whitespace-nowrap text-[13px] text-soft-ink">{labels.employmentType(job.employmentType)}</Td>;
+                      return <Td key={column} style={columnStyle(column)} className="whitespace-nowrap text-[13px] text-soft-ink">{labels.employmentType(job.employmentType)}</Td>;
                     case "recruiters":
                       return <Td key={column} className="text-[13px] text-soft-ink">{job.recruiterNames.length ? job.recruiterNames.join(", ") : t("unassigned")}</Td>;
                     case "pendingCandidates":
-                      return <Td key={column} className="whitespace-nowrap">
+                      return <Td key={column} style={columnStyle(column)} className="whitespace-nowrap">
                         {job.activeApplicants > 0 ? (
                           <Link href={`/dashboard/pipeline?jobId=${job.id}` as Route} className="text-[13.5px] font-medium text-near-ink underline decoration-hairline decoration-2 underline-offset-4 hover:decoration-near-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-near-ink">
                             {t("active", { count: job.activeApplicants })}
@@ -319,7 +381,7 @@ export function JobsTable({
                         {job.newApplicants > 0 ? <span className="ml-2 text-[11.5px] font-medium text-success-olive">{t("newCandidates", { count: job.newApplicants })}</span> : null}
                       </Td>;
                     case "candidates":
-                      return <Td key={column}>
+                      return <Td key={column} style={columnStyle(column)}>
                         <span className="inline-flex items-center rounded-full bg-card-inset px-2.5 py-1 text-[12px] font-medium tabular-nums text-near-ink" title={t("candidateCounts", { total: job.applicants, active: job.activeApplicants })}>
                           {job.activeApplicants}/{job.applicants}<span className="sr-only">{t("candidatesActive")}</span>
                         </span>
