@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback, useRef } from "react";
 import { useTranslations } from "next-intl";
 import { Loader2 } from "lucide-react";
 import DOMPurify from "dompurify";
@@ -24,6 +24,7 @@ type DocxState =
 export function DocxViewer({ fileUrl, className }: DocxViewerProps) {
   const t = useTranslations("features.candidates.DocxViewer");
   const [state, setState] = useState<DocxState>({ status: "idle" });
+  const contentRef = useRef<HTMLDivElement>(null);
 
   const convert = useCallback(async () => {
     setState({ status: "loading" });
@@ -66,7 +67,28 @@ export function DocxViewer({ fileUrl, className }: DocxViewerProps) {
 
   return (
     <div
-      className={`prose prose-sm dark:prose-invert max-w-none overflow-auto rounded-lg border bg-background p-6 ${className ?? ""}`}
+      ref={contentRef}
+      tabIndex={0}
+      className={`prose prose-sm dark:prose-invert max-w-none overflow-auto rounded-lg border bg-background p-6 focus:outline-none ${className ?? ""}`}
+      onPointerDown={() => contentRef.current?.focus({ preventScroll: true })}
+      onKeyDown={(event) => {
+        if (
+          event.key.toLowerCase() === "a" &&
+          (event.ctrlKey || event.metaKey) &&
+          !event.altKey &&
+          !event.shiftKey
+        ) {
+          const content = contentRef.current;
+          if (!content) return;
+          event.preventDefault();
+          const selection = window.getSelection();
+          if (!selection) return;
+          const range = document.createRange();
+          range.selectNodeContents(content);
+          selection.removeAllRanges();
+          selection.addRange(range);
+        }
+      }}
       dangerouslySetInnerHTML={{ __html: state.html }}
     />
   );

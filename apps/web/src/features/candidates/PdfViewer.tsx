@@ -366,7 +366,30 @@ export function PdfViewer({
       {/* Page canvases */}
       <div
         ref={scrollRef}
-        className="relative flex-1 overflow-auto bg-muted/35 p-4 [scrollbar-gutter:stable] md:p-5"
+        tabIndex={0}
+        className="relative flex-1 overflow-auto bg-muted/35 p-4 [scrollbar-gutter:stable] focus:outline-none md:p-5"
+        onPointerDown={(event) => {
+          if ((event.target as HTMLElement).closest(".resume-pdf-text-layer")) {
+            scrollRef.current?.focus({ preventScroll: true });
+          }
+        }}
+        onKeyDown={(event) => {
+          if (
+            (event.key.toLowerCase() === "a" && (event.ctrlKey || event.metaKey)) &&
+            !event.altKey &&
+            !event.shiftKey
+          ) {
+            const text = pagesRef.current;
+            if (!text) return;
+            event.preventDefault();
+            const selection = window.getSelection();
+            if (!selection) return;
+            const range = document.createRange();
+            range.selectNodeContents(text);
+            selection.removeAllRanges();
+            selection.addRange(range);
+          }
+        }}
         onScroll={updateCurrentPage}
       >
         {state.status === "loading" ? (

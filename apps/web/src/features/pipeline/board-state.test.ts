@@ -97,6 +97,7 @@ function application(
     aiUsedResume: null,
     isFeaturedReferral: false,
     hasAcceptedOffer: false,
+    resume: null,
     ...overrides,
   };
 }
