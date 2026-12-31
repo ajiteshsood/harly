@@ -236,7 +236,7 @@ export function JobsTable({
             <DropdownMenuSeparator />
             {(["created", "updated", "client", "department", "location", "workplace", "type", "recruiters", "pendingCandidates", "candidates", "hires", "status"] as const).map((column) => (
               <DropdownMenuCheckboxItem key={column} checked={isColumnVisible(column)} disabled={savingColumns} onCheckedChange={(checked) => void toggleColumn(column, checked)}>
-                {t(column)}
+                {t(column === "client" ? "clientColumn" : column)}
               </DropdownMenuCheckboxItem>
             ))}
           </DropdownMenuContent>
