@@ -5428,6 +5428,12 @@
         "copied": "{label} kopiert",
         "copyFailed": "Konnte nicht in die Zwischenablage kopieren."
       },
+      "resumePreview": {
+        "title": "Lebenslaufvorschau",
+        "description": "Vorschau des hochgeladenen Lebenslaufs.",
+        "unsupported": "Dieser Dateityp kann hier nicht angezeigt werden.",
+        "download": "Lebenslauf herunterladen"
+      },
       "decisions": {
         "noApplication": "Dieser Kandidat hat keine Bewerbung, die aktualisiert werden könnte.",
         "stageUpdated": "Phase aktualisiert. {warning}",
