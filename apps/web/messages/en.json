@@ -1491,6 +1491,9 @@
       "backToJob": "Job"
     },
     "table": {
+      "columns": "Columns",
+      "chooseColumns": "Choose columns to display",
+      "saveColumnsError": "Could not save column preferences.",
       "allClients": "All clients",
       "searchClients": "Search clients…",
       "noClientsFound": "No clients found.",
