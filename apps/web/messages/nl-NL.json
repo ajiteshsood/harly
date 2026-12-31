@@ -878,7 +878,7 @@
     "minLength": "Het wachtwoord moet uit minimaal 8 tekens bestaan.",
     "mismatch": "De wachtwoorden komen niet overeen.",
     "invalidError": "Deze link is ongeldig of verlopen. Vraag een nieuwe aan.",
-    "updated": "Wachtwoord bijgewerkt. Log in met je nieuwe wachtwoord.",
+    "updated": "Bijgewerkt",
     "invalid": "Deze link om je wachtwoord opnieuw in te stellen is ongeldig of verlopen.",
     "requestNew": "Nieuwe link aanvragen",
     "newPassword": "Nieuw wachtwoord",
@@ -1538,7 +1538,7 @@
       "hires": "{hired} van {openings}",
       "hired": "{hired}/{openings} aangenomen",
       "updated": "Updated",
-      "clientColumn": "Client",
+      "clientColumn": "Klant",
       "location": "Location",
       "recruiters": "Recruiters"
     },
