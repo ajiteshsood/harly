@@ -19,6 +19,7 @@ import {
   applications,
   applicationStageHistory,
   applicationStatusForStage,
+  candidateFiles,
   candidateReferrals,
   candidates,
   effectiveStageKind,
@@ -72,6 +73,7 @@ export type PipelineApplication = {
   candidateHeadline: string | null;
   candidateAvatarUrl: string | null;
   candidateAvatarFallbackSrcs: string[];
+  resume: { fileId: string; fileName: string; fileType: string | null } | null;
   source: string | null;
   status: "active" | "hired" | "rejected" | "withdrawn";
   appliedAt: string;
@@ -456,8 +458,9 @@ export async function getPipelineData(
   ]);
 
   const candidateIds = Array.from(new Set(jobApplications.map((a) => a.candidateId)));
-  const featuredReferralRows = candidateIds.length
-    ? await db
+  const [featuredReferralRows, resumeRows] = candidateIds.length
+    ? await Promise.all([
+        db
         .select({ candidateId: candidateReferrals.candidateId })
         .from(candidateReferrals)
         .where(
@@ -467,11 +470,40 @@ export async function getPipelineData(
             inArray(candidateReferrals.candidateId, candidateIds),
           ),
         )
-        .groupBy(candidateReferrals.candidateId)
-    : [];
+        .groupBy(candidateReferrals.candidateId),
+        db
+          .select({
+            id: candidateFiles.id,
+            candidateId: candidateFiles.candidateId,
+            fileName: candidateFiles.fileName,
+            fileType: candidateFiles.fileType,
+          })
+          .from(candidateFiles)
+          .where(
+            and(
+              eq(candidateFiles.workspaceId, workspace.id),
+              inArray(candidateFiles.candidateId, candidateIds),
+            ),
+          )
+          .orderBy(desc(candidateFiles.createdAt), desc(candidateFiles.id)),
+      ])
+    : [[], []];
   const featuredReferralCandidateIds = new Set(
     featuredReferralRows.map((row) => row.candidateId),
   );
+  const resumeByCandidate = new Map<
+    string,
+    { fileId: string; fileName: string; fileType: string | null }
+  >();
+  for (const row of resumeRows) {
+    if (!resumeByCandidate.has(row.candidateId)) {
+      resumeByCandidate.set(row.candidateId, {
+        fileId: row.id,
+        fileName: row.fileName,
+        fileType: row.fileType,
+      });
+    }
+  }
   const gravatarEnabled = await getWorkspaceGravatarEnabled(workspace.id);
   const stageSla = new Map(stages.map((stage) => [stage.id, stage.slaDays]));
   const [teamRow] = await db
@@ -493,6 +525,7 @@ export async function getPipelineData(
     onHiringTeam: Boolean(teamRow),
     applications: jobApplications.map(({ candidateGithubUrl, ...application }) => ({
       ...application,
+      resume: resumeByCandidate.get(application.candidateId) ?? null,
       isFeaturedReferral: featuredReferralCandidateIds.has(application.candidateId),
       slaDays: effectiveSlaDays(stageSla.get(application.currentStageId)),
       evaluationSource:
