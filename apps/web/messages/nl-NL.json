@@ -2123,6 +2123,7 @@
       "title": "Goedkeuring"
     },
     "overview": {
+      "client": "Klant: {name}",
       "backToJobs": "Vacatures",
       "openPipeline": "Pijplijn openen",
       "edit": "Vacature bewerken",
