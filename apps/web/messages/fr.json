@@ -1536,7 +1536,11 @@
       "recruiter": "Recruteur",
       "unassigned": "Non assigné",
       "hires": "{hired} sur {openings}",
-      "hired": "{hired}/{openings} embauchés"
+      "hired": "{hired}/{openings} embauchés",
+      "updated": "Updated",
+      "clientColumn": "Client",
+      "location": "Location",
+      "recruiters": "Recruiters"
     },
     "list": {
       "title": "Emplois",
@@ -1640,9 +1644,6 @@
       "titleError": "Saisissez un intitulé d’au moins 3 caractères pour continuer.",
       "titlePlaceholder": "Ingénieur·e Full Stack senior",
       "department": "Service",
-      "clientName": "Nom du client",
-      "clientNameHint": "Client interne ou entreprise qui recrute. Non affiché sur l’offre publique.",
-      "clientNamePlaceholder": "Ex. : Acme Corporation",
       "clientName": "Nom du client",
       "clientNameHint": "Client interne ou entreprise qui recrute. Non affiché sur l’offre publique.",
       "clientNamePlaceholder": "Ex. : Acme Corporation",
@@ -2465,7 +2466,7 @@
       "delete": "Supprimer",
       "actionsFor": "Actions pour {name}",
       "viewProfile": "Voir le profil",
-        "viewResume": "Voir le CV",
+      "viewResume": "Voir le CV",
       "removeFromPool": "Retirer du vivier",
       "addToPool": "Ajouter au vivier",
       "fullName": "Nom complet",
