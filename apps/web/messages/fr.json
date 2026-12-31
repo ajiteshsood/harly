@@ -1491,6 +1491,7 @@
       "backToJob": "Poste"
     },
     "table": {
+      "client": "Client : {name}",
       "search": "Rechercher des emplois…",
       "status": "Statut",
       "department": "Service",
