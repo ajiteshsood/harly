@@ -145,6 +145,7 @@ export function draftToHtml(draft: {
 
 const CLEARABLE_KEYS = [
   "department",
+  "clientName",
   "sector",
   "location",
   "experienceLevel",
@@ -167,6 +168,7 @@ export function newJobBase(title: string): JobFormValues {
     title,
     slug: undefined,
     department: undefined,
+    clientName: undefined,
     sector: undefined,
     location: undefined,
     employmentType: "full_time",
