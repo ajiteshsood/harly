@@ -4899,6 +4899,9 @@
         "download": "Download",
         "fullscreen": "Fullscreen",
         "pages": "{count, plural, one {# page} other {# pages}}",
+        "pageOf": "Page {page} of {total}",
+        "previousPage": "Previous page",
+        "nextPage": "Next page",
         "downloadInstead": "Download the file instead",
         "previewUnavailable": "Resume preview unavailable.",
         "downloadFile": "Download file"
