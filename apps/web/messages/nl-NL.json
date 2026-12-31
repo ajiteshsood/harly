@@ -5425,6 +5425,12 @@
         "copied": "{label} gekopieerd",
         "copyFailed": "Kopiëren naar klembord is mislukt."
       },
+      "resumePreview": {
+        "title": "Cv-voorbeeld",
+        "description": "Voorbeeld van het geüploade cv van de kandidaat.",
+        "unsupported": "Dit bestandstype kan hier niet worden weergegeven.",
+        "download": "Cv downloaden"
+      },
       "decisions": {
         "noApplication": "Deze kandidaat heeft geen sollicitatie om bij te werken.",
         "stageUpdated": "Fase bijgewerkt. {warning}",
