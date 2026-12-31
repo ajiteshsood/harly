@@ -170,6 +170,7 @@ const initialImportSource: ImportSource | undefined =
       hasOpenPrivacyRequest: candidate.hasOpenPrivacyRequest,
       isReferred: candidate.isReferred,
       isFeaturedReferral: candidate.isFeaturedReferral,
+      resume: candidate.resume,
       location: candidate.location,
       role: candidate.latestApplication?.jobTitle ?? null,
       department: candidate.latestApplication?.department ?? null,
