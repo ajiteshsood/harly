@@ -1491,6 +1491,9 @@
       "backToJob": "Vaga"
     },
     "table": {
+      "columns": "Colunas",
+      "chooseColumns": "Escolha as colunas a exibir",
+      "saveColumnsError": "Não foi possível salvar as preferências de colunas.",
       "allClients": "Todos os clientes",
       "searchClients": "Buscar clientes…",
       "noClientsFound": "Nenhum cliente encontrado.",
