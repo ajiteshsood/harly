@@ -1491,6 +1491,7 @@
       "backToJob": "Vacature"
     },
     "table": {
+      "clientFilterLabel": "Klant",
       "columns": "Kolommen",
       "chooseColumns": "Kies welke kolommen worden weergegeven",
       "saveColumnsError": "Kolomvoorkeuren konden niet worden opgeslagen.",
