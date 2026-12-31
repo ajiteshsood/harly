@@ -52,14 +52,29 @@ export function Th({
   children,
   className,
   srOnly,
+  style,
+  draggable,
+  onDragStart,
+  onDragOver,
+  onDrop,
 }: {
   children: React.ReactNode;
   className?: string;
   srOnly?: boolean;
+  style?: React.CSSProperties;
+  draggable?: boolean;
+  onDragStart?: React.DragEventHandler<HTMLTableCellElement>;
+  onDragOver?: React.DragEventHandler<HTMLTableCellElement>;
+  onDrop?: React.DragEventHandler<HTMLTableCellElement>;
 }) {
   return (
     <th
       scope="col"
+      style={style}
+      draggable={draggable}
+      onDragStart={onDragStart}
+      onDragOver={onDragOver}
+      onDrop={onDrop}
       className={cn(
         "type-col-head px-4 pb-2 font-normal uppercase",
         srOnly && "sr-only",
