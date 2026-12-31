@@ -60,6 +60,8 @@ export type JobRow = {
   newApplicants: number;
   openings: number;
   createdAt: Date;
+  updatedAt: Date;
+  recruiterNames: string[];
 };
 
 type SortKey = "recent" | "oldest" | "applicants" | "title";
@@ -232,11 +234,11 @@ export function JobsTable({
           <DropdownMenuContent align="end" className="min-w-52">
             <DropdownMenuLabel>{t("chooseColumns")}</DropdownMenuLabel>
             <DropdownMenuSeparator />
-            <DropdownMenuCheckboxItem checked={isColumnVisible("created")} disabled={savingColumns} onCheckedChange={(checked) => void toggleColumn("created", checked)}>{t("created")}</DropdownMenuCheckboxItem>
-            <DropdownMenuCheckboxItem checked={isColumnVisible("type")} disabled={savingColumns} onCheckedChange={(checked) => void toggleColumn("type", checked)}>{t("type")}</DropdownMenuCheckboxItem>
-            <DropdownMenuCheckboxItem checked={isColumnVisible("pendingCandidates")} disabled={savingColumns} onCheckedChange={(checked) => void toggleColumn("pendingCandidates", checked)}>{t("pendingCandidates")}</DropdownMenuCheckboxItem>
-            <DropdownMenuCheckboxItem checked={isColumnVisible("candidates")} disabled={savingColumns} onCheckedChange={(checked) => void toggleColumn("candidates", checked)}>{t("candidates")}</DropdownMenuCheckboxItem>
-            <DropdownMenuCheckboxItem checked={isColumnVisible("status")} disabled={savingColumns} onCheckedChange={(checked) => void toggleColumn("status", checked)}>{t("status")}</DropdownMenuCheckboxItem>
+            {(["created", "updated", "client", "department", "location", "workplace", "type", "recruiters", "pendingCandidates", "candidates", "hires", "status"] as const).map((column) => (
+              <DropdownMenuCheckboxItem key={column} checked={isColumnVisible(column)} disabled={savingColumns} onCheckedChange={(checked) => void toggleColumn(column, checked)}>
+                {t(column)}
+              </DropdownMenuCheckboxItem>
+            ))}
           </DropdownMenuContent>
         </DropdownMenu>
         <FilterPill
@@ -268,11 +270,7 @@ export function JobsTable({
         <HumanTable className="px-2 pb-3">
           <HumanTableHead>
             <Th>{t("jobTitle")}</Th>
-            {isColumnVisible("created") ? <Th className="hidden md:table-cell">{t("created")}</Th> : null}
-            {isColumnVisible("type") ? <Th className="hidden sm:table-cell">{t("type")}</Th> : null}
-            {isColumnVisible("pendingCandidates") ? <Th>{t("pendingCandidates")}</Th> : null}
-            {isColumnVisible("candidates") ? <Th className="hidden lg:table-cell">{t("candidates")}</Th> : null}
-            {isColumnVisible("status") ? <Th>{t("status")}</Th> : null}
+            {visibleColumnKeys.map((column) => <Th key={column}>{t(column)}</Th>)}
             <Th srOnly>{t("actions")}</Th>
           </HumanTableHead>
           <tbody>
@@ -293,46 +291,47 @@ export function JobsTable({
                     ) : null}
                   </Link>
                 </Td>
-                {isColumnVisible("created") ? <Td className="hidden whitespace-nowrap text-[13.5px] text-near-ink md:table-cell">
-                  <ShortDate value={job.createdAt} />
-                </Td> : null}
-                {isColumnVisible("type") ? <Td className="hidden whitespace-nowrap text-[13px] text-soft-ink sm:table-cell">
-                  {[labels.employmentType(job.employmentType), labels.distinctWorkplace(job)]
-                    .filter(Boolean)
-                    .join(" · ")}
-                </Td> : null}
-                {isColumnVisible("pendingCandidates") ? <Td className="whitespace-nowrap">
-                  {job.activeApplicants > 0 ? (
-                    <Link
-                      href={`/dashboard/pipeline?jobId=${job.id}` as Route}
-                      className="text-[13.5px] font-medium text-near-ink underline decoration-hairline decoration-2 underline-offset-4 hover:decoration-near-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-near-ink"
-                    >
-                      {t("active", { count: job.activeApplicants })}
-                    </Link>
-                  ) : (
-                    <span className="text-[13.5px] text-quiet-mist">{t("nonePending")}</span>
-                  )}
-                  {job.newApplicants > 0 ? (
-                    <span className="ml-2 text-[11.5px] font-medium text-success-olive">
-                      {t("newCandidates", { count: job.newApplicants })}
-                    </span>
-                  ) : null}
-                </Td> : null}
-                {isColumnVisible("candidates") ? <Td className="hidden lg:table-cell">
-                  <span
-                    className="inline-flex items-center rounded-full bg-card-inset px-2.5 py-1 text-[12px] font-medium tabular-nums text-near-ink"
-                    title={t("candidateCounts", { total: job.applicants, active: job.activeApplicants })}
-                  >
-                    {job.activeApplicants}/{job.applicants}
-                    <span className="sr-only">{t("candidatesActive")}</span>
-                  </span>
-                  <span className="ml-2 text-[12px] tabular-nums text-soft-ink">
-                    {t("hired", { hired: job.hiredApplicants, openings: job.openings })}
-                  </span>
-                </Td> : null}
-                {isColumnVisible("status") ? <Td>
-                  <JobStatusBadge status={job.status} />
-                </Td> : null}
+                {visibleColumnKeys.map((column) => {
+                  switch (column) {
+                    case "created":
+                      return <Td key={column} className="whitespace-nowrap text-[13.5px] text-near-ink"><ShortDate value={job.createdAt} /></Td>;
+                    case "updated":
+                      return <Td key={column} className="whitespace-nowrap text-[13.5px] text-near-ink"><ShortDate value={job.updatedAt} /></Td>;
+                    case "client":
+                      return <Td key={column} className="text-[13px] text-soft-ink">{job.clientName ?? "—"}</Td>;
+                    case "department":
+                      return <Td key={column} className="text-[13px] text-soft-ink">{job.department ?? "—"}</Td>;
+                    case "location":
+                      return <Td key={column} className="text-[13px] text-soft-ink">{job.location ?? "—"}</Td>;
+                    case "workplace":
+                      return <Td key={column} className="text-[13px] text-soft-ink">{labels.workplaceType(job.workplaceType)}</Td>;
+                    case "type":
+                      return <Td key={column} className="whitespace-nowrap text-[13px] text-soft-ink">{labels.employmentType(job.employmentType)}</Td>;
+                    case "recruiters":
+                      return <Td key={column} className="text-[13px] text-soft-ink">{job.recruiterNames.length ? job.recruiterNames.join(", ") : t("unassigned")}</Td>;
+                    case "pendingCandidates":
+                      return <Td key={column} className="whitespace-nowrap">
+                        {job.activeApplicants > 0 ? (
+                          <Link href={`/dashboard/pipeline?jobId=${job.id}` as Route} className="text-[13.5px] font-medium text-near-ink underline decoration-hairline decoration-2 underline-offset-4 hover:decoration-near-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-near-ink">
+                            {t("active", { count: job.activeApplicants })}
+                          </Link>
+                        ) : <span className="text-[13.5px] text-quiet-mist">{t("nonePending")}</span>}
+                        {job.newApplicants > 0 ? <span className="ml-2 text-[11.5px] font-medium text-success-olive">{t("newCandidates", { count: job.newApplicants })}</span> : null}
+                      </Td>;
+                    case "candidates":
+                      return <Td key={column}>
+                        <span className="inline-flex items-center rounded-full bg-card-inset px-2.5 py-1 text-[12px] font-medium tabular-nums text-near-ink" title={t("candidateCounts", { total: job.applicants, active: job.activeApplicants })}>
+                          {job.activeApplicants}/{job.applicants}<span className="sr-only">{t("candidatesActive")}</span>
+                        </span>
+                      </Td>;
+                    case "hires":
+                      return <Td key={column} className="whitespace-nowrap text-[13px] tabular-nums text-soft-ink">{t("hires", { hired: job.hiredApplicants, openings: job.openings })}</Td>;
+                    case "status":
+                      return <Td key={column}><JobStatusBadge status={job.status} /></Td>;
+                    default:
+                      return null;
+                  }
+                })}
                 <Td className="w-12 text-right">
                   <JobActionsMenu
                     jobId={job.id}
