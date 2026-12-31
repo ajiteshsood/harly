@@ -1491,6 +1491,7 @@
       "backToJob": "Stelle"
     },
     "table": {
+      "clientFilterLabel": "Kunde",
       "columns": "Spalten",
       "chooseColumns": "Anzuzeigende Spalten auswählen",
       "saveColumnsError": "Spalteneinstellungen konnten nicht gespeichert werden.",
