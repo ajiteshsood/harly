@@ -878,7 +878,7 @@
     "minLength": "La contraseña debe tener al menos 8 caracteres.",
     "mismatch": "Las contraseñas no coinciden.",
     "invalidError": "Este enlace no es válido o ha caducado. Solicita uno nuevo.",
-    "updated": "Contraseña actualizada. Inicia sesión con tu nueva contraseña.",
+    "updated": "Actualizado",
     "invalid": "Este enlace para restablecer la contraseña no es válido o ha caducado.",
     "requestNew": "Solicitar un enlace nuevo",
     "newPassword": "Nueva contraseña",
@@ -1538,9 +1538,9 @@
       "hires": "{hired} de {openings}",
       "hired": "{hired}/{openings} contratados",
       "updated": "Updated",
-      "clientColumn": "Client",
+      "clientColumn": "Cliente",
       "location": "Location",
-      "recruiters": "Recruiters"
+      "recruiters": "Reclutadores"
     },
     "list": {
       "title": "Puestos",
