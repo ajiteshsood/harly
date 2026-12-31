@@ -1491,6 +1491,9 @@
       "backToJob": "Vacature"
     },
     "table": {
+      "allClients": "Alle klanten",
+      "searchClients": "Klanten zoeken…",
+      "noClientsFound": "Geen klanten gevonden.",
       "client": "Klant: {name}",
       "search": "Vacatures zoeken…",
       "status": "Status:",
