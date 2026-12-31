@@ -73,6 +73,16 @@ export function EssentialsSection({
           />
         </FieldBox>
 
+        <FieldBox label={t("clientName")} htmlFor="clientName" hint={t("clientNameHint")}>
+          <Input
+            id="clientName"
+            name="clientName"
+            defaultValue={job?.clientName ?? ""}
+            placeholder={t("clientNamePlaceholder")}
+            className={fieldBoxControlClassName}
+          />
+        </FieldBox>
+
         <FieldBox label={t("countryCode")} htmlFor="jobLocationCountry">
           <Input
             id="jobLocationCountry"
