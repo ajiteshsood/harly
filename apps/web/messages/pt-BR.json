@@ -4899,6 +4899,9 @@
         "download": "Baixar",
         "fullscreen": "Tela cheia",
         "pages": "{count, plural, one {# página} other {# páginas}}",
+        "pageOf": "Página {page} de {total}",
+        "previousPage": "Página anterior",
+        "nextPage": "Próxima página",
         "downloadInstead": "Baixe o arquivo",
         "previewUnavailable": "Prévia do currículo indisponível.",
         "downloadFile": "Baixar arquivo"
