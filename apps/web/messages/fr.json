@@ -5419,6 +5419,14 @@
         "phone": "Téléphone",
         "website": "Site web"
       },
+      "copyValue": {
+        "name": "Nom",
+        "email": "E-mail",
+        "phone": "Téléphone",
+        "copy": "Copier {label}",
+        "copied": "{label} copié",
+        "copyFailed": "Impossible de copier dans le presse-papiers."
+      },
       "decisions": {
         "noApplication": "Ce candidat n’a aucune candidature à mettre à jour.",
         "stageUpdated": "Étape mise à jour. {warning}",
