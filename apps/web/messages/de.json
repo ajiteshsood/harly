@@ -4899,6 +4899,9 @@
         "download": "Herunterladen",
         "fullscreen": "Vollbild",
         "pages": "{count, plural, one {# Seite} other {# Seiten}}",
+        "pageOf": "Seite {page} von {total}",
+        "previousPage": "Vorherige Seite",
+        "nextPage": "Nächste Seite",
         "downloadInstead": "Stattdessen die Datei herunterladen",
         "previewUnavailable": "Vorschau des Lebenslaufs nicht verfügbar.",
         "downloadFile": "Datei herunterladen"
