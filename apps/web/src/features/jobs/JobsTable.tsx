@@ -25,6 +25,7 @@ import {
 } from "@/components/ui/human-table";
 import { ShortDate } from "@/lib/date-hydration";
 import { JobIdentity } from "@/features/jobs/JobIdentity";
+import { ClientFilterCombobox } from "@/features/jobs/ClientFilterCombobox";
 import { canonicalDepartments, departmentKey } from "@/features/jobs/department";
 import {
   EMPLOYMENT_TYPES,
@@ -76,6 +77,7 @@ export function JobsTable({
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState(FILTER_ALL);
   const [dept, setDept] = useState(FILTER_ALL);
+  const [client, setClient] = useState(FILTER_ALL);
   const [employment, setEmployment] = useState(FILTER_ALL);
   const [workplace, setWorkplace] = useState(FILTER_ALL);
   const [sortKey, setSortKey] = useState<SortKey>("recent");
@@ -83,6 +85,10 @@ export function JobsTable({
   // "Engineering" and "engineering" are one department.
   const departments = useMemo(
     () => canonicalDepartments(jobs.map((j) => j.department)),
+    [jobs],
+  );
+  const clients = useMemo(
+    () => [...new Set(jobs.map((j) => j.clientName?.trim()).filter((value): value is string => Boolean(value)))].sort((a, b) => a.localeCompare(b)),
     [jobs],
   );
 
@@ -98,6 +104,7 @@ export function JobsTable({
       }
       if (status !== FILTER_ALL && j.status !== status) return false;
       if (dept !== FILTER_ALL && departmentKey(j.department) !== departmentKey(dept)) return false;
+      if (client !== FILTER_ALL && j.clientName !== client) return false;
       if (employment !== FILTER_ALL && j.employmentType !== employment)
         return false;
       if (workplace !== FILTER_ALL && j.workplaceType !== workplace) return false;
@@ -111,11 +118,12 @@ export function JobsTable({
         return a.createdAt.getTime() - b.createdAt.getTime();
       return b.createdAt.getTime() - a.createdAt.getTime();
     });
-  }, [jobs, query, status, dept, employment, workplace, sortKey]);
+  }, [jobs, query, status, dept, client, employment, workplace, sortKey]);
 
   const filtersActive =
     status !== FILTER_ALL ||
     dept !== FILTER_ALL ||
+    client !== FILTER_ALL ||
     employment !== FILTER_ALL ||
     workplace !== FILTER_ALL ||
     query.trim() !== "";
@@ -124,6 +132,7 @@ export function JobsTable({
     setQuery("");
     setStatus(FILTER_ALL);
     setDept(FILTER_ALL);
+    setClient(FILTER_ALL);
     setEmployment(FILTER_ALL);
     setWorkplace(FILTER_ALL);
   }
@@ -155,6 +164,7 @@ export function JobsTable({
           onChange={setDept}
           options={departments}
         />
+        <ClientFilterCombobox clients={clients} value={client} onChange={setClient} />
         <FilterPill
           label={t("type")}
           value={employment}
