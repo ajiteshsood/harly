@@ -2464,6 +2464,7 @@
       "delete": "Supprimer",
       "actionsFor": "Actions pour {name}",
       "viewProfile": "Voir le profil",
+        "viewResume": "Voir le CV",
       "removeFromPool": "Retirer du vivier",
       "addToPool": "Ajouter au vivier",
       "fullName": "Nom complet",
