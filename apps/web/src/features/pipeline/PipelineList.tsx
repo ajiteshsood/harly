@@ -555,7 +555,11 @@ export function PipelineList({
                   onClick={(e) => e.stopPropagation()}
                   onKeyDown={(e) => e.stopPropagation()}
                 >
-                  {a.resume ? (
+                  {a.resume &&
+                  ((a.resume.fileType ?? "").toLowerCase().includes("pdf") ||
+                    a.resume.fileName.toLowerCase().endsWith(".pdf") ||
+                    (a.resume.fileType ?? "").toLowerCase().includes("wordprocessingml") ||
+                    a.resume.fileName.toLowerCase().endsWith(".docx")) ? (
                     <Button
                       type="button"
                       size="sm"
