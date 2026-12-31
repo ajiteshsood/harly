@@ -1491,6 +1491,9 @@
       "backToJob": "Stelle"
     },
     "table": {
+      "columns": "Spalten",
+      "chooseColumns": "Anzuzeigende Spalten auswählen",
+      "saveColumnsError": "Spalteneinstellungen konnten nicht gespeichert werden.",
       "allClients": "Alle Kunden",
       "searchClients": "Kunden suchen…",
       "noClientsFound": "Keine Kunden gefunden.",
