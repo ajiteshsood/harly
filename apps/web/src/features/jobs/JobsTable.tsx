@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { SlidersHorizontal } from "lucide-react";
 import { toast } from "@/lib/notification-island/toast";
 import { saveTablePreferenceAction, saveTableColumnWidthsAction } from "@/features/table-preferences/actions";
@@ -100,6 +100,7 @@ export function JobsTable({
   const [sortKey, setSortKey] = useState<SortKey>("recent");
   const [visibleColumnKeys, setVisibleColumnKeys] = useState(visibleColumns);
   const [widths, setWidths] = useState(columnWidths);
+  const widthsRef = useRef(columnWidths);
   const [savingColumns, setSavingColumns] = useState(false);
   const [draggedColumn, setDraggedColumn] = useState<string | null>(null);
   const [resizing, setResizing] = useState<{ key: string; startX: number; startWidth: number } | null>(null);
@@ -140,6 +141,7 @@ export function JobsTable({
   async function persistWidths(next: Record<string, number>) {
     const result = await saveTableColumnWidthsAction({ tableKey: "jobs", columnWidths: next });
     if (!result.success) {
+      widthsRef.current = columnWidths;
       setWidths(columnWidths);
       toast.error(t("saveColumnsError"));
     }
@@ -156,12 +158,17 @@ export function JobsTable({
   function moveResize(event: React.PointerEvent<HTMLSpanElement>) {
     if (!resizing) return;
     const width = Math.min(520, Math.max(90, resizing.startWidth + event.clientX - resizing.startX));
-    setWidths((current) => ({ ...current, [resizing.key]: width }));
+    const next = { ...widthsRef.current, [resizing.key]: width };
+    widthsRef.current = next;
+    setWidths(next);
   }
 
-  async function finishResize() {
+  async function finishResize(event: React.PointerEvent<HTMLSpanElement>) {
     if (!resizing) return;
-    const finalWidths = widths;
+    const finalWidth = Math.min(520, Math.max(90, resizing.startWidth + event.clientX - resizing.startX));
+    const finalWidths = { ...widthsRef.current, [resizing.key]: finalWidth };
+    widthsRef.current = finalWidths;
+    setWidths(finalWidths);
     setResizing(null);
     await persistWidths(finalWidths);
   }
@@ -343,8 +350,8 @@ export function JobsTable({
                   className="absolute right-0 top-0 h-full w-2 cursor-col-resize touch-none"
                   onPointerDown={(event) => startResize(event, column)}
                   onPointerMove={moveResize}
-                  onPointerUp={() => void finishResize()}
-                  onPointerCancel={() => void finishResize()} />
+                  onPointerUp={(event) => void finishResize(event)}
+                  onPointerCancel={(event) => void finishResize(event)} />
               </Th>
             ))}
             <Th srOnly>{t("actions")}</Th>
