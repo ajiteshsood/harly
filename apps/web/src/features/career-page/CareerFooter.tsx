@@ -11,6 +11,7 @@ export function CareerFooter({
   maxWidth = "max-w-5xl",
   iconRounded = "rounded-full",
   portalEnabled = false,
+  hideHarlyBranding = false,
   legalBasePath = "/legal",
 }: {
   config: CareerPageConfig;
@@ -18,6 +19,7 @@ export function CareerFooter({
   maxWidth?: string;
   iconRounded?: string;
   portalEnabled?: boolean;
+  hideHarlyBranding?: boolean;
   legalBasePath?: string;
 }) {
   const t = useTranslations("features.careerPage.careerFooter");
@@ -37,7 +39,7 @@ export function CareerFooter({
     <div className={`mx-auto ${maxWidth} px-6`}>
       {/* Top tier: brand + socials */}
       <div className="flex flex-col items-center justify-between gap-6 sm:flex-row">
-        {/* Powered by Harly */}
+        {!hideHarlyBranding ? (
         <a
           href="https://github.com/Vytral/harly"
           target="_blank"
@@ -60,6 +62,7 @@ export function CareerFooter({
           />
           {/* eslint-enable @next/next/no-img-element */}
         </a>
+        ) : null}
 
         {/* Social icons */}
         {socials.length > 0 && (
