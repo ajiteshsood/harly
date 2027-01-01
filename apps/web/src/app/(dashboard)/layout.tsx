@@ -42,6 +42,7 @@ function runningVersion(): string | null {
 export async function generateMetadata(): Promise<Metadata> {
   const { organization } = await getWorkspaceContext();
   return {
+    title: organization.name,
     icons: {
       icon: organization.logo ?? "/favicon.svg",
     },
