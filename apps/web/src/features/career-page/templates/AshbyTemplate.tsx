@@ -347,6 +347,7 @@ export function AshbyTemplate({
             maxWidth="max-w-6xl"
             iconRounded={theme.sharp ? "rounded-none" : "rounded-md"}
             portalEnabled={portalEnabled}
+            hideHarlyBranding={workspace.hideHarlyBranding}
             legalBasePath={`${base}/legal`}
           />
         </div>
