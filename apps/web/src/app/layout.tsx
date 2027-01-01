@@ -44,7 +44,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("pages.root.layout");
   return {
     metadataBase: new URL(getHarlyPublicOrigin()),
-    title: "Harly",
+    title: "TalentRise International",
     description: t("metaDescription"),
     icons: {
       icon: "/favicon.svg",
