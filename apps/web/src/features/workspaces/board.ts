@@ -26,6 +26,7 @@ export type WorkspaceBoardBranding = {
   legalConfigured: boolean;
   consentCheckboxText: string | null;
   legalPages: Record<string, string> | null;
+  hideHarlyBranding: boolean;
 };
 
 const hexColor = z

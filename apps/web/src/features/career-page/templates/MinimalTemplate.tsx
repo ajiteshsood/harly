@@ -325,6 +325,7 @@ export function MinimalTemplate({
             maxWidth="max-w-3xl"
             iconRounded={theme.sharp ? "rounded-none" : "rounded-md"}
             portalEnabled={portalEnabled}
+            hideHarlyBranding={workspace.hideHarlyBranding}
             legalBasePath={`${base}/legal`}
           />
         </div>

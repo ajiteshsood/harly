@@ -23,6 +23,7 @@ type PortalFooterProps = {
   orgFullLogoUrl: string | null;
   orgFullLogoDarkUrl: string | null;
   orgColor: string | null;
+  hideHarlyBranding: boolean;
   socials: CareerSocialLink[];
   legalLinks: string[];
   year: number;
@@ -34,6 +35,7 @@ export function PortalFooter({
   orgFullLogoUrl,
   orgFullLogoDarkUrl,
   orgColor,
+  hideHarlyBranding,
   socials,
   legalLinks,
   year,
@@ -121,7 +123,7 @@ export function PortalFooter({
             <CookiePreferencesButton className="hover:text-foreground" />
           </div>
 
-          {/* Powered by Harly */}
+          {!hideHarlyBranding ? (
           <a
             href="https://github.com/Vytral/harly"
             target="_blank"
@@ -131,6 +133,7 @@ export function PortalFooter({
             <span className="font-medium">{t("poweredBy")}</span>
             <span className="font-display font-semibold text-foreground">Harly</span>
           </a>
+          ) : null}
         </div>
       </div>
     </footer>

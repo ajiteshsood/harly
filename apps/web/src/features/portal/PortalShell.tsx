@@ -12,6 +12,7 @@ type PortalShellClientProps = {
   orgFullLogoUrl: string | null;
   orgFullLogoDarkUrl: string | null;
   orgColor: string | null;
+  hideHarlyBranding: boolean;
   candidateName: string;
   candidateInitials: string;
   candidateAvatarUrl: string | null;
@@ -29,6 +30,7 @@ export function PortalShellClient({
   orgFullLogoUrl,
   orgFullLogoDarkUrl,
   orgColor,
+  hideHarlyBranding,
   candidateName,
   candidateInitials,
   candidateAvatarUrl,
@@ -61,6 +63,7 @@ export function PortalShellClient({
         orgFullLogoUrl={orgFullLogoUrl}
         orgFullLogoDarkUrl={orgFullLogoDarkUrl}
         orgColor={orgColor}
+        hideHarlyBranding={hideHarlyBranding}
         socials={socials}
         legalLinks={legalLinks}
         year={year}

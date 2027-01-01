@@ -66,6 +66,7 @@ const workspaceBrandingSelect = {
     string,
     string
   > | null>`(${workspaceSettings.legalPages}::jsonb)`,
+  hideHarlyBranding: workspaceSettings.hideHarlyBranding,
 } as const;
 
 type WorkspaceBrandingRow = {
@@ -84,6 +85,7 @@ type WorkspaceBrandingRow = {
   legalConfigured: boolean | null;
   consentCheckboxText: string | null;
   legalPages: Record<string, string> | null;
+  hideHarlyBranding: boolean | null;
 };
 
 export function toBoardBranding(
@@ -105,6 +107,7 @@ export function toBoardBranding(
     legalConfigured: row.legalConfigured ?? false,
     consentCheckboxText: row.consentCheckboxText ?? null,
     legalPages: row.legalPages ?? null,
+    hideHarlyBranding: row.hideHarlyBranding ?? false,
   };
 }
 
