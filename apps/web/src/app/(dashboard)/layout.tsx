@@ -44,6 +44,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const { organization } = await getWorkspaceContext();
   return {
     ...NOINDEX_METADATA,
+    title: organization.name,
     icons: {
       icon: organization.logo ?? "/favicon.svg",
     },

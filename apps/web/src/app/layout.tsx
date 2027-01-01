@@ -43,7 +43,7 @@ export const viewport: Viewport = {
 export async function generateMetadata(): Promise<Metadata> {
   return {
     metadataBase: new URL(getHarlyPublicOrigin()),
-    title: "Harly",
+    title: "TalentRise International",
     // No default description: one host serves the career site and the staff
     // app, so a product description here would become the search snippet of
     // any public page that does not set its own. Career pages describe the
