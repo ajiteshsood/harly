@@ -466,6 +466,7 @@ export type JobListRow = {
   title: string;
   slug: string;
   department: string | null;
+  clientName: string | null;
   location: string | null;
   employmentType: string;
   workplaceType: string;
@@ -510,6 +511,7 @@ export function serializeJobListRow(
     slug: row.slug,
     status: row.status,
     department: row.department,
+    clientName: row.clientName,
     location: row.location,
     employmentType: row.employmentType,
     workplaceType: row.workplaceType,
@@ -546,6 +548,7 @@ export function serializeJobDetail(
     slug: job.slug,
     status: job.status,
     department: job.department,
+    clientName: job.clientName,
     sector: job.sector,
     location: job.location,
     employmentType: job.employmentType,

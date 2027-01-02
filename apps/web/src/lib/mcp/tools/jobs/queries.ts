@@ -68,6 +68,7 @@ export async function listJobsPage(filters: JobListFilters): Promise<{ rows: Job
         title: jobs.title,
         slug: jobs.slug,
         department: jobs.department,
+        clientName: jobs.clientName,
         location: jobs.location,
         employmentType: jobs.employmentType,
         workplaceType: jobs.workplaceType,

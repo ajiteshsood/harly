@@ -64,6 +64,8 @@ import {
   mergeJobValues,
   newJobBase,
   publicJobLinks,
+  serializeJobDetail,
+  serializeJobListRow,
   textToHtml,
   validateJobValues,
 } from "./jobs/helpers";
@@ -119,7 +121,8 @@ describe("jobs tool registry", () => {
   it("validates inputs", () => {
     const by = Object.fromEntries(jobsTools.map((t) => [t.name, t]));
     expect(by.jobs_create.input.safeParse({ title: "ab" }).success).toBe(false);
-    expect(by.jobs_create.input.safeParse({ title: "Engineer", description: "x" }).success).toBe(true);
+    expect(by.jobs_create.input.safeParse({ title: "Engineer", description: "x", clientName: "Acme" }).success).toBe(true);
+    expect(by.jobs_update.input.safeParse({ jobId: "00000000-0000-4000-8000-000000000001", clientName: "Acme" }).success).toBe(true);
     expect(by.jobs_publish.input.safeParse({ jobId: "nope" }).success).toBe(false);
     expect(by.jobs_list.input.safeParse({ limit: 500 }).success).toBe(false);
     expect((by.jobs_list.input.parse({}) as { limit: number }).limit).toBe(25);
@@ -127,6 +130,71 @@ describe("jobs tool registry", () => {
 });
 
 describe("helpers", () => {
+  it("includes the client name in individual job responses", () => {
+    const job = {
+      id: "00000000-0000-4000-8000-000000000001",
+      title: "Engineer",
+      slug: "engineer",
+      status: "draft",
+      deletedAt: null,
+      publishedAt: null,
+      validThrough: null,
+      clientName: "Acme Ltd",
+      department: null,
+      sector: null,
+      location: null,
+      employmentType: "full_time",
+      workplaceType: "onsite",
+      experienceLevel: null,
+      education: null,
+      evaluationMode: "balanced",
+      keywords: [],
+      salaryMin: null,
+      salaryMax: null,
+      currency: null,
+      salaryPeriod: null,
+      officeAddress: null,
+      jobLocationCountry: null,
+      jobLocationRegion: null,
+      remoteEligibleCountries: [],
+      openings: 1,
+      closedAt: null,
+      closedReason: null,
+      createdAt: new Date("2027-01-01T00:00:00.000Z"),
+      updatedAt: new Date("2027-01-01T00:00:00.000Z"),
+      description: "A proper job description.",
+      contentSections: [],
+      requirements: null,
+      benefits: null,
+    } as Parameters<typeof serializeJobDetail>[0];
+
+    const result = serializeJobDetail(job, { origin: "https://ats.example.com", boardBase: "/board/talentrise" });
+    expect(result.clientName).toBe("Acme Ltd");
+  });
+
+  it("includes the client name in job list responses", () => {
+    const row = {
+      id: "00000000-0000-4000-8000-000000000001",
+      title: "Engineer",
+      slug: "engineer",
+      department: null,
+      clientName: "Acme Ltd",
+      location: null,
+      employmentType: "full_time",
+      workplaceType: "onsite",
+      status: "draft" as const,
+      publishedAt: null,
+      createdAt: new Date("2027-01-01T00:00:00.000Z"),
+      deletedAt: null,
+      applicants: 0,
+      activeApplicants: 0,
+      newApplicants: 0,
+      lastAppliedAt: null,
+    };
+    const result = serializeJobListRow(row, { origin: "https://ats.example.com", boardBase: "/board/talentrise" });
+    expect(result.clientName).toBe("Acme Ltd");
+  });
+
   it("converts plain text to escaped html and keeps html", () => {
     expect(textToHtml("a & b\n\nsecond")).toBe("<p>a &amp; b</p><p>second</p>");
     expect(textToHtml("<p>ok</p>")).toBe("<p>ok</p>");
