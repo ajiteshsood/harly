@@ -37,6 +37,7 @@ export type JobApiInput = {
   description: string;
   slug?: string;
   department?: string | null;
+  clientName?: string | null;
   location?: string | null;
   employmentType: Job["employmentType"];
   workplaceType: Job["workplaceType"];
@@ -152,6 +153,7 @@ export async function createJobForApi(input: {
         slug,
         description: values.description,
         department: values.department ?? null,
+        clientName: values.clientName ?? null,
         location: values.location ?? null,
         employmentType: values.employmentType,
         workplaceType: values.workplaceType,
@@ -247,6 +249,7 @@ export async function updateJobForApi(input: {
           title: fields.title ?? existing.title,
           description: nextDescription,
           department: fields.department === undefined ? existing.department : fields.department,
+          clientName: fields.clientName === undefined ? existing.clientName : fields.clientName,
           location: fields.location === undefined ? existing.location : fields.location,
           employmentType: fields.employmentType ?? existing.employmentType,
           workplaceType: fields.workplaceType ?? existing.workplaceType,
