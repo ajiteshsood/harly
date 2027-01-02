@@ -26,6 +26,7 @@ export function serializeJob(job: Job) {
     slug: job.slug,
     status: job.status,
     department: job.department,
+    clientName: job.clientName,
     location: job.location,
     employmentType: job.employmentType,
     workplaceType: job.workplaceType,
