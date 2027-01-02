@@ -115,6 +115,7 @@ describe("Jobs Domain Contract & Route Tests", () => {
         slug: "senior-developer",
         status: "open",
         department: "Engineering",
+        clientName: null,
         location: "Remote",
         employmentType: "full_time",
         workplaceType: "remote",
