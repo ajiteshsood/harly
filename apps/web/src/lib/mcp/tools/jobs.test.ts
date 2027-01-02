@@ -64,6 +64,7 @@ import {
   mergeJobValues,
   newJobBase,
   publicJobLinks,
+  serializeJobDetail,
   serializeJobListRow,
   textToHtml,
   validateJobValues,
@@ -129,6 +130,48 @@ describe("jobs tool registry", () => {
 });
 
 describe("helpers", () => {
+  it("includes the client name in individual job responses", () => {
+    const job = {
+      id: "00000000-0000-4000-8000-000000000001",
+      title: "Engineer",
+      slug: "engineer",
+      status: "draft",
+      deletedAt: null,
+      publishedAt: null,
+      validThrough: null,
+      clientName: "Acme Ltd",
+      department: null,
+      sector: null,
+      location: null,
+      employmentType: "full_time",
+      workplaceType: "onsite",
+      experienceLevel: null,
+      education: null,
+      evaluationMode: "balanced",
+      keywords: [],
+      salaryMin: null,
+      salaryMax: null,
+      currency: null,
+      salaryPeriod: null,
+      officeAddress: null,
+      jobLocationCountry: null,
+      jobLocationRegion: null,
+      remoteEligibleCountries: [],
+      openings: 1,
+      closedAt: null,
+      closedReason: null,
+      createdAt: new Date("2027-01-01T00:00:00.000Z"),
+      updatedAt: new Date("2027-01-01T00:00:00.000Z"),
+      description: "A proper job description.",
+      contentSections: [],
+      requirements: null,
+      benefits: null,
+    } as Parameters<typeof serializeJobDetail>[0];
+
+    const result = serializeJobDetail(job, { origin: "https://ats.example.com", boardBase: "/board/talentrise" });
+    expect(result.clientName).toBe("Acme Ltd");
+  });
+
   it("includes the client name in job list responses", () => {
     const row = {
       id: "00000000-0000-4000-8000-000000000001",
