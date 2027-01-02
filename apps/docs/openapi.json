@@ -95,6 +95,17 @@
                               "null"
                             ]
                           },
+                          "clientName": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "maxLength": 20000
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
                           "location": {
                             "type": [
                               "string",
@@ -456,6 +467,17 @@
                           "type": [
                             "string",
                             "null"
+                          ]
+                        },
+                        "clientName": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "maxLength": 20000
+                            },
+                            {
+                              "type": "null"
+                            }
                           ]
                         },
                         "location": {
@@ -865,6 +887,17 @@
                       }
                     ]
                   },
+                  "clientName": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 20000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
                   "location": {
                     "anyOf": [
                       {
@@ -1065,6 +1098,17 @@
                           "type": [
                             "string",
                             "null"
+                          ]
+                        },
+                        "clientName": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "maxLength": 20000
+                            },
+                            {
+                              "type": "null"
+                            }
                           ]
                         },
                         "location": {
@@ -1438,6 +1482,17 @@
                           "type": [
                             "string",
                             "null"
+                          ]
+                        },
+                        "clientName": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "maxLength": 20000
+                            },
+                            {
+                              "type": "null"
+                            }
                           ]
                         },
                         "location": {
@@ -1836,6 +1891,17 @@
                     "maxLength": 200
                   },
                   "department": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 20000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "clientName": {
                     "anyOf": [
                       {
                         "type": "string",
@@ -2292,6 +2358,17 @@
                             "null"
                           ]
                         },
+                        "clientName": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "maxLength": 20000
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
                         "location": {
                           "type": [
                             "string",
@@ -2665,6 +2742,17 @@
                           "type": [
                             "string",
                             "null"
+                          ]
+                        },
+                        "clientName": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "maxLength": 20000
+                            },
+                            {
+                              "type": "null"
+                            }
                           ]
                         },
                         "location": {
