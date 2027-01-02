@@ -30,6 +30,7 @@ vi.mock("@/features/jobs/service", () => ({
     slug: string;
     status: string;
     department?: string | null;
+    clientName?: string | null;
     location?: string | null;
     employmentType: string;
     workplaceType: string;
@@ -50,6 +51,7 @@ vi.mock("@/features/jobs/service", () => ({
     slug: job.slug,
     status: job.status,
     department: job.department ?? null,
+    clientName: job.clientName ?? null,
     location: job.location ?? null,
     employmentType: job.employmentType,
     workplaceType: job.workplaceType,
@@ -113,6 +115,7 @@ describe("Jobs Domain Contract & Route Tests", () => {
         slug: "senior-developer",
         status: "open",
         department: "Engineering",
+        clientName: null,
         location: "Remote",
         employmentType: "full_time",
         workplaceType: "remote",

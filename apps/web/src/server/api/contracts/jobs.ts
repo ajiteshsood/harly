@@ -18,6 +18,7 @@ const jobSchema = z.object({
   slug: z.string(),
   status: z.enum(["draft", "open", "closed"]),
   department: z.string().nullable(),
+  clientName: z.string().nullable(),
   location: z.string().nullable(),
   employmentType: z.string(),
   workplaceType: z.string(),

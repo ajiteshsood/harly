@@ -160,6 +160,7 @@ const jobFields = z.object({
   description: z.string().trim().max(50_000),
   slug: z.string().trim().max(200).optional(),
   department: nullableString,
+  clientName: nullableString,
   location: nullableString,
   employmentType,
   workplaceType,

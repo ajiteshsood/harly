@@ -95,6 +95,12 @@
                               "null"
                             ]
                           },
+                          "clientName": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
                           "location": {
                             "type": [
                               "string",
@@ -217,6 +223,7 @@
                           "slug",
                           "status",
                           "department",
+                          "clientName",
                           "location",
                           "employmentType",
                           "workplaceType",
@@ -458,6 +465,12 @@
                             "null"
                           ]
                         },
+                        "clientName": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
                         "location": {
                           "type": [
                             "string",
@@ -580,6 +593,7 @@
                         "slug",
                         "status",
                         "department",
+                        "clientName",
                         "location",
                         "employmentType",
                         "workplaceType",
@@ -865,6 +879,17 @@
                       }
                     ]
                   },
+                  "clientName": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 20000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
                   "location": {
                     "anyOf": [
                       {
@@ -1067,6 +1092,12 @@
                             "null"
                           ]
                         },
+                        "clientName": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
                         "location": {
                           "type": [
                             "string",
@@ -1189,6 +1220,7 @@
                         "slug",
                         "status",
                         "department",
+                        "clientName",
                         "location",
                         "employmentType",
                         "workplaceType",
@@ -1440,6 +1472,12 @@
                             "null"
                           ]
                         },
+                        "clientName": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
                         "location": {
                           "type": [
                             "string",
@@ -1562,6 +1600,7 @@
                         "slug",
                         "status",
                         "department",
+                        "clientName",
                         "location",
                         "employmentType",
                         "workplaceType",
@@ -1836,6 +1875,17 @@
                     "maxLength": 200
                   },
                   "department": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 20000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "clientName": {
                     "anyOf": [
                       {
                         "type": "string",
@@ -2292,6 +2342,12 @@
                             "null"
                           ]
                         },
+                        "clientName": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
                         "location": {
                           "type": [
                             "string",
@@ -2414,6 +2470,7 @@
                         "slug",
                         "status",
                         "department",
+                        "clientName",
                         "location",
                         "employmentType",
                         "workplaceType",
@@ -2667,6 +2724,12 @@
                             "null"
                           ]
                         },
+                        "clientName": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
                         "location": {
                           "type": [
                             "string",
@@ -2789,6 +2852,7 @@
                         "slug",
                         "status",
                         "department",
+                        "clientName",
                         "location",
                         "employmentType",
                         "workplaceType",
