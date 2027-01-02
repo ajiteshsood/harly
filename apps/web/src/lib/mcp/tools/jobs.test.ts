@@ -148,7 +148,7 @@ describe("helpers", () => {
       newApplicants: 0,
       lastAppliedAt: null,
     };
-    const result = serializeJobListRow(row, { origin: "https://ats.example.com", boardBase: { kind: "workspace", slug: "talentrise" } as never });
+    const result = serializeJobListRow(row, { origin: "https://ats.example.com", boardBase: "/board/talentrise" });
     expect(result.clientName).toBe("Acme Ltd");
   });
 
